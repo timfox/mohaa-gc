@@ -1,0 +1,128 @@
+# m3l2 brawl: Dolphin log excerpt (headless, muted), 2026-12-14
+engine xash3d-gc 240e5f38803f2682ecda26c48dda9ed53cb68607 (master), game mohaa-gc 84215af5c65d3a6473647e14e5c276dffb16d009
+probe aid: maps/m3l2.goto "friendly squad brawl"
+script errors reported: 41
+host errors: 0
+lowest heap_free during map load: 37.92 KB
+lowest heap_free after MAP_READY: 291.70 KB (only one heap line is logged after MAP_READY)
+log lines: 2720; the emulated clock covers 11:40:44 (MAP_READY) to 11:41:19 (machine load ~120 on 32 cores slowed the guest)
+
+## goto, MAP_READY, alert, fight and heap lines
+[11:40:40] Xash3D GameCube: mem stage=pre-Con_Init total=2.51 Kb delta=2.51 Kb hwm=2.51 Kb map=(none) heap_used=357.43 Kb heap_free=39.13 Kb unclaimed=1.20 Mb
+[11:40:40] Xash3D GameCube: mem stage=post-Con_Init total=83.75 Kb delta=81.24 Kb hwm=83.75 Kb map=(none) heap_used=439.15 Kb heap_free=9.41 Kb unclaimed=1.15 Mb
+[11:40:40] Xash3D GameCube: mem stage=post-XRcon_Init total=84.02 Kb delta=277 bytes hwm=84.02 Kb map=(none) heap_used=439.48 Kb heap_free=9.09 Kb unclaimed=1.15 Mb
+[11:40:40] Xash3D GameCube: mem stage=post-Platform_Init total=84.42 Kb delta=412 bytes hwm=84.42 Kb map=(none) heap_used=439.95 Kb heap_free=44.61 Kb unclaimed=1.11 Mb
+[11:40:40] Xash3D GameCube: mem stage=searchpaths total=114.39 Kb delta=29.96 Kb hwm=114.39 Kb map=(none) heap_used=639.09 Kb heap_free=41.47 Kb unclaimed=944 Kb
+[11:40:40] Xash3D GameCube: mem stage=pre-SV_Init boot reserve release total=127.38 Kb delta=12.99 Kb hwm=127.38 Kb map=(none) heap_used=782.96 Kb heap_free=289.60 Kb unclaimed=552 Kb
+[11:40:40] Xash3D GameCube: mem stage=server progs total=169.96 Kb delta=42.58 Kb hwm=169.96 Kb map=(none) heap_used=832.85 Kb heap_free=239.71 Kb unclaimed=552 Kb
+[11:40:42] Xash3D GameCube: mem stage=bsp-buffer-release total=220.77 Kb delta=50.81 Kb hwm=220.77 Kb map=m3l2 heap_used=1.30 Mb heap_free=72.20 Kb unclaimed=220 Kb
+[11:40:42] Xash3D GameCube: mem stage=pre-entity spawn total=218.47 Kb delta=1 bytes hwm=220.77 Kb map=m3l2 heap_used=1.30 Mb heap_free=60.41 Kb unclaimed=232 Kb
+[11:40:44] Xash3D GameCube: mem stage=map active total=230.55 Kb delta=12.07 Kb hwm=230.55 Kb map=m3l2 heap_used=1.32 Mb heap_free=37.92 Kb unclaimed=232 Kb
+[11:40:44] Xash3D GameCube: MAP_READY m3l2
+Xash3D GameCube: MAP_READY m3l2
+[11:40:44] Xash3D GameCube: mem stage=newgame world present total=246.67 Kb delta=16.13 Kb hwm=246.67 Kb map=m3l2 heap_used=1.08 Mb heap_free=291.70 Kb unclaimed=232 Kb
+[11:40:52] mohaa_probe_goto: player at -2180 1734 84 facing friendly
+[11:40:52] mohaa_probe_goto: 4 Allied soldiers brought to the player
+[11:40:52] mohaa_probe_goto: 6 German soldiers brought 7 units in front
+[11:40:53] GRUNT 27 $scene1_german_defender10 (axis) hears of the enemy from GRUNT 26, turns to -2084 1734
+[11:40:53] GRUNT 28 $barn_enemy1 (axis) hears of the enemy from GRUNT 26, turns to -2084 1734
+[11:40:53] GRUNT 29 $scene7_bushguy3 (axis) hears of the enemy from GRUNT 26, turns to -2084 1734
+[11:40:53] GRUNT 30 $scene7_bushguy1 (axis) hears of the enemy from GRUNT 26, turns to -2084 1734
+[11:40:53] GRUNT 31 (axis) hears of the enemy from GRUNT 26, turns to -2084 1734
+[11:40:53] GRUNT 47 $scene1_german_defender1 (axis) hears of the enemy from GRUNT 27, turns to -2180 1830
+[11:40:53] GRUNT 34 $t634 (axis) hears of the enemy from GRUNT 28, turns to -2180 1830
+[11:40:53] GRUNT 41 $friendly (allies) hears a shot from GRUNT 26 at -2067 1734, turns to it
+[11:40:53] GRUNT 43 $friendly (allies) hears a shot from GRUNT 26 at -2067 1734, turns to it
+[11:40:53] GRUNT 44 $friendly (allies) hears a shot from GRUNT 26 at -2067 1734, turns to it
+[11:40:53] GRUNT 46 $friendly (allies) hears a shot from GRUNT 26 at -2067 1734, turns to it
+[11:40:53] GRUNT 41 $friendly (allies) hears a shot from GRUNT 27 at -2127 1838, turns to it
+[11:40:53] GRUNT 43 $friendly (allies) hears a shot from GRUNT 27 at -2127 1838, turns to it
+[11:40:53] GRUNT 44 $friendly (allies) hears a shot from GRUNT 27 at -2127 1838, turns to it
+[11:40:53] GRUNT 46 $friendly (allies) hears a shot from GRUNT 27 at -2127 1838, turns to it
+[11:40:53] GRUNT 27 hits GRUNT 43 (51 damage, 54 units)
+[11:40:53] GRUNT 43 (allies) shot by GRUNT 27
+[11:40:53] GRUNT 41 $friendly (allies) hears a shot from GRUNT 29 at -2307 1734, turns to it
+[11:40:53] GRUNT 44 $friendly (allies) hears a shot from GRUNT 29 at -2307 1734, turns to it
+[11:40:53] GRUNT 46 $friendly (allies) hears a shot from GRUNT 29 at -2307 1734, turns to it
+[11:40:53] GRUNT 41 $friendly (allies) hears a shot from GRUNT 30 at -2247 1630, turns to it
+[11:40:53] GRUNT 44 $friendly (allies) hears a shot from GRUNT 30 at -2247 1630, turns to it
+[11:40:53] GRUNT 46 $friendly (allies) hears a shot from GRUNT 30 at -2247 1630, turns to it
+[11:40:53] GRUNT 41 $friendly (allies) hears a shot from GRUNT 31 at -2127 1630, turns to it
+[11:40:53] GRUNT 44 $friendly (allies) hears a shot from GRUNT 31 at -2127 1630, turns to it
+[11:40:53] GRUNT 46 $friendly (allies) hears a shot from GRUNT 31 at -2127 1630, turns to it
+[11:40:53] GRUNT 44 $friendly (allies) hears of the enemy from GRUNT 41, turns to -2067 1734
+[11:40:53] GRUNT 46 $friendly (allies) hears of the enemy from GRUNT 41, turns to -2067 1734
+[11:40:53] GRUNT 35 $t632 (axis) hears a shot from GRUNT 41 at -2084 1734, turns to it
+[11:40:53] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from GRUNT 41 at -2084 1734, turns to it
+[11:40:53] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from GRUNT 41 at -2084 1734, turns to it
+[11:40:53] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from GRUNT 41 at -2084 1734, turns to it
+[11:40:53] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from GRUNT 41 at -2084 1734, turns to it
+[11:40:53] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from GRUNT 44 at -2276 1734, turns to it
+[11:40:53] GRUNT 35 $t632 (axis) hears a shot from GRUNT 44 at -2276 1734, turns to it
+[11:40:53] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from GRUNT 44 at -2276 1734, turns to it
+[11:40:53] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from GRUNT 44 at -2276 1734, turns to it
+[11:40:53] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from GRUNT 44 at -2276 1734, turns to it
+[11:40:53] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from GRUNT 44 at -2276 1734, turns to it
+[11:40:53] GRUNT 44 hits GRUNT 29 (33 damage, 32 units)
+[11:40:53] GRUNT 35 $t632 (axis) hears a shot from GRUNT 46 at -2180 1638, turns to it
+[11:40:53] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from GRUNT 46 at -2180 1638, turns to it
+[11:40:53] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from GRUNT 46 at -2180 1638, turns to it
+[11:40:53] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from GRUNT 46 at -2180 1638, turns to it
+[11:40:53] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from GRUNT 46 at -2180 1638, turns to it
+[11:40:53] GRUNT 46 hits GRUNT 31 (33 damage, 54 units)
+[11:40:54] GRUNT 26 hits GRUNT 41 (51 damage, 19 units)
+[11:40:54] GRUNT 41 (allies) shot by GRUNT 26
+[11:40:54] GRUNT 29 hits GRUNT 44 (51 damage, 32 units)
+[11:40:54] GRUNT 44 (allies) shot by GRUNT 29
+[11:40:54] GRUNT 31 hits GRUNT 46 (51 damage, 54 units)
+[11:40:54] GRUNT 46 (allies) shot by GRUNT 31
+[11:40:54] GRUNT 47 takes cover at -2359 2292
+[11:40:55] GRUNT 34 takes cover at -2457 2169
+[11:40:56] GRUNT 31 shot missed its man: hit func_wall (fraction 1.00 of 120), target at -2180 1734 84 solid 3 movetype 3
+[11:40:57] GRUNT 30 shot missed its man: hit func_wall (fraction 1.00 of 126), target at -2180 1734 84 solid 3 movetype 3
+[11:40:58] GRUNT 30 shot missed its man: hit func_wall (fraction 1.00 of 126), target at -2180 1734 84 solid 3 movetype 3
+[11:40:59] GRUNT 31 shot missed its man: hit func_wall (fraction 1.00 of 120), target at -2180 1734 84 solid 3 movetype 3
+[11:41:02] GRUNT 26 shot missed its man: hit func_wall (fraction 1.00 of 116), target at -2180 1734 84 solid 3 movetype 3
+
+## script errors
+[11:40:44] script error: global/error.scr:8: error: Error, ExploderSmashed at (-4960.000 -5664.000 -127.999) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, ExploderChunk at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, ExploderFire at (-5016.000 -5680.000 -144.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, ExploderFire at (-4920.000 -5680.000 -112.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, ExploderFire at (-4960.000 -5680.000 -80.001) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, Exploder at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, cabinettrigger at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, cabinettrigger at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, cabinet at (-3301.059 3930.940 176.001) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, cabinet at (-3944.370 3119.570 176.001) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: global/error.scr:8: error: Error, cabinet at (-3181.000 3110.000 176.001) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:40:44] script error: maps/m3l2.scr:99: command 'thread' applied to NIL
+[11:40:44] script error: maps/m3l2.scr:100: command 'thread' applied to NIL
+[11:40:44] script error: maps/m3l2.scr:104: cannot set field 'friendtype' on NIL
+[11:40:44] script error: maps/m3l2.scr:105: command 'nodamage' applied to NIL
+[11:40:44] script error: maps/m3l2.scr:109: cannot set field 'friendtype' on NIL
+[11:40:44] script error: maps/m3l2.scr:110: cannot set field 'friendtype' on NIL
+[11:40:50] script error: maps/m3l2.scr:202: command 'exec' applied to NIL
+[11:40:50] script error: maps/m3l2.scr:203: command 'exec' applied to NIL
+[11:40:50] script error: maps/m3l2.scr:204: command 'exec' applied to NIL
+[11:40:50] script error: maps/m3l2.scr:225: command 'lookat' applied to NIL
+[11:40:50] script error: maps/m3l2.scr:226: command 'turnto' applied to NIL
+[11:40:50] script error: maps/m3l2.scr:228: cannot set field 'accuracy' on NIL
+[11:40:50] script error: maps/m3l2.scr:229: cannot set field 'mindist' on NIL
+[11:40:50] script error: maps/m3l2.scr:230: cannot set field 'maxdist' on NIL
+[11:40:50] script error: maps/m3l2.scr:231: command 'nodamage' applied to NIL
+[11:40:50] script error: maps/m3l2.scr:232: cannot set field 'leash' on NIL
+[11:40:50] script error: maps/m3l2.scr:233: command 'tether' applied to NIL
+[11:40:50] script error: maps/m3l2.scr:234: cannot set field 'sight' on NIL
+[11:40:50] script error: maps/m3l2.scr:235: cannot set field 'noticescale' on NIL
+[11:40:50] script error: maps/m3l2.scr:236: cannot set field 'waittime' on NIL
+[11:40:50] script error: maps/m3l2.scr:238: command 'thread' applied to NIL
+[11:40:50] script error: maps/m3l2.scr:239: cannot set field 'friendtype' on NIL
+[11:40:50] script error: maps/m3l2.scr:240: cannot set field 'destination' on NIL
+[11:40:50] script error: maps/m3l2.scr:241: cannot set field 'distance' on NIL
+[11:40:52] script error: maps/m3l2.scr:245: command 'say' applied to NIL
+[11:40:52] script error: maps/m3l2.scr:186: field 'origin' applied to NIL
+[11:40:57] script error: maps/m3l2.scr:247: command 'say' applied to NIL
+[11:40:58] script error: maps/m3l2.scr:249: command 'lookat' applied to NIL
+[11:41:01] script error: maps/m3l2.scr:252: command 'lookat' applied to NIL
+[11:41:01] script error: maps/m3l2.scr:253: command 'turnto' applied to NIL

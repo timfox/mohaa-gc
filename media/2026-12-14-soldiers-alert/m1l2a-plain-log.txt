@@ -1,0 +1,115 @@
+# m1l2a plain: Dolphin log excerpt (headless, muted), 2026-12-14
+engine xash3d-gc 240e5f38803f2682ecda26c48dda9ed53cb68607 (master), game mohaa-gc 84215af5c65d3a6473647e14e5c276dffb16d009
+probe aid: no .goto file (plain boot)
+script errors reported: 39 (then the VM printed "too many errors, no more will be reported")
+host errors: 0
+lowest heap_free during map load: 46.52 KB
+lowest heap_free after MAP_READY: 300.87 KB (only one heap line is logged after MAP_READY)
+log lines: 2968; the emulated clock covers 11:44:49 (MAP_READY) to 11:45:31 (machine load ~120 on 32 cores slowed the guest)
+
+## goto, MAP_READY, alert, fight and heap lines
+[11:44:46] Xash3D GameCube: mem stage=pre-Con_Init total=2.51 Kb delta=2.51 Kb hwm=2.51 Kb map=(none) heap_used=357.72 Kb heap_free=38.84 Kb unclaimed=1.20 Mb
+[11:44:46] Xash3D GameCube: mem stage=post-Con_Init total=83.75 Kb delta=81.24 Kb hwm=83.75 Kb map=(none) heap_used=439.45 Kb heap_free=9.12 Kb unclaimed=1.15 Mb
+[11:44:46] Xash3D GameCube: mem stage=post-XRcon_Init total=84.02 Kb delta=277 bytes hwm=84.02 Kb map=(none) heap_used=439.77 Kb heap_free=8.79 Kb unclaimed=1.15 Mb
+[11:44:46] Xash3D GameCube: mem stage=post-Platform_Init total=84.42 Kb delta=412 bytes hwm=84.42 Kb map=(none) heap_used=440.25 Kb heap_free=44.31 Kb unclaimed=1.11 Mb
+[11:44:46] Xash3D GameCube: mem stage=searchpaths total=114.46 Kb delta=30.04 Kb hwm=114.46 Kb map=(none) heap_used=639.38 Kb heap_free=41.18 Kb unclaimed=944 Kb
+[11:44:46] Xash3D GameCube: mem stage=pre-SV_Init boot reserve release total=127.46 Kb delta=12.99 Kb hwm=127.46 Kb map=(none) heap_used=783.25 Kb heap_free=289.31 Kb unclaimed=552 Kb
+[11:44:46] Xash3D GameCube: mem stage=server progs total=170.04 Kb delta=42.58 Kb hwm=170.04 Kb map=(none) heap_used=833.15 Kb heap_free=239.41 Kb unclaimed=552 Kb
+[11:44:48] Xash3D GameCube: mem stage=bsp-buffer-release total=241.80 Kb delta=71.77 Kb hwm=241.80 Kb map=m1l2a heap_used=1.47 Mb heap_free=53.30 Kb unclaimed=64 Kb
+[11:44:49] Xash3D GameCube: mem FAIL subsystem=Zone Engine size=238.24 Kb map=m1l2a at=../engine/common/pm_trace.c:116 total=241.60 Kb hwm=241.80 Kb heap_used=1.47 Mb heap_free=85.34 Kb unclaimed=32 Kb
+[11:44:49] FS_LoadFileFromArchive: can't alloc 79668 bytes, no free memory
+[11:44:49] Xash3D GameCube: mem stage=map active total=248.14 Kb delta=8.63 Kb hwm=248.14 Kb map=m1l2a heap_used=1.54 Mb heap_free=46.52 Kb unclaimed=0 bytes
+[11:44:49] Xash3D GameCube: MAP_READY m1l2a
+Xash3D GameCube: MAP_READY m1l2a
+[11:44:49] Xash3D GameCube: mem stage=newgame world present total=263.71 Kb delta=15.57 Kb hwm=263.71 Kb map=m1l2a heap_used=1.29 Mb heap_free=300.87 Kb unclaimed=0 bytes
+[11:44:50] FS_LoadFileFromArchive: can't alloc 53798 bytes, no free memory
+[11:44:50] FS_LoadFileFromArchive: can't alloc 73700 bytes, no free memory
+[11:44:58] GRUNT 19 $fortfriend (axis) hears of the enemy from GRUNT 6, turns to 1507 2941
+[11:44:58] GRUNT 20 $fortfriend (axis) hears of the enemy from GRUNT 6, turns to 1507 2941
+[11:44:58] GRUNT 42 $fortfriend (axis) hears of the enemy from GRUNT 6, turns to 1507 2941
+[11:44:58] GRUNT 43 (axis) hears of the enemy from GRUNT 6, turns to 1507 2941
+[11:44:58] GRUNT 53 (axis) hears of the enemy from GRUNT 6, turns to 1507 2941
+[11:44:58] GRUNT 34 (allies) hears of the enemy from GRUNT 9, turns to 4333 -3394
+[11:44:58] GRUNT 35 (allies) hears of the enemy from GRUNT 9, turns to 4333 -3394
+[11:44:58] GRUNT 36 $patrol_g1 (allies) hears of the enemy from GRUNT 9, turns to 4333 -3394
+[11:44:58] GRUNT 37 $friendly (allies) hears of the enemy from GRUNT 9, turns to 4333 -3394
+[11:44:58] GRUNT 45 $friendly (allies) hears a shot from GRUNT 6 at 1547 2561, turns to it
+[11:44:58] GRUNT 46 $friendly (allies) hears a shot from GRUNT 6 at 1547 2561, turns to it
+[11:44:58] GRUNT 6 hits GRUNT 46 (51 damage, 382 units)
+[11:44:58] GRUNT 46 (allies) shot by GRUNT 6
+[11:44:59] GRUNT 11 $enemyspawner (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 12 $enemyspawner (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 15 $earlyenemies2 (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 16 $enemyspawner (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 17 $enemyspawner (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 18 $enemyspawner (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 33 (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 47 $enemyspawner (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 48 $earlyenemies1 (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 55 $patrol_g1 (axis) hears a shot from GRUNT 36 at 4369 -3468, turns to it
+[11:44:59] GRUNT 11 $enemyspawner (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 12 $enemyspawner (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 15 $earlyenemies2 (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 16 $enemyspawner (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 17 $enemyspawner (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 18 $enemyspawner (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 33 (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 47 $enemyspawner (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 48 $earlyenemies1 (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 55 $patrol_g1 (axis) hears a shot from GRUNT 9 at 4273 -3422, turns to it
+[11:44:59] GRUNT 9 hits GRUNT 55 (33 damage, 67 units)
+[11:44:59] GRUNT 11 $enemyspawner (axis) hears of the enemy from GRUNT 55, turns to 4273 -3422
+[11:44:59] GRUNT 12 $enemyspawner (axis) hears of the enemy from GRUNT 55, turns to 4273 -3422
+[11:44:59] GRUNT 16 $enemyspawner (axis) hears of the enemy from GRUNT 55, turns to 4273 -3422
+[11:44:59] GRUNT 17 $enemyspawner (axis) hears of the enemy from GRUNT 55, turns to 4273 -3422
+[11:44:59] GRUNT 55 hits GRUNT 9 (51 damage, 67 units)
+[11:44:59] GRUNT 9 (allies) shot by GRUNT 55
+[11:44:59] GRUNT 36 takes cover at 4455 -3609
+[11:45:00] GRUNT 37 takes cover at 4700 -3566
+[11:45:00] GRUNT 43 takes cover at 1584 2610
+[11:45:00] GRUNT 42 takes cover at 1636 2727
+[11:45:00] GRUNT 16 takes cover at 4534 -3382
+[11:45:02] GRUNT 55 hits GRUNT 36 (51 damage, 145 units)
+[11:45:02] GRUNT 36 (allies) shot by GRUNT 55
+[11:45:09] script: too many errors, no more will be reported
+
+## script errors
+[11:44:50] script error: global/error.scr:8: error: Error, ExploderSmashed at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:44:50] script error: global/error.scr:8: error: Error, ExploderFire at (742.990 -676.010 -33.870) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:44:50] script error: global/error.scr:8: error: Error, Exploder at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:44:50] script error: maps/m1l2a.scr:7: exec: cannot load 'global/ai.scr'
+[11:44:50] script error: maps/m1l2a.scr:38: exec: cannot load 'global/friendly.scr'
+[11:44:50] script error: maps/m1l2a.scr:47: cannot set field 'leashvalue' on NIL
+[11:44:50] script error: maps/m1l2a.scr:48: field 'leashvalue' applied to NIL
+[11:44:50] script error: maps/m1l2a.scr:48: command 'leash' applied to NIL
+[11:44:50] script error: maps/m1l2a.scr:49: command 'tether' applied to NIL
+[11:44:50] script error: maps/m1l2a.scr:50: cannot set field 'fixedleash' on NIL
+[11:44:50] script error: maps/m1l2a.scr:52: command 'exec' applied to NIL
+[11:44:50] script error: maps/m1l2a.scr:53: command 'exec' applied to NIL
+[11:44:50] script error: maps/m1l2a.scr:54: command 'threatbias' applied to NIL
+[11:44:50] script error: maps/m1l2a.scr:59: command 'gun' applied to NIL
+[11:44:57] script error: maps/m1l2a.scr:383: field 'origin' applied to NIL
+[11:44:57] script error: maps/m1l2a.scr:389: field 'origin' applied to NIL
+[11:44:57] script error: maps/m1l2a.scr:2566: binary '+' applied to NIL and int: incompatible types
+[11:44:57] script error: maps/m1l2a.scr:2566: binary '<' applied to int and NIL: incompatible types
+[11:44:57] script error: maps/m1l2a.scr:174: command 'remove' applied to NIL
+[11:44:57] script error: maps/m1l2a.scr:184: command 'threatbias' applied to NIL
+[11:44:57] script error: maps/m1l2a.scr:184: command 'threatbias' applied to NIL
+[11:44:57] script error: global/cardgame.scr:805: command 'delete' applied to NIL
+[11:44:57] script error: global/cardgame.scr:805: command 'delete' applied to NIL
+[11:44:58] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:44:58] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:44:58] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:44:58] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:44:59] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:44:59] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:44:59] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:44:59] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:45:00] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:45:00] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:45:00] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:45:00] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:45:03] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:45:03] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:45:03] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:45:03] script error: global/spotlight.scr:192: flypath: followpath: no such path
