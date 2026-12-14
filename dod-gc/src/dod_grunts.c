@@ -78,6 +78,7 @@ void DodGrunt_Spawn(DodGruntPool *p, int i, int team, float x, float y, float z,
 	p->sight[i] = p->hearing[i] = p->leash_r[i] = p->mindist[i] = p->maxdist[i] = 0;
 	p->leash_x[i] = p->leash_y[i] = 0;
 	p->fov[i] = 0;
+	p->share[i] = 0;
 	p->cover[i] = DOD_GRUNT_COVER_NONE;
 	p->gun[i] = 0;
 	p->accuracy[i] = 0;
@@ -413,6 +414,11 @@ void DodGrunt_SetParam(DodGruntPool *p, int i, int param, float value, float x, 
 		p->leash_y[i] = clamp_short(p->y[i]);
 		return;
 	}
+	if (param == DOD_GRUNT_SHARE_RANGE) {
+		/* "enemysharerange 0" shares with no one; unset (0 in the row) is the default range */
+		p->share[i] = value < 1.0f ? -1 : clamp_short(value);
+		return;
+	}
 	if (value < 0.0f)
 		value = 0.0f;
 	switch (param) {
@@ -591,4 +597,90 @@ void DodGrunt_FleeSpot(float x, float y, float gx, float gy, float dist, float o
 	}
 	out[0] = x + dx / len * dist;
 	out[1] = y + dy / len * dist;
+}
+
+float DodGrunt_ShareRange(const DodGruntPool *p, int i)
+{
+	return p->share[i] < 0 ? 0.0f : (p->share[i] > 0 ? (float)p->share[i] : DOD_GRUNT_SHARE);
+}
+
+/* free to react to news of an enemy: alive, AI on, no enemy now or remembered, not on a script's (hard) walk */
+static int can_react(const DodGruntPool *p, int j, float now)
+{
+	if (!alive(p, j) || (p->script[j] & DOD_GRUNT_AI_OFF) || p->target[j])
+		return 0;
+	if (now - p->target_seen[j] < DOD_GRUNT_MEMORY)
+		return 0;
+	if (p->order[j] != DOD_GRUNT_ORDER_NONE && !(p->script[j] & DOD_GRUNT_SOFT_ORDER) && p->cover[j] == DOD_GRUNT_COVER_NONE)
+		return 0;
+	return 1;
+}
+
+static void turn_to(DodGruntPool *p, int j, float x, float y)
+{
+	/* a crew's arc stays the gun's; everyone else faces the news */
+	if (!(p->script[j] & DOD_GRUNT_TURRET))
+		p->heading[j] = DodGrunt_YawTo(p->x[j], p->y[j], x, y);
+}
+
+static void end_soft_walk(DodGruntPool *p, int j)
+{
+	if (p->script[j] & DOD_GRUNT_SOFT_ORDER) {
+		p->order[j] = DOD_GRUNT_ORDER_NONE;
+		p->script[j] &= (unsigned char)~DOD_GRUNT_SOFT_ORDER;
+	}
+}
+
+int DodGrunt_ShareEnemy(DodGruntPool *p, int i, float now, int *out, int max)
+{
+	const float r = DodGrunt_ShareRange(p, i);
+	int j, n = 0;
+	if (r <= 0.0f || !alive(p, i) || !p->target[i])
+		return 0;
+	for (j = 0; j < p->cap && n < max; j++) {
+		float dx, dy;
+		if (j == i || p->team[j] != p->team[i] || !can_react(p, j, now))
+			continue;
+		dx = p->x[j] - p->x[i];
+		dy = p->y[j] - p->y[i];
+		if (dx * dx + dy * dy > r * r)
+			continue;
+		end_soft_walk(p, j);
+		p->target_x[j] = p->target_x[i];
+		p->target_y[j] = p->target_y[i];
+		p->target_seen[j] = now;
+		p->next_look[j] = now;
+		turn_to(p, j, p->target_x[i], p->target_y[i]);
+		if (!(p->script[j] & DOD_GRUNT_TURRET) && p->order[j] == DOD_GRUNT_ORDER_NONE)
+			p->state[j] = (!p->script[j] || (p->script[j] & DOD_GRUNT_ATTACK)) ? DOD_GRUNT_ADVANCE : DOD_GRUNT_HOLD;
+		p->stats.shared++;
+		out[n++] = j;
+	}
+	return n;
+}
+
+int DodGrunt_HearShot(DodGruntPool *p, int shooter_team, float x, float y, float now, int *out, int max)
+{
+	int j, n = 0;
+	for (j = 0; j < p->cap && n < max; j++) {
+		float dx, dy, r;
+		if ((shooter_team && p->team[j] == shooter_team) || !can_react(p, j, now))
+			continue;
+		r = DodGrunt_HearingRange(p, j);
+		if (r < DOD_GRUNT_GUNFIRE)
+			r = DOD_GRUNT_GUNFIRE;
+		dx = x - p->x[j];
+		dy = y - p->y[j];
+		if (dx * dx + dy * dy > r * r)
+			continue;
+		end_soft_walk(p, j);
+		turn_to(p, j, x, y);
+		if (p->order[j] == DOD_GRUNT_ORDER_NONE && p->state[j] == DOD_GRUNT_WANDER && p->script[j])
+			p->state[j] = DOD_GRUNT_HOLD;
+		if (p->next_look[j] > now + 0.1f)
+			p->next_look[j] = now + 0.1f;
+		p->stats.heard++;
+		out[n++] = j;
+	}
+	return n;
 }

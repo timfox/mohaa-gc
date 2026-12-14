@@ -56,7 +56,9 @@ enum {
 	/* pos[0]: MOHAA accuracy 0..100 */
 	DOD_MOHAA_ACCURACY,
 	/* pos[0]: grenades it carries (MOHAA ammo_grenade) */
-	DOD_MOHAA_GRENADES
+	DOD_MOHAA_GRENADES,
+	/* pos[0]: MOHAA enemysharerange (GoldSrc units; 0 shares with no one) */
+	DOD_MOHAA_SHARE
 };
 enum { DOD_MOHAA_TURRET_AIM = 0, DOD_MOHAA_TURRET_START, DOD_MOHAA_TURRET_STOP, DOD_MOHAA_TURRET_BURST,
 	DOD_MOHAA_TURRET_YAWCAP };

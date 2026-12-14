@@ -9,6 +9,7 @@
 #include "gamerules.h"
 #include "decals.h"
 #include "dod_game.h"
+#include "dod_runtime.h"
 #include "dod_weapons.h"
 #include "dod_grenade.h"
 #include "dod_weapon.h"
@@ -362,6 +363,7 @@ void CDodWeapon::Fire( const DodWeaponDef *def )
 
 	m_pPlayer->FireBulletsPlayer( 1, vecSrc, vecAim, Vector( spread, spread, spread ), def->range,
 		BULLET_PLAYER_MP5, 2, (int)def->damage, m_pPlayer->pev, m_pPlayer->random_seed );
+	DodGrunts_HeardShot( m_pPlayer->edict() );
 
 	EMIT_SOUND_DYN( ENT( m_pPlayer->pev ), CHAN_WEAPON, def->fire_sound, 1.0f, ATTN_NORM, 0,
 		94 + RANDOM_LONG( 0, 15 ) );
@@ -389,6 +391,7 @@ void CDodWeapon::FireRocket( const DodWeaponDef *def )
 	vecSrc = m_pPlayer->GetGunPosition() + vecAim * 16.0f;
 
 	CDodRocket::Create( vecSrc, vecAim * DOD_ROCKET_SPEED, m_pPlayer->pev, def->damage );
+	DodGrunts_HeardShot( m_pPlayer->edict() );
 
 	EMIT_SOUND_DYN( ENT( m_pPlayer->pev ), CHAN_WEAPON, def->fire_sound, 1.0f, ATTN_NORM, 0, PITCH_NORM );
 	m_pPlayer->pev->punchangle.x -= def->recoil;
