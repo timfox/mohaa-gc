@@ -99,11 +99,25 @@ class IntroMovieTest(unittest.TestCase):
         os.makedirs(video)
         make_movie(os.path.join(video, "intro.RoQ"))
         make_movie(os.path.join(video, "EAlogo.RoQ"), seconds=1)
+        make_movie(os.path.join(video, "2015intro.RoQ"), seconds=1, size="256x256")
+        os.remove(os.path.join(video, "2015intro.mp3"))   # a movie with no sound at all
         sd = os.path.join(self.tmp, "sd")
         game_root = os.path.join(sd, "xash3d", "mohaa")
-        written = intro_movie.convert_intro([os.path.join(self.tmp, "install")], game_root, log=lambda *_: None)
+        logs = []
+        written = intro_movie.convert_intro([os.path.join(self.tmp, "install")], game_root, log=logs.append)
         media = os.path.join(sd, "xash3d", "mohaa", "media")
-        self.assertEqual(written, [os.path.join(media, "mohaa_intro.gcvid"), os.path.join(media, "mohaa_intro.gcpcm")])
+        # Boot order: EA logo, 2015 logo, intro. The silent logo gets no .gcpcm.
+        self.assertEqual(written, [os.path.join(media, n) for n in (
+            "mohaa_ealogo.gcvid", "mohaa_ealogo.gcpcm", "mohaa_2015.gcvid",
+            "mohaa_intro.gcvid", "mohaa_intro.gcpcm")])
+        self.assertFalse(os.path.exists(os.path.join(media, "mohaa_2015.gcpcm")))
+        self.assertTrue(any("mohaa_2015" in m and "no sound" in m for m in logs), logs)
+        for logo, bar_rows in (("mohaa_ealogo", 40), ("mohaa_2015", 0)):
+            (lw, lh, _, _, lcount, _), lframes = decode_gcvid(os.path.join(media, logo + ".gcvid"))
+            self.assertEqual((lw, lh), (320, 240))   # the engine only draws 320x240 frames
+            self.assertTrue(13 <= lcount <= 17, lcount)
+            self.assertEqual(lframes[0][:320 * bar_rows * 2], bytes(320 * bar_rows * 2))
+        written = written[3:]
 
         (w, h, fps_num, fps_den, count, flags), frames = decode_gcvid(written[0])
         self.assertEqual((w, h, fps_num, fps_den, flags), (320, 240, 15, 1, 8))  # engine frame size
@@ -176,6 +190,25 @@ class IntroMovieTest(unittest.TestCase):
         self.assertEqual(keys, 1)
         # One keyframe, then 3-byte empty deltas.
         self.assertEqual(size, 28 + 4 * frames + 1 + 320 * 240 * 2 + 3 * (frames - 1))
+
+    def test_logos_alone_and_single_file(self):
+        video = os.path.join(self.tmp, "install", "main", "video")
+        os.makedirs(video)
+        make_movie(os.path.join(video, "EAlogo.RoQ"), seconds=1)
+        game_root = os.path.join(self.tmp, "sd", "xash3d", "mohaa")
+        logs = []
+        written = intro_movie.convert_intro([os.path.join(self.tmp, "install")], game_root, log=logs.append)
+        self.assertEqual([os.path.basename(p) for p in written], ["mohaa_ealogo.gcvid", "mohaa_ealogo.gcpcm"])
+        # One movie file given by name is the intro, whatever it is called, and is not converted twice.
+        other = os.path.join(self.tmp, "other")
+        written = intro_movie.convert_intro([os.path.join(video, "EAlogo.RoQ")], other, log=lambda *_: None)
+        self.assertEqual([os.path.basename(p) for p in written], ["mohaa_intro.gcvid", "mohaa_intro.gcpcm"])
+
+    def test_disc_playlist_names_the_converter_outputs_in_boot_order(self):
+        want = " ".join("media/%s.avi" % n for n in [m for m, _ in intro_movie.LOGO_MOVIES] + [intro_movie.MEDIA_NAME])
+        for script in ("stage-lean-dod.sh", "build-intro-dod-menu.sh"):
+            text = open(os.path.join(ROOT, "dod-gc", "scripts", script)).read()
+            self.assertIn("${DODGC_STARTUP_VIDS:-%s}" % want, text, script)
 
     def test_no_intro_is_not_an_error(self):
         empty = os.path.join(self.tmp, "nothing")

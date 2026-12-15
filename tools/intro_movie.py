@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert the player's own MOHAA intro movie into the GameCube intro format, on the SD card.
+"""Convert the player's own MOHAA boot movies into the GameCube intro format, on the SD card.
 
     python3 tools/intro_movie.py "/path/to/MOHAA" --sd /media/SDCARD
     python3 tools/intro_movie.py "/path/to/MOHAA/main/video/intro.roq" --sd /media/SDCARD
@@ -10,7 +10,14 @@ unpacked from their CDs, or a single movie file) and it writes, under the SD car
     xash3d/mohaa/media/mohaa_intro.gcvid   video: 320x240 RGB565 (letterboxed), 8x8-tile delta frames (engine "GCV2")
     xash3d/mohaa/media/mohaa_intro.gcpcm   audio: 48 kHz stereo signed 16-bit big-endian ("GCPA")
 
-The disc only carries media/StartupVids.txt naming media/mohaa_intro.avi. The engine finds the
+and, when the install has them, the two logo movies retail MOHAA plays first (EAlogo.RoQ, then
+2015intro.RoQ, then intro.RoQ; a key press skips to the next one):
+
+    xash3d/mohaa/media/mohaa_ealogo.gcvid + .gcpcm
+    xash3d/mohaa/media/mohaa_2015.gcvid + .gcpcm
+
+The disc only carries media/StartupVids.txt naming media/mohaa_ealogo.avi, media/mohaa_2015.avi and
+media/mohaa_intro.avi, in that order. The engine finds the
 .gcvid/.gcpcm companions through its file system, where sd:/xash3d/mohaa/ (a mod folder over dod) is searched on top of
 the disc, and streams them from the card. A missing movie is skipped and the menu comes up. A, B or
 Start skips the movie on the pad (xash3d-gc in_keys.c).
@@ -49,6 +56,9 @@ NOT_INTRO = ("logo", "2015", "sizzle", "credits")
 
 GAMEDIR = "mohaa"
 MEDIA_NAME = "mohaa_intro"
+# The movies retail plays before the intro, in boot order: (media name, file name under video/).
+# The disc playlist (dod-gc/scripts/stage-lean-dod.sh) names these, then MEDIA_NAME.
+LOGO_MOVIES = (("mohaa_ealogo", "ealogo.roq"), ("mohaa_2015", "2015intro.roq"))
 
 GCVID_MAGIC = b"GCV2"
 GCVID_TILE = 8
@@ -64,8 +74,8 @@ LO_MASK = bytes(b & 0xDE for b in range(256))  # drop b0 and g0
 HI_MASK = bytes(b & 0xF7 for b in range(256))  # drop r0
 
 
-def find_intro(inputs):
-    """(game path, entry) of the intro movie among install dirs, pk3s or movie files, or None."""
+def _movie_files(inputs):
+    """{game path: entry} of every movie among install dirs, pk3s or movie files."""
     files = {}
     dirs = []
     for inp in inputs:
@@ -75,6 +85,24 @@ def find_intro(inputs):
             dirs.append(inp)
     if dirs:
         files.update(collect(dirs, MOVIE_EXTS))
+    return files
+
+
+def find_logos(inputs):
+    """[(media name, game path, entry)] of the logo movies that are present, in boot order."""
+    files = _movie_files(inputs)
+    found = []
+    for media_name, base in LOGO_MOVIES:
+        for path in sorted(files):
+            if path == base or path.endswith("/video/" + base) or path == "video/" + base:
+                found.append((media_name, path, files[path]))
+                break
+    return found
+
+
+def find_intro(inputs):
+    """(game path, entry) of the intro movie among install dirs, pk3s or movie files, or None."""
+    files = _movie_files(inputs)
     if not files:
         return None
     # A main/ folder given one level up shows up as main/video/...; match on the tail.
@@ -83,7 +111,10 @@ def find_intro(inputs):
             if path == want or path.endswith("/" + want):
                 return path, files[path]
     named = [p for p in files if "intro" in os.path.basename(p) and not any(n in os.path.basename(p) for n in NOT_INTRO)]
-    if len(files) == 1:
+    # One movie file given by name is the intro, whatever it is called. (A lone logo found inside
+    # an install folder is still a logo.)
+    direct = [os.path.basename(i).lower() for i in inputs if os.path.isfile(i) and i.lower().endswith(MOVIE_EXTS)]
+    if len(files) == 1 and list(files) == direct:
         named = list(files)
     if not named:
         return None
@@ -234,23 +265,10 @@ def fit_height(source, width, ffmpeg="ffmpeg"):
     return max(8, min(GCVID_MAX_H, int(round(width * h / float(w) / 8.0)) * 8))
 
 
-def convert_intro(inputs, game_root, width=320, height=None, fps=15, exact=False, log=print):
-    """Find the intro in the player's data and write media/mohaa_intro.* under game_root.
-
-    Returns the files written (empty when no intro was found, which is not an error: the game then
-    boots straight to the menu). Raises SystemExit when the conversion fails."""
-    ffmpeg = shutil.which("ffmpeg")
-    if not ffmpeg:
-        raise SystemExit("ffmpeg is needed to convert the intro movie")
-    found = find_intro(list(inputs))
-    if not found:
-        log("intro movie: none found (the game will boot straight to the menu)")
-        return []
-    name, entry = found
-    media = os.path.join(game_root, "media")
-    os.makedirs(media, exist_ok=True)
-    gcvid = os.path.join(media, MEDIA_NAME + ".gcvid")
-    gcpcm = os.path.join(media, MEDIA_NAME + ".gcpcm")
+def _convert_movie(inputs, name, entry, media, media_name, width, height, fps, exact, ffmpeg, log, label):
+    """One movie -> media/<media_name>.gcvid (+ .gcpcm when it has sound). Returns the files written."""
+    gcvid = os.path.join(media, media_name + ".gcvid")
+    gcpcm = os.path.join(media, media_name + ".gcpcm")
     try:
         with tempfile.TemporaryDirectory() as tmp:
             src = _materialize(entry, tmp, name)
@@ -260,7 +278,8 @@ def convert_intro(inputs, game_root, width=320, height=None, fps=15, exact=False
                 picture = fit_height(src, width, ffmpeg)
             frames, keys, size = encode_gcvid(src, gcvid, width, height, fps, exact, ffmpeg, picture)
             written = [gcvid]
-            # MOHAA's intro.RoQ is silent; its music is video/intro.mp3 beside it.
+            # MOHAA's intro.RoQ is silent; its music is video/intro.mp3 beside it. The logos carry
+            # their own sound.
             track = find_soundtrack(inputs, name)
             audio = _materialize(track, tmp, name[:-4] + ".snd") if track else src
             if encode_gcpcm(audio, gcpcm, ffmpeg):
@@ -268,18 +287,51 @@ def convert_intro(inputs, game_root, width=320, height=None, fps=15, exact=False
             elif os.path.exists(gcpcm):
                 os.remove(gcpcm)
     except (RuntimeError, ValueError, OSError) as e:
-        raise SystemExit("intro movie: %s" % e)
+        raise SystemExit("%s: %s" % (label, e))
     seconds = frames / float(fps)
     rate = size / seconds / 1e6 if seconds else 0.0
-    log("intro movie: %s -> media/%s.gcvid (%d frames, %.1f s, %d keyframes, %.1f MB, %.2f MB/s video)"
-        % (name, MEDIA_NAME, frames, seconds, keys, size / 1e6, rate))
+    log("%s: %s -> media/%s.gcvid (%d frames, %.1f s, %d keyframes, %.1f MB, %.2f MB/s video%s)"
+        % (label, name, media_name, frames, seconds, keys, size / 1e6, rate,
+           "" if len(written) > 1 else ", no sound"))
     if rate > 1.5:
         log("  warning: over 1.5 MB/s may stutter on a real SD adapter; try --fps 12 or --size 256x192")
     return written
 
 
+def convert_intro(inputs, game_root, width=320, height=None, fps=15, exact=False, log=print, logos=True):
+    """Find the boot movies in the player's data and write media/mohaa_*.gcvid/.gcpcm under game_root.
+
+    The logo movies come first, as the game plays them, then the intro. Returns the files written
+    (empty when nothing was found, which is not an error: the game then boots straight to the
+    menu). Raises SystemExit when a conversion fails."""
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise SystemExit("ffmpeg is needed to convert the intro movie")
+    inputs = list(inputs)
+    found = find_intro(inputs)
+    extra = find_logos(inputs) if logos else []
+    if found:
+        extra = [e for e in extra if e[1] != found[0]]  # a lone logo file given as the movie
+    if not found and not extra:
+        log("intro movie: none found (the game will boot straight to the menu)")
+        return []
+    media = os.path.join(game_root, "media")
+    os.makedirs(media, exist_ok=True)
+    written = []
+    for media_name, name, entry in extra:
+        written += _convert_movie(inputs, name, entry, media, media_name, width, height, fps, exact,
+                                  ffmpeg, log, "logo movie")
+    if found:
+        name, entry = found
+        written += _convert_movie(inputs, name, entry, media, MEDIA_NAME, width, height, fps, exact,
+                                  ffmpeg, log, "intro movie")
+    else:
+        log("intro movie: none found (the logo movies play, then the menu)")
+    return written
+
+
 def stage_intro(sources, game_root, maps, work):
-    """tools/mohaa_sd.py stage: the intro cinematic as media/mohaa_intro.gcvid + .gcpcm."""
+    """tools/mohaa_sd.py stage: the boot movies (EA logo, 2015 logo, intro) as media/mohaa_*.gcvid + .gcpcm."""
     return convert_intro(sources, game_root)
 
 

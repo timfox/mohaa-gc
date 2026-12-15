@@ -682,7 +682,8 @@ def stage_props(sources, game_root, maps, work):
 
 
 # name -> function, in the order they run (maps before the bakes that read the compiled map). movie is
-# tools/intro_movie.py: media/mohaa_intro.gcvid + .gcpcm, which the boot playlist plays and A/B/Start skips.
+# tools/intro_movie.py: media/mohaa_ealogo, mohaa_2015 and mohaa_intro (.gcvid + .gcpcm), which the boot
+# playlist plays in retail order and A/B/Start skips one at a time.
 STAGES = {
     "menu": stage_menu,
     "loading": stage_loading,

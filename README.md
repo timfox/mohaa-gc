@@ -58,7 +58,9 @@ Repeat `--movie-source` for additional extraction folders. The movie stage also 
 installed folder and CD groups supplied with `--cd`.
 
 It writes `xash3d/mohaa/media/mohaa_intro.gcvid` (GCV2, 320x240 RGB565 frames at 15 fps) and
-`mohaa_intro.gcpcm` (GCPA, 48 kHz stereo signed 16-bit big-endian PCM). The stock retail intro is
+`mohaa_intro.gcpcm` (GCPA, 48 kHz stereo signed 16-bit big-endian PCM). When `EAlogo.RoQ` and
+`2015intro.RoQ` are present it also writes `mohaa_ealogo` and `mohaa_2015` the same way; the game
+plays them before the intro, as retail does, and A, B or Start skips one movie at a time. The stock retail intro is
 letterboxed to preserve its 2:1 picture. On the local retail extraction, all 2,503 output frames
 were validated against ffmpeg after the converter's documented one-bit RGB565 delta threshold;
 the PCM payload matched ffmpeg byte for byte. The stream is 137.9 MB of video at 0.83 MB/s plus
