@@ -172,7 +172,8 @@ static void m_fade(float t, float r, float g, float b, float a, int out)
 static int m_actor(uint32_t id, int order, const float pos[3])
 {
 	static const char *names[] = {"ai_on", "ai_off", "attack", "walkto", "runto", "turnto", "stop",
-		"sight", "hearing", "fov", "leash", "tether", "mindist", "maxdist", "gun", "style", "patrolto", "disguise", "turret", "accuracy", "grenades", "share"};
+		"sight", "hearing", "fov", "leash", "tether", "mindist", "maxdist", "gun", "style", "patrolto", "disguise", "turret", "accuracy", "grenades", "share",
+		"immune", "turnspeed", "noticescale"};
 	char line[96];
 	Ent *e = ent(id);
 	if (!e || strcmp(e->classname, "actor"))
@@ -1551,6 +1552,46 @@ static void test_sweep_commands(void)
 	assert(!strstr(log_buf, "not bound yet"));
 }
 
+/* immune / removeimmune name MOHAA's means of death (any case; unknown ones skipped), turnspeed and noticescale reach
+   the actor, also as map keys; on a non-actor (a vehicle's "immune bullet") they do nothing and raise no error */
+static void test_immune_turnspeed_noticescale(void)
+{
+	DodMohaaBackend b = backend();
+	DodMohaaStats st;
+	int holder, grunt;
+	reset();
+	add("guy", "actor", 0, 0, 0);
+	add("tank", "script_object", 0, 0, 0);
+	files[0][0] = "maps/i.scr";
+	files[0][1] =
+		"main:\n"
+		"\t$guy immune bullet Grenade falling nonsense\n"
+		"\t$guy removeimmune grenade\n"
+		"\t$guy turnspeed 90\n"
+		"\t$guy noticescale 200\n"
+		"\t$tank immune bullet\n"
+		"\t$tank turnspeed 30\n"
+		"\t$guy immune nonsense\n"
+		"end\n";
+	assert(Dod_MohaaLevelInit(&b, "i", 0, 0));
+	holder = add("", "mohaa_actor", 0, 0, 0);
+	Dod_MohaaEntityKey(make_id(holder), "#noticescale", "50");
+	Dod_MohaaEntityKey(make_id(holder), "#turnspeed", "120");
+	grunt = add("sentry", "actor", 0, 0, 0);
+	Dod_MohaaEntityMoved(make_id(holder), make_id(grunt));
+	run(0.05f, 0.2f);
+	assert(strstr(log_buf, "<guy immune 35.0 1.0"));	/* bullet 1 + explosion 2 + fall 32 */
+	assert(strstr(log_buf, "<guy immune 2.0 0.0"));
+	assert(strstr(log_buf, "<guy turnspeed 90.0"));
+	assert(strstr(log_buf, "<guy noticescale 200.0"));
+	assert(strstr(log_buf, "<sentry noticescale 50.0"));
+	assert(strstr(log_buf, "<sentry turnspeed 120.0"));
+	assert(!strstr(log_buf, "<tank"));
+	assert(strstr(log_buf, "<guy immune") == strstr(log_buf, "<guy immune 35"));	/* "immune nonsense" sent nothing */
+	Dod_MohaaGetStats(&st);
+	assert(st.errors == 0 && st.unknown_commands == 0);
+}
+
 /* A string used as a listener is the entity of that targetname, as in retail (cabinet.scr hands spawner_create a
    soldier's .target string): fields read and set through it, commands reach the entity */
 static void test_string_as_listener(void)
@@ -1717,6 +1758,7 @@ int main(void)
 	RUN(test_pool_backend);
 	RUN(test_vehicle_drive);
 	RUN(test_cutscene);
+	RUN(test_immune_turnspeed_noticescale);
 	Dod_MohaaShutdown();
 	assert(Dod_MohaaPathNodes(NULL) == 0);
 	printf("dod_mohaa_test: ok\n");
