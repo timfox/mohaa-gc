@@ -214,7 +214,7 @@ static struct {
 	int nsounds;
 	const char *sound_text;
 	struct { uint32_t id; const char *sample; } loops[MAX_LOOPS];
-	struct { uint32_t id; float due; } sound_done[MAX_SOUND_DONE];
+	struct { uint32_t id; float due; uint8_t kind; } sound_done[MAX_SOUND_DONE];	/* kind: DONE_SOUND, DONE_SAY, DONE_TURN */
 	uint32_t sound_misses[MAX_SOUND_MISSES];
 	int nmisses;
 	uint32_t rng;
@@ -262,6 +262,7 @@ static struct {
 } S;
 
 static DodCine *cine(uint32_t id, int create);
+static void done_schedule(uint32_t id, int kind, float duration);
 static int is_player(uint32_t id);
 
 /* ------------------------------------------------------------------ */
@@ -2069,12 +2070,32 @@ static int c_goto(ms_call *c)
 	return 0;
 }
 
+enum { DONE_SOUND = 0, DONE_SAY, DONE_TURN };
+#define DOD_MOHAA_TURN_SPEED 360.0f	/* degrees a second an actor turns at, for "turndone" */
+
 static int c_turnto(ms_call *c)
 {
-	float pos[3];
-	if (!dest_arg(c, 0, pos))
-		return 0;	/* "turnto NULL" clears a facing target in MOHAA; holding still is the same here */
-	return actor_order(c, DOD_MOHAA_TURNTO, pos);
+	const uint32_t id = target_id(c);
+	float pos[3], from[3], ang[3], yaw, d;
+	int r;
+	if (!dest_arg(c, 0, pos)) {
+		/* "turnto NULL" clears a facing target in MOHAA; holding still is the same here */
+		if (ms_call_name(c)[0] == 't' && valid(id))
+			done_schedule(id, DONE_TURN, 0.0f);
+		return 0;
+	}
+	r = actor_order(c, DOD_MOHAA_TURNTO, pos);
+	if (ms_call_name(c)[0] != 't' || !valid(id) || is_node(id))
+		return r;	/* lookat turns the head only: no turndone */
+	/* "turndone" when a turn at the actor's turn speed would have brought it round */
+	get_vec(id, DOD_MOHAA_ORIGIN, from);
+	get_vec(id, DOD_MOHAA_ANGLES, ang);
+	yaw = atan2f(pos[1] - from[1], pos[0] - from[0]) * (180.0f / 3.14159265f);
+	d = fmodf(fabsf(yaw - ang[1]), 360.0f);
+	if (d > 180.0f)
+		d = 360.0f - d;
+	done_schedule(id, DONE_TURN, d / DOD_MOHAA_TURN_SPEED);
+	return r;
 }
 
 /* ---- sounds: MOHAA aliases through maps/<map>.snd ---- */
@@ -2270,16 +2291,18 @@ static float sound_duration(DodSound *r)
 	return r->duration;
 }
 
-static void sound_done_schedule(uint32_t id, float duration)
+/* Timed events a script waits on: "sounddone" after "playsound x wait", "saydone" after an actor's "say" line,
+ * "turndone" after "turnto". Retail keeps one pending callback of each kind per entity; a new one replaces it. */
+static const char *const done_event[] = {"sounddone", "saydone", "turndone"};
+
+static void done_schedule(uint32_t id, int kind, float duration)
 {
 	int i, free_slot = -1;
 	const float due = S.now + (duration > 0.0f ? duration : 0.0f);
 	if (!id)
 		return;
 	for (i = 0; i < MAX_SOUND_DONE; i++) {
-		if (S.sound_done[i].id == id) {
-			/* Retail posts one pending sounddone callback per entity; a new
-			 * playsound ... wait replaces that entity's earlier callback. */
+		if (S.sound_done[i].id == id && S.sound_done[i].kind == kind) {
 			S.sound_done[i].due = due;
 			return;
 		}
@@ -2290,6 +2313,12 @@ static void sound_done_schedule(uint32_t id, float duration)
 		return;
 	S.sound_done[free_slot].id = id;
 	S.sound_done[free_slot].due = due;
+	S.sound_done[free_slot].kind = (uint8_t)kind;
+}
+
+static void sound_done_schedule(uint32_t id, float duration)
+{
+	done_schedule(id, DONE_SOUND, duration);
 }
 
 static void sound_done_think(float now)
@@ -2304,7 +2333,7 @@ static void sound_done_think(float now)
 		if (!valid(id))
 			continue;
 		ent = ms_entity(id);
-		ms_notify(S.vm, &ent, "sounddone");
+		ms_notify(S.vm, &ent, done_event[S.sound_done[i].kind < 3 ? S.sound_done[i].kind : 0]);
 	}
 }
 
@@ -2343,6 +2372,16 @@ static int c_playsound(ms_call *c)
 	DodSound *r = play(c, 0);
 	if (ms_argc(c) > 1 && !strcmp(ms_arg_string(c, 1), "wait"))
 		sound_done_schedule(id, sound_duration(r));
+	return 0;
+}
+
+/* "$actor say <alias>": the actor's line, then "saydone" when it has been spoken (at once when the alias has no
+   sound here, so a dialogue scene never stalls on a missing line). "waittill saydone" holds 236 retail scenes. */
+static int c_say(ms_call *c)
+{
+	const uint32_t id = target_id(c);
+	DodSound *r = play(c, 0);
+	done_schedule(id, DONE_SAY, sound_duration(r));
 	return 0;
 }
 
@@ -3734,7 +3773,7 @@ static void register_commands(ms_vm *vm)
 		{"velocity", MS_ON_ENTITY, c_velocity},
 		{"physics_velocity", MS_ON_ENTITY, c_velocity},
 		{"damage", MS_ON_ENTITY, c_damage},
-		{"say", MS_ON_ENTITY, c_playsound},	/* an actor's line: its sound alias, from the actor */
+		{"say", MS_ON_ENTITY, c_say},	/* an actor's line: its sound alias, from the actor, then "saydone" */
 		{"rotatexup", MS_ON_ENTITY, c_rotate_rel},
 		{"rotatexdown", MS_ON_ENTITY, c_rotate_rel},
 		{"rotateyup", MS_ON_ENTITY, c_rotate_rel},
