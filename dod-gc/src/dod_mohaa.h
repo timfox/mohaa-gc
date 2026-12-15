@@ -58,8 +58,17 @@ enum {
 	/* pos[0]: grenades it carries (MOHAA ammo_grenade) */
 	DOD_MOHAA_GRENADES,
 	/* pos[0]: MOHAA enemysharerange (GoldSrc units; 0 shares with no one) */
-	DOD_MOHAA_SHARE
+	DOD_MOHAA_SHARE,
+	/* "immune" / "removeimmune": pos[0] the DOD_MOHAA_IMMUNE_* kinds, pos[1] 1 adds them, 0 takes them away */
+	DOD_MOHAA_IMMUNE,
+	/* pos[0]: MOHAA turnspeed, degrees a second */
+	DOD_MOHAA_TURNSPEED,
+	/* pos[0]: MOHAA noticescale (100 retail's default; half notices twice as fast) */
+	DOD_MOHAA_NOTICESCALE
 };
+/* Damage kinds for DOD_MOHAA_IMMUNE (the same values as dod_grunts.h's DOD_GRUNT_IMMUNE_*). */
+enum { DOD_MOHAA_IMMUNE_BULLET = 1, DOD_MOHAA_IMMUNE_EXPLOSION = 2, DOD_MOHAA_IMMUNE_FIRE = 4,
+	DOD_MOHAA_IMMUNE_MELEE = 8, DOD_MOHAA_IMMUNE_CRUSH = 16, DOD_MOHAA_IMMUNE_FALL = 32 };
 enum { DOD_MOHAA_TURRET_AIM = 0, DOD_MOHAA_TURRET_START, DOD_MOHAA_TURRET_STOP, DOD_MOHAA_TURRET_BURST,
 	DOD_MOHAA_TURRET_YAWCAP };
 /* Play a sound alias of the map's table (maps/<map>.snd) on an entity: the game's own sounds that retail ties to an

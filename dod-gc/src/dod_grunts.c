@@ -83,6 +83,10 @@ void DodGrunt_Spawn(DodGruntPool *p, int i, int team, float x, float y, float z,
 	p->gun[i] = 0;
 	p->accuracy[i] = 0;
 	p->grenades[i] = 0;
+	p->immune[i] = 0;
+	p->turnspeed[i] = 0;
+	p->notice[i] = 0;
+	p->notice_since[i] = 0.0f;
 	p->next_grenade[i] = now + DOD_GRUNT_GRENADE_GAP * 0.5f;
 	p->state[i] = rush ? DOD_GRUNT_ADVANCE : DOD_GRUNT_WANDER;
 	if (i >= p->cap)
@@ -128,9 +132,20 @@ void DodGrunt_Looked(DodGruntPool *p, int i, float now, int visible, int target,
 		}
 		if ((p->script[i] & DOD_GRUNT_AI_OFF) || p->order[i] != DOD_GRUNT_ORDER_NONE) {
 			p->target[i] = 0;
+			p->notice_since[i] = 0.0f;
 			return;
 		}
+		if (visible && p->notice[i] && !p->target[i] && now - p->target_seen[i] >= DOD_GRUNT_MEMORY) {
+			/* MOHAA noticescale: a new enemy has to stay in sight a moment before it is noticed */
+			if (p->notice_since[i] <= 0.0f)
+				p->notice_since[i] = now;
+			if (now - p->notice_since[i] < DodGrunt_NoticeTime(p, i, dist)) {
+				p->heading[i] = DodGrunt_YawTo(p->x[i], p->y[i], tx, ty);	/* it turns to look */
+				return;
+			}
+		}
 		if (visible) {
+			p->notice_since[i] = 0.0f;
 			p->target[i] = (signed char)target;
 			p->target_x[i] = tx;
 			p->target_y[i] = ty;
@@ -152,6 +167,7 @@ void DodGrunt_Looked(DodGruntPool *p, int i, float now, int visible, int target,
 			return;
 		}
 		p->target[i] = 0;
+		p->notice_since[i] = 0.0f;
 		if (p->state[i] == DOD_GRUNT_SHOOT)
 			p->state[i] = attack ? DOD_GRUNT_ADVANCE : DOD_GRUNT_HOLD;
 		return;
@@ -247,10 +263,10 @@ void DodGrunt_Move(DodGruntPool *p, int i, float now, float dt)
 turn_and_step:
 	if (p->blocked[i])
 		speed = 0.0f;
-	/* The body turns at up to 360 degrees per second. */
+	/* The body turns at up to 360 degrees per second (its MOHAA turnspeed when the script set one). */
 	d = wrap180(want_yaw - p->yaw[i]);
 	{
-		const float step = 360.0f * dt;
+		const float step = DodGrunt_TurnSpeed(p, i) * dt;
 		p->yaw[i] = wrap180(p->yaw[i] + (d > step ? step : (d < -step ? -step : d)));
 	}
 	if (speed > 0.0f) {
@@ -440,6 +456,13 @@ void DodGrunt_SetParam(DodGruntPool *p, int i, int param, float value, float x, 
 		break;
 	case DOD_GRUNT_MINDIST: p->mindist[i] = clamp_short(value); break;
 	case DOD_GRUNT_MAXDIST: p->maxdist[i] = clamp_short(value); break;
+	case DOD_GRUNT_TURNSPEED:
+		/* 4-degree steps; a set turnspeed under 4 still turns, at 4 */
+		p->turnspeed[i] = (unsigned char)(value >= 1020.0f ? 255 : (value > 0.0f && value < 4.0f ? 1 : (int)(value / 4.0f)));
+		break;
+	case DOD_GRUNT_NOTICESCALE:
+		p->notice[i] = (unsigned char)(value >= 2540.0f ? 255 : (int)(value / 10.0f + 0.5f) + 1);
+		break;
 	default: break;
 	}
 }
@@ -683,4 +706,35 @@ int DodGrunt_HearShot(DodGruntPool *p, int shooter_team, float x, float y, float
 		out[n++] = j;
 	}
 	return n;
+}
+
+void DodGrunt_SetImmune(DodGruntPool *p, int i, int kinds, int on)
+{
+	if (on)
+		p->immune[i] |= (unsigned char)kinds;
+	else
+		p->immune[i] &= (unsigned char)~kinds;
+}
+
+int DodGrunt_Immune(const DodGruntPool *p, int i, int kinds)
+{
+	return (p->immune[i] & kinds) != 0;
+}
+
+float DodGrunt_TurnSpeed(const DodGruntPool *p, int i)
+{
+	return p->turnspeed[i] > 0 ? 4.0f * (float)p->turnspeed[i] : DOD_GRUNT_TURN;
+}
+
+float DodGrunt_NoticeTime(const DodGruntPool *p, int i, float dist)
+{
+	float f;
+	if (!p->notice[i])
+		return 0.0f;
+	f = dist / DodGrunt_SightRange(p, i);
+	if (f < 0.1f)
+		f = 0.1f;
+	if (f > 1.0f)
+		f = 1.0f;
+	return DOD_GRUNT_NOTICE * f * (float)(p->notice[i] - 1) / 10.0f;
 }

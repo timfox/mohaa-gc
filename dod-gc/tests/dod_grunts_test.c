@@ -20,8 +20,8 @@ static void test_count(void)
 static void test_row_is_small(void)
 {
 	/* the whole point: a row is tens of bytes, not a client slot */
-	assert(DodGrunt_RowBytes() < 108);
-	assert(sizeof(DodGruntPool) < 6000);
+	assert(DodGrunt_RowBytes() < 116);
+	assert(sizeof(DodGruntPool) < 6500);
 }
 
 static void test_look_budget_and_stagger(void)
@@ -444,6 +444,94 @@ static void test_share_and_hear(void)
 	assert(p.stats.heard == 7);
 }
 
+/* MOHAA immune / removeimmune: kinds add up and come off one by one; a respawn clears them */
+static void test_immune(void)
+{
+	DodGruntPool p;
+	DodGrunt_Init(&p, 3);
+	p.cap = 2;
+	DodGrunt_SpawnScripted(&p, 1, DOD_TEAM_ALLIES, 0, 0, 0, 0, 1.0f);
+	assert(!DodGrunt_Immune(&p, 1, DOD_GRUNT_IMMUNE_BULLET));
+	DodGrunt_SetImmune(&p, 1, DOD_GRUNT_IMMUNE_BULLET | DOD_GRUNT_IMMUNE_EXPLOSION, 1);
+	assert(DodGrunt_Immune(&p, 1, DOD_GRUNT_IMMUNE_BULLET));
+	assert(DodGrunt_Immune(&p, 1, DOD_GRUNT_IMMUNE_EXPLOSION | DOD_GRUNT_IMMUNE_FIRE));
+	assert(!DodGrunt_Immune(&p, 1, DOD_GRUNT_IMMUNE_FIRE));
+	DodGrunt_SetImmune(&p, 1, DOD_GRUNT_IMMUNE_BULLET, 0);
+	assert(!DodGrunt_Immune(&p, 1, DOD_GRUNT_IMMUNE_BULLET) && DodGrunt_Immune(&p, 1, DOD_GRUNT_IMMUNE_EXPLOSION));
+	DodGrunt_SpawnScripted(&p, 1, DOD_TEAM_ALLIES, 0, 0, 0, 0, 1.0f);
+	assert(!DodGrunt_Immune(&p, 1, DOD_GRUNT_IMMUNE_EXPLOSION));
+}
+
+/* MOHAA turnspeed: 90 degrees a second takes a second to turn 90; unset turns at 360 */
+static void test_turnspeed(void)
+{
+	DodGruntPool p;
+	float now = 1.0f;
+	int k;
+	DodGrunt_Init(&p, 3);
+	p.cap = 2;
+	DodGrunt_SpawnScripted(&p, 1, DOD_TEAM_AXIS, 0, 0, 0, 0, now);
+	assert(DodGrunt_TurnSpeed(&p, 1) == DOD_GRUNT_TURN);
+	DodGrunt_SetParam(&p, 1, DOD_GRUNT_TURNSPEED, 90, 0, 0);
+	assert(DodGrunt_TurnSpeed(&p, 1) == 88.0f);	/* 4-degree steps */
+	DodGrunt_SetParam(&p, 1, DOD_GRUNT_TURNSPEED, 92, 0, 0);
+	assert(DodGrunt_TurnSpeed(&p, 1) == 92.0f);
+	DodGrunt_Face(&p, 1, 0, 100);	/* 90 degrees to its left */
+	for (k = 0; k < 5; k++, now += 0.1f)
+		DodGrunt_Move(&p, 1, now, 0.1f);
+	assert(fabsf(p.yaw[1] - 46.0f) < 0.5f);	/* half a second at 92: 46 degrees, not there yet */
+	for (k = 0; k < 6; k++, now += 0.1f)
+		DodGrunt_Move(&p, 1, now, 0.1f);
+	assert(fabsf(p.yaw[1] - 90.0f) < 0.01f);
+	DodGrunt_SetParam(&p, 1, DOD_GRUNT_TURNSPEED, 2, 0, 0);
+	assert(DodGrunt_TurnSpeed(&p, 1) == 4.0f);	/* a set turnspeed under 4 still turns */
+}
+
+/* MOHAA noticescale: a scripted soldier with one takes a moment to notice a new enemy, longer far off and with a
+   larger scale; losing sight starts over; one it remembers is picked up at once; unset notices at once */
+static void test_noticescale(void)
+{
+	DodGruntPool p;
+	DodGrunt_Init(&p, 3);
+	p.cap = 2;
+	DodGrunt_SpawnScripted(&p, 1, DOD_TEAM_AXIS, 0, 0, 0, 0, 1.0f);
+	assert(DodGrunt_NoticeTime(&p, 1, 1000) == 0.0f);
+	DodGrunt_Looked(&p, 1, 2.0f, 1, 3, 900, 0, 900, 0);
+	assert(p.target[1] == 3);	/* unset: at once */
+
+	DodGrunt_SpawnScripted(&p, 1, DOD_TEAM_AXIS, 0, 0, 0, 0, 1.0f);
+	DodGrunt_SetParam(&p, 1, DOD_GRUNT_NOTICESCALE, 100, 0, 0);
+	/* the edge of its sight (1800): 1.5 s; half way: 0.75 s; close by: a tenth; noticescale 50 halves it */
+	assert(fabsf(DodGrunt_NoticeTime(&p, 1, 1800) - 1.5f) < 0.01f);
+	assert(fabsf(DodGrunt_NoticeTime(&p, 1, 900) - 0.75f) < 0.01f);
+	assert(fabsf(DodGrunt_NoticeTime(&p, 1, 10) - 0.15f) < 0.01f);
+	DodGrunt_Looked(&p, 1, 2.0f, 1, 3, 900, 0, 900, 0);
+	assert(p.target[1] == 0 && p.state[1] == DOD_GRUNT_HOLD);	/* seen, not noticed yet */
+	assert(fabsf(p.heading[1]) < 0.01f);	/* it turns to look */
+	DodGrunt_Looked(&p, 1, 2.4f, 1, 3, 900, 0, 900, 0);
+	assert(p.target[1] == 0);
+	DodGrunt_Looked(&p, 1, 2.8f, 1, 3, 900, 0, 900, 0);
+	assert(p.target[1] == 3);	/* 0.8 s in sight: noticed */
+	/* out of sight for longer than it remembers, then back: it has to notice again */
+	DodGrunt_Looked(&p, 1, 3.0f, 0, 0, 0, 0, 0, 0);
+	DodGrunt_Looked(&p, 1, 3.0f + DOD_GRUNT_MEMORY + 1.0f, 1, 3, 900, 0, 900, 0);
+	assert(p.target[1] == 0);
+	/* a look that loses it starts the count over */
+	DodGrunt_Looked(&p, 1, 3.0f + DOD_GRUNT_MEMORY + 1.4f, 0, 0, 0, 0, 0, 0);
+	DodGrunt_Looked(&p, 1, 3.0f + DOD_GRUNT_MEMORY + 1.8f, 1, 3, 900, 0, 900, 0);
+	assert(p.target[1] == 0);
+	/* lost for a moment while fighting: it still remembers, so it picks the enemy up again at once */
+	DodGrunt_Looked(&p, 1, 3.0f + DOD_GRUNT_MEMORY + 2.6f, 1, 3, 900, 0, 900, 0);
+	assert(p.target[1] == 3);
+	DodGrunt_Looked(&p, 1, 3.0f + DOD_GRUNT_MEMORY + 2.9f, 0, 0, 0, 0, 0, 0);
+	DodGrunt_Looked(&p, 1, 3.0f + DOD_GRUNT_MEMORY + 3.2f, 1, 3, 900, 0, 900, 0);
+	assert(p.target[1] == 3);
+	DodGrunt_SetParam(&p, 1, DOD_GRUNT_NOTICESCALE, 50, 0, 0);
+	assert(fabsf(DodGrunt_NoticeTime(&p, 1, 1800) - 0.75f) < 0.01f);
+	DodGrunt_SetParam(&p, 1, DOD_GRUNT_NOTICESCALE, 0, 0, 0);
+	assert(DodGrunt_NoticeTime(&p, 1, 1800) == 0.0f);	/* 0: at once */
+}
+
 int main(void)
 {
 	test_count();
@@ -464,6 +552,9 @@ int main(void)
 	test_accuracy_scale();
 	test_reset_leash();
 	test_share_and_hear();
+	test_immune();
+	test_turnspeed();
+	test_noticescale();
 	printf("dod_grunts_test: ok (row %d bytes, pool %d bytes)\n", DodGrunt_RowBytes(), (int)sizeof(DodGruntPool));
 	return 0;
 }
