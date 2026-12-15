@@ -1,0 +1,25 @@
+[08:10:40] Xash3D GameCube: mem stage=pre-Con_Init total=2.51 Kb delta=2.51 Kb hwm=2.51 Kb map=(none) heap_used=357.72 Kb heap_free=38.19 Kb unclaimed=1.16 Mb
+[08:10:40] Xash3D GameCube: mem stage=post-Con_Init total=83.75 Kb delta=81.24 Kb hwm=83.75 Kb map=(none) heap_used=439.44 Kb heap_free=8.47 Kb unclaimed=1.11 Mb
+[08:10:40] Xash3D GameCube: mem stage=post-XRcon_Init total=84.02 Kb delta=277 bytes hwm=84.02 Kb map=(none) heap_used=439.77 Kb heap_free=8.14 Kb unclaimed=1.11 Mb
+[08:10:40] Xash3D GameCube: mem stage=post-Platform_Init total=84.42 Kb delta=412 bytes hwm=84.42 Kb map=(none) heap_used=440.24 Kb heap_free=43.66 Kb unclaimed=1.07 Mb
+[08:10:40] Xash3D GameCube: mem stage=searchpaths total=115.21 Kb delta=30.79 Kb hwm=115.21 Kb map=(none) heap_used=639.38 Kb heap_free=40.52 Kb unclaimed=904 Kb
+[08:10:40] Xash3D GameCube: mem stage=pre-SV_Init boot reserve release total=128.21 Kb delta=12.99 Kb hwm=128.21 Kb map=(none) heap_used=783.26 Kb heap_free=288.65 Kb unclaimed=512 Kb
+[08:10:40] Xash3D GameCube: mem stage=server progs total=170.79 Kb delta=42.58 Kb hwm=170.79 Kb map=(none) heap_used=833.15 Kb heap_free=238.76 Kb unclaimed=512 Kb
+[08:10:42] Xash3D GameCube: mem stage=bsp-buffer-release total=218.32 Kb delta=47.53 Kb hwm=218.32 Kb map=m1l1 heap_used=1.29 Mb heap_free=150.95 Kb unclaimed=112 Kb
+[08:10:43] Xash3D GameCube: mem stage=map active total=222.13 Kb delta=6.11 Kb hwm=222.13 Kb map=m1l1 heap_used=1.18 Mb heap_free=264.47 Kb unclaimed=112 Kb
+[08:10:43] Xash3D GameCube: MAP_READY m1l1
+Xash3D GameCube: MAP_READY m1l1
+[08:10:43] Xash3D GameCube: mem stage=newgame world present total=238.26 Kb delta=16.13 Kb hwm=238.26 Kb map=m1l1 heap_used=953.69 Kb heap_free=234.22 Kb unclaimed=396 Kb
+[08:11:23] GRUNT 52 throws a grenade 445 units, at -1892 -2542 77
+[08:11:23] grenade 8 at -1621 -2736 141 vel 556 fuse 4.8 magic 1 think 0.1
+[08:11:23] grenade 8 at -1734 -2655 128 vel 563 fuse 4.5 magic 1 think 0.0
+[08:11:24] grenade 8 at -1847 -2574 91 vel 588 fuse 4.3 magic 1 think 0.1
+[08:11:24] grenade 8 at -1959 -2494 37 vel 544 fuse 4.0 magic 1 think 0.0
+[08:11:24] grenade 8 at -2036 -2422 45 vel 455 fuse 3.8 magic 1 think 0.1
+[08:11:24] grenade 8 at -2042 -2398 43 vel 93 fuse 3.5 magic 1 think 0.0
+[08:11:25] grenade 8 at -2042 -2398 43 vel 0 fuse 3.3 magic 1 think 0.1
+[08:11:25] grenade 8 at -2042 -2398 43 vel 0 fuse 3.0 magic 1 think 0.0
+[08:11:25] grenade 8 at -2042 -2398 43 vel 0 fuse 2.8 magic 1 think 0.1
+[08:11:25] grenade 8 at -2042 -2398 43 vel 0 fuse 2.5 magic 1 think 0.0
+[08:11:26] grenade 8 at -2042 -2398 43 vel 0 fuse 2.3 magic 1 think 0.1
+[08:11:26] GRUNT 9 runs from a grenade

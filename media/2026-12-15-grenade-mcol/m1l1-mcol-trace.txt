@@ -1,0 +1,14 @@
+Host trace of the 2026-11-27 m1l1 grenade flight (media/2026-11-27-grunt-grenades/m1l1-throw-log.txt)
+against maps/m1l1.mcol with tools/mesh_collision.py trace_box, 2-unit box (-1..1):
+
+segment (-611,-2796,141) -> (-515,-2829,178): hit at fraction 0.45, normal (-0.05, 0.95, 0.31)
+mcol surface under the logged points: (-611,-2796) z 107; (-515,-2829) z 227 (grenade logged at 178);
+(-420,-2861) z 321 (grenade at 212)
+
+The engine skips the .mcol sweep for a zero-size box (PM_ClipToWorldMesh returns early), so the
+point-size grenade went on under that slope on the BSP proxy and rolled to 20 -3106 332, about
+1300 units past its 637-unit target.
+
+Dolphin A/B on engine 5942f32 (2026-12-15), same throw (GRUNT 52, 445 units, at -1892 -2542 77):
+before (point) and after (2-unit box) both land at -2042 -2398 43 and stop: that spot has no .mcol
+brush (BSP floor), so the box changes nothing there.
