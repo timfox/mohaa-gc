@@ -195,7 +195,7 @@ def stage_menu(sources, game_root, maps, work):
     menu = mohaa_menu.room_menu(sources)
     if menu:   # the retail menu's hotspots, sign, Quit and click sounds (resource/gc_menu/mohaa_main.txt)
         written += mohaa_menu.write_room_menu(menu, game_root)
-    for page in mohaa_menu.PAGES:   # the options desk, the game type cards and the Create Server form (resource/gc_menu/mohaa_<page>.txt)
+    for page in mohaa_menu.PAGES:   # the options desk, game type cards, Create Server form, Multiplayer page and war records (resource/gc_menu/mohaa_<page>.txt)
         pm = mohaa_menu.page_menu(sources, page)
         if pm:
             written += mohaa_menu.write_page(pm, game_root, page)
@@ -682,7 +682,8 @@ def stage_props(sources, game_root, maps, work):
 
 
 # name -> function, in the order they run (maps before the bakes that read the compiled map). movie is
-# tools/intro_movie.py: media/mohaa_intro.gcvid + .gcpcm, which the boot playlist plays and A/B/Start skips.
+# tools/intro_movie.py: media/mohaa_ealogo, mohaa_2015 and mohaa_intro (.gcvid + .gcpcm), which the boot
+# playlist plays in retail order and A/B/Start skips one at a time.
 STAGES = {
     "menu": stage_menu,
     "loading": stage_loading,

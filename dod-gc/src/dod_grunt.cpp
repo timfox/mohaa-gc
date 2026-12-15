@@ -142,9 +142,26 @@ void DodGrunts_PrecacheBodies( void )
 int CDodGrunt::TakeDamage( entvars_t *pevInflictor, entvars_t *pevAttacker, float flDamage, int bitsDamageType )
 {
 	(void)pevInflictor;
-	(void)bitsDamageType;
 	if( m_slot < 0 || m_slot >= DOD_GRUNT_MAX || pev->takedamage == DAMAGE_NO )
 		return 0;
+	/* MOHAA "immune": the kinds of damage a scripted soldier ignores */
+	if( g_pool.immune[m_slot] ) {
+		int kinds = 0;
+		if( bitsDamageType & DMG_BULLET )
+			kinds |= DOD_GRUNT_IMMUNE_BULLET;
+		if( bitsDamageType & ( DMG_BLAST | DMG_MORTAR ) )
+			kinds |= DOD_GRUNT_IMMUNE_EXPLOSION;
+		if( bitsDamageType & ( DMG_BURN | DMG_SLOWBURN ) )
+			kinds |= DOD_GRUNT_IMMUNE_FIRE;
+		if( bitsDamageType & ( DMG_CLUB | DMG_SLASH ) )
+			kinds |= DOD_GRUNT_IMMUNE_MELEE;
+		if( bitsDamageType & DMG_CRUSH )
+			kinds |= DOD_GRUNT_IMMUNE_CRUSH;
+		if( bitsDamageType & DMG_FALL )
+			kinds |= DOD_GRUNT_IMMUNE_FALL;
+		if( kinds && DodGrunt_Immune( &g_pool, m_slot, kinds ) )
+			return 0;
+	}
 	/* Friendly fire does not hurt a grunt: it is fodder for the other side. */
 	CBaseEntity *who = pevAttacker ? CBaseEntity::Instance( pevAttacker ) : NULL;
 	if( who && who->IsPlayer() && DodGC_PlayerTeam( (CBasePlayer *)who ) == (int)g_pool.team[m_slot] )
@@ -379,6 +396,9 @@ int DodGrunts_ScriptOrder( edict_t *ed, int order, const float pos[3] )
 	case DOD_MOHAA_SIGHT: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_SIGHT_RANGE, pos[0], 0, 0 ); break;
 	case DOD_MOHAA_HEARING: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_HEARING, pos[0], 0, 0 ); break;
 	case DOD_MOHAA_SHARE: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_SHARE_RANGE, pos[0], 0, 0 ); break;
+	case DOD_MOHAA_TURNSPEED: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_TURNSPEED, pos[0], 0, 0 ); break;
+	case DOD_MOHAA_NOTICESCALE: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_NOTICESCALE, pos[0], 0, 0 ); break;
+	case DOD_MOHAA_IMMUNE: DodGrunt_SetImmune( &g_pool, i, (int)pos[0], pos[1] > 0.0f ); break;
 	case DOD_MOHAA_FOV: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_FOV, pos[0], 0, 0 ); break;
 	case DOD_MOHAA_LEASH: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_LEASH, pos[0], 0, 0 ); break;
 	case DOD_MOHAA_TETHER: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_TETHER, 0, pos[0], pos[1] ); break;

@@ -57,7 +57,7 @@ rsync -a --delete \
 # names it. Logo strip for the menu banner.
 rsync -a "$DODGC_CONTENT_VALVE/media/logo.avi" "$BUILD_DATA/media/" 2>/dev/null || true
 rm -f "$BUILD_DATA/media/valve.avi" "$BUILD_DATA/media/sierra.avi"
-printf '%s\n' ${DODGC_STARTUP_VIDS:-media/mohaa_intro.avi} > "$BUILD_DATA/media/StartupVids.txt"
+printf '%s\n' ${DODGC_STARTUP_VIDS:-media/mohaa_ealogo.avi media/mohaa_2015.avi media/mohaa_intro.avi} > "$BUILD_DATA/media/StartupVids.txt"
 # Prefer DoD logo_game; also expose as logo.tga for GC menu baker.
 if [[ -f "$BUILD_DATA/resource/logo_game.tga" && ! -f "$BUILD_DATA/resource/logo.tga" ]]; then
 	cp -f "$BUILD_DATA/resource/logo_game.tga" "$BUILD_DATA/resource/logo.tga"

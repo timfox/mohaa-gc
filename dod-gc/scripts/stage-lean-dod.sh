@@ -618,16 +618,18 @@ fi
 cp -f "$SRC/config.cfg" "$LEAN/" 2>/dev/null || true
 cp -f "$SRC/autoexec.cfg" "$LEAN/" 2>/dev/null || printf '\n' > "$LEAN/autoexec.cfg"
 
-# Boot intro: MOHAA's own cinematic, read from the player's SD card. The disc carries no movie,
-# only this playlist; tools/mohaa_sd.py (movie stage) writes sd:/xash3d/mohaa/media/mohaa_intro.gcvid
-# + .gcpcm from the player's MOHAA, and the mohaa game (mohaagc.dol) reads them from the card. With no movie on the
-# card the engine skips the entry and opens the menu; A, B or Start skips it while it plays.
+# Boot movies, in retail MOHAA's order: the EA logo, the 2015 logo, then the intro cinematic, read
+# from the player's SD card. The disc carries no movie, only this playlist; tools/mohaa_sd.py (movie
+# stage) writes sd:/xash3d/mohaa/media/mohaa_ealogo, mohaa_2015 and mohaa_intro (.gcvid + .gcpcm) from
+# the player's MOHAA, and the mohaa game (mohaagc.dol) reads them from the card. The engine skips an
+# entry that is not on the card (none: straight to the menu); A, B or Start skips the movie that is
+# playing and goes to the next one, as a key press does in retail.
 # valve.avi is no longer staged: the disc builder replaces the playlist with sierra/valve whenever it
 # finds them. DODGC_STARTUP_VIDS overrides the list (space-separated, e.g. "media/valve.avi" plus
 # DODGC_STAGE_VALVE_INTRO=1 for the old Valve intro).
 mkdir -p "$LEAN/media"
 if [[ "${DODGC_STAGE_INTRO:-1}" == "1" ]]; then
-	printf '%s\n' ${DODGC_STARTUP_VIDS:-media/mohaa_intro.avi} > "$LEAN/media/StartupVids.txt"
+	printf '%s\n' ${DODGC_STARTUP_VIDS:-media/mohaa_ealogo.avi media/mohaa_2015.avi media/mohaa_intro.avi} > "$LEAN/media/StartupVids.txt"
 	echo "staged intro playlist: $(tr '\n' ' ' < "$LEAN/media/StartupVids.txt")(movie read from SD)"
 	if [[ "${DODGC_STAGE_VALVE_INTRO:-0}" == "1" && -f "$VALVE/media/valve.avi" ]]; then
 		cp -f "$VALVE/media/valve.avi" "$LEAN/media/"

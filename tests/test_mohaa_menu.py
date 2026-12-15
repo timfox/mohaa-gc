@@ -288,6 +288,60 @@ linkcvar "ui_maxclients"
 }
 """
 
+MP_URC = """menu "multiplayer" 640 480 NONE 0
+resource
+Label
+{
+rect 0 0 512 512
+shader "desk_a"
+}
+resource
+Button
+{
+name "Disconnect"
+rect 40 300 128 32
+shader "menu_button_trans"
+hovershader "menu_button_glow"
+stuffcommand "disconnect; pushmenu multiplayer"
+}
+resource
+Button
+{
+name "Join"
+rect 40 200 128 32
+shader "menu_button_trans"
+hovershader "menu_button_glow"
+stuffcommand "pushmenu joingame"
+}
+resource
+Button
+{
+name "Start"
+rect 40 100 128 32
+shader "menu_button_trans"
+hovershader "menu_button_glow"
+stuffcommand "pushmenu multiplayerstart"
+}
+resource
+Button
+{
+name "Options"
+rect 300 100 128 32
+shader "menu_button_trans"
+hovershader "menu_button_glow"
+stuffcommand "ui_getplayermodel; pushmenu mpoptions"
+}
+resource
+Button
+{
+name "map room"
+rect 300 300 128 32
+shader "menu_button_trans"
+hovershader "menu_button_glow"
+stuffcommand "popmenu 0"
+}
+"""
+
 SERVERBACK = """resource Label { name "Default" rect 0 0 512 512 fgcolor 0.00 0.00 0.00 1.00 shader "serverback_a" }
 resource
 Label
@@ -366,6 +420,7 @@ def make_page_pak(path):
         z.writestr("ui/options_main.urc", OPTIONS_URC)
         z.writestr("ui/multiplayerstart.urc", GAMETYPE_URC.replace("\n", "\r\n"))   # retail urcs are CRLF
         z.writestr("ui/multiplayerstart_ffa.urc", FFA_URC.replace("\n", "\r\n"))
+        z.writestr("ui/multiplayer.urc", MP_URC.replace("\n", "\r\n"))
         z.writestr("ui/serverback.inc", SERVERBACK)
         z.writestr("textures/mohmenu/ffaserverback.tga", tga((230, 220, 190), (512, 432)))
         z.writestr("scripts/mohmenu.shader", SHADER + PAGE_SHADER)
@@ -554,6 +609,15 @@ class MenuTest(unittest.TestCase):
             self.assertIn("field hostname 260 314 292 28 0 0 0\n", text)
             self.assertIn("spot start 264 416 112 16 ", text)
             self.assertIn("button back 8 440 96 24 ", text)
+
+    def test_multiplayer_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_page_pak(os.path.join(tmp, "pak1.pk3"))
+            menu = mohaa_menu.page_menu([tmp], "multiplayer")
+            # top to bottom, left to right; Disconnect is not taken for its "pushmenu multiplayer"
+            self.assertEqual([a for a, _, _, _ in menu["spots"]], ["start", "mpoptions", "join", "disconnect"])
+            self.assertEqual(menu["buttons"], [])          # the map room's back is an invisible hit box
+            self.assertIsNone(mohaa_menu.page_menu([tmp], "records"))   # no war_records.urc in this pak
 
     def test_no_page(self):
         with tempfile.TemporaryDirectory() as tmp:

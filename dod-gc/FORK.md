@@ -31,10 +31,12 @@ MOHAA changes since the fork:
   from the player's MOHAA lives on `sd:/xash3d/mohaa/` (tools/mohaa_sd.py). `DODGC_GAME=dod` builds
   plain DoD-GC. `DODGC_MOHAA_TEST_DIR` puts converted content on a Dolphin test disc, since Dolphin
   cannot emulate the SD adapter.
-- Boot intro: the disc only names `media/mohaa_intro.avi` in `StartupVids.txt` (no movie, no
-  valve.avi). The converter's movie stage writes the player's intro to
-  `sd:/xash3d/mohaa/media/mohaa_intro.gcvid` + `.gcpcm`. A, B or Start skips it; with no movie on the
-  card the menu opens straight away.
+- Boot movies, in retail order: the disc only names `media/mohaa_ealogo.avi`, `media/mohaa_2015.avi`
+  and `media/mohaa_intro.avi` in `StartupVids.txt` (no movie, no valve.avi). The converter's movie
+  stage writes the player's EAlogo.RoQ, 2015intro.RoQ and intro.RoQ to
+  `sd:/xash3d/mohaa/media/mohaa_ealogo`, `mohaa_2015` and `mohaa_intro` (`.gcvid` + `.gcpcm`). A, B
+  or Start skips the movie that is playing and goes to the next; a movie that is not on the card is
+  skipped, and with none the menu opens straight away.
 - MOHAA lean HUD without an SDK hook: `integrate-dod-gameplay.py` adds the whole MOHAA block to
   hlsdk-portable's lean `CHud::Redraw` (retail health/ammo/crosshair in `CHudDod::DrawMohaaVitals`,
   compass and tips in `DrawMohaa`) and makes `gc_quality` read 0 for the mohaa game, so a fresh

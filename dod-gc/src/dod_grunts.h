@@ -23,7 +23,8 @@ extern "C" {
 
 /* pool size; one edict each, so also the most edicts they can take. 56: MOHAA's m2l2a places 51 soldiers and m1l1
  * 54, all named by their scripts, so a 48-slot pool left some waiting. A row is under 100 bytes and the grunt edicts
- * come out of the static edict table (m2l2a used 372 of 460 with 48), so 8 more cost about 0.8 KB of BSS. */
+ * come out of the static edict table (m2l2a used 372 of 460 with 48), so 8 more cost about 0.8 KB of BSS. Immune,
+ * turnspeed and noticescale took the row from 106 to 113 bytes (392 bytes of BSS for the pool). */
 #define DOD_GRUNT_MAX 56
 #define DOD_GRUNT_EDICT_RESERVE 24	/* edicts always left free for players, gibs, grenades, temp entities */
 #define DOD_GRUNT_SENSE_BUDGET 4	/* line-of-sight looks per frame, all grunts together */
@@ -115,6 +116,10 @@ typedef struct DodGruntPool {
 	unsigned char gun[DOD_GRUNT_MAX];	/* MOHAA "gun": 0 its side's rifle, DOD_GRUNT_GUN_NONE unarmed, else weapon id + 1 */
 	unsigned char accuracy[DOD_GRUNT_MAX];	/* MOHAA "accuracy" 0..100 + 1 (0: the default curve) */
 	unsigned char grenades[DOD_GRUNT_MAX];	/* MOHAA "ammo_grenade" + 1 (0: its side's default) */
+	unsigned char immune[DOD_GRUNT_MAX];	/* MOHAA "immune": DOD_GRUNT_IMMUNE_* damage it ignores */
+	unsigned char turnspeed[DOD_GRUNT_MAX];	/* MOHAA "turnspeed" / 4, degrees a second (0: DOD_GRUNT_TURN) */
+	unsigned char notice[DOD_GRUNT_MAX];	/* MOHAA "noticescale" / 10 + 1, to 2540 (0: notices at once) */
+	float notice_since[DOD_GRUNT_MAX];	/* when the enemy it is noticing came into sight; 0 none */
 	float next_grenade[DOD_GRUNT_MAX];	/* no throw before this */
 	float order_best[DOD_GRUNT_MAX];	/* nearest it has come to the order point */
 	float order_stall_at[DOD_GRUNT_MAX];	/* when a stalled order gives up and arrives; < 0 not started */
@@ -124,6 +129,32 @@ typedef struct DodGruntPool {
 } DodGruntPool;
 
 #define DOD_GRUNT_MEMORY 4.0f
+
+/* MOHAA "immune <kind>...": damage a scripted soldier ignores (a cutscene's cast that must not die to a stray shot).
+ * The host maps its own damage types onto these; dod_mohaa.h's DOD_MOHAA_IMMUNE_* use the same values. */
+enum {
+	DOD_GRUNT_IMMUNE_BULLET = 1 << 0,	/* bullet, fast_bullet, shotgun, aagun, vehicle */
+	DOD_GRUNT_IMMUNE_EXPLOSION = 1 << 1,	/* explosion, grenade, rocket, explodewall, landmine, flashbang */
+	DOD_GRUNT_IMMUNE_FIRE = 1 << 2,		/* fire, on_fire, lava */
+	DOD_GRUNT_IMMUNE_MELEE = 1 << 3,	/* bash, impact, impale, thrownobject */
+	DOD_GRUNT_IMMUNE_CRUSH = 1 << 4,	/* crush, crush_every_frame */
+	DOD_GRUNT_IMMUNE_FALL = 1 << 5		/* falling */
+};
+/* "immune" adds kinds (on 1), "removeimmune" takes them away (on 0). */
+void DodGrunt_SetImmune(DodGruntPool *p, int i, int kinds, int on);
+/* 1 when grunt i ignores damage of any of these kinds */
+int DodGrunt_Immune(const DodGruntPool *p, int i, int kinds);
+
+/* Turning: the body turns at DOD_GRUNT_TURN degrees a second, or its MOHAA "turnspeed". */
+#define DOD_GRUNT_TURN 360.0f
+float DodGrunt_TurnSpeed(const DodGruntPool *p, int i);
+
+/* Noticing (MOHAA "noticescale", 100 the retail default; half notices twice as fast): a scripted soldier with a
+ * noticescale set takes a moment to notice an enemy that comes into sight, DOD_GRUNT_NOTICE seconds at the edge of its
+ * sight range down to a tenth of that close by, times noticescale / 100. The enemy has to stay in sight that long; a
+ * look that loses it starts over. Without one it notices at once, as before. */
+#define DOD_GRUNT_NOTICE 1.5f
+float DodGrunt_NoticeTime(const DodGruntPool *p, int i, float dist);
 
 /* MOHAA "accuracy" (0..100, retail soldiers mostly 20..100): a factor on the hit chance, 1 at 50 or when unset */
 float DodGrunt_AccuracyScale(const DodGruntPool *p, int i);
@@ -204,7 +235,10 @@ void DodGrunt_SetAttack(DodGruntPool *p, int i, int on);
  * leash centre (x, y). LEASH centres on the actor's spot now when x and y are both 0; a negative LEASH value keeps
  * the radius and only re-centres it there (MOHAA resetleash). */
 enum { DOD_GRUNT_SIGHT_RANGE = 0, DOD_GRUNT_HEARING, DOD_GRUNT_FOV, DOD_GRUNT_LEASH, DOD_GRUNT_TETHER,
-	DOD_GRUNT_MINDIST, DOD_GRUNT_MAXDIST, DOD_GRUNT_SHARE_RANGE };
+	DOD_GRUNT_MINDIST, DOD_GRUNT_MAXDIST, DOD_GRUNT_SHARE_RANGE,
+	DOD_GRUNT_TURNSPEED,	/* degrees a second */
+	DOD_GRUNT_NOTICESCALE	/* MOHAA noticescale (100 retail's default; 0 notices at once) */
+};
 void DodGrunt_SetParam(DodGruntPool *p, int i, int param, float value, float x, float y);
 /* the sight range, hearing range and cosine of the half field of view this grunt looks with */
 float DodGrunt_SightRange(const DodGruntPool *p, int i);

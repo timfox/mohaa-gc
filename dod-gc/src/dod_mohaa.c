@@ -1753,6 +1753,11 @@ static void spawn_actor_keys(uint32_t id, const char *const *keys, const char *c
 			order = DOD_MOHAA_MAXDIST;
 		else if (!strcmp(keys[i], "enemysharerange"))
 			order = DOD_MOHAA_SHARE;
+		else if ((!strcmp(keys[i], "turnspeed") || !strcmp(keys[i], "noticescale")) && S.be.actor) {
+			float v[3] = {0, 0, 0};
+			v[0] = f;
+			S.be.actor(id, keys[i][0] == 't' ? DOD_MOHAA_TURNSPEED : DOD_MOHAA_NOTICESCALE, v);
+		}
 		if (order >= 0 && S.be.actor) {
 			pos[0] = f * DOD_MOHAA_SCALE;
 			S.be.actor(id, order, pos);
@@ -2779,6 +2784,74 @@ static int c_ammo_grenade(ms_call *c)
 	return 0;
 }
 
+/* ASCII, case-blind: script words come as the mapper typed them */
+static int strcasecmp_ascii(const char *a, const char *b)
+{
+	for (;; a++, b++) {
+		int x = (unsigned char)*a, y = (unsigned char)*b;
+		if (x >= 'A' && x <= 'Z')
+			x += 32;
+		if (y >= 'A' && y <= 'Z')
+			y += 32;
+		if (x != y || !x)
+			return x - y;
+	}
+}
+
+/* "$guy immune bullet grenade" / "removeimmune bullet": MOHAA means-of-death names to the damage kinds a soldier
+   ignores. A name the port has no kind for is skipped; on something that is no actor (a vehicle) it does nothing. */
+static int immune_kinds(ms_call *c)
+{
+	static const struct { const char *name; int kind; } mods[] = {
+		{"bullet", DOD_MOHAA_IMMUNE_BULLET}, {"fast_bullet", DOD_MOHAA_IMMUNE_BULLET},
+		{"shotgun", DOD_MOHAA_IMMUNE_BULLET}, {"aagun", DOD_MOHAA_IMMUNE_BULLET}, {"vehicle", DOD_MOHAA_IMMUNE_BULLET},
+		{"explosion", DOD_MOHAA_IMMUNE_EXPLOSION}, {"grenade", DOD_MOHAA_IMMUNE_EXPLOSION},
+		{"rocket", DOD_MOHAA_IMMUNE_EXPLOSION}, {"explodewall", DOD_MOHAA_IMMUNE_EXPLOSION},
+		{"landmine", DOD_MOHAA_IMMUNE_EXPLOSION}, {"flashbang", DOD_MOHAA_IMMUNE_EXPLOSION},
+		{"fire", DOD_MOHAA_IMMUNE_FIRE}, {"on_fire", DOD_MOHAA_IMMUNE_FIRE}, {"lava", DOD_MOHAA_IMMUNE_FIRE},
+		{"bash", DOD_MOHAA_IMMUNE_MELEE}, {"impact", DOD_MOHAA_IMMUNE_MELEE}, {"impale", DOD_MOHAA_IMMUNE_MELEE},
+		{"thrownobject", DOD_MOHAA_IMMUNE_MELEE},
+		{"crush", DOD_MOHAA_IMMUNE_CRUSH}, {"crush_every_frame", DOD_MOHAA_IMMUNE_CRUSH},
+		{"falling", DOD_MOHAA_IMMUNE_FALL},
+	};
+	int k, a, kinds = 0;
+	for (a = 0; a < ms_argc(c); a++) {
+		const char *name = ms_arg_string(c, a);
+		for (k = 0; name && k < (int)(sizeof(mods) / sizeof(mods[0])); k++)
+			if (!strcasecmp_ascii(name, mods[k].name))
+				kinds |= mods[k].kind;
+	}
+	return kinds;
+}
+
+static int immune_cmd(ms_call *c, int on)
+{
+	float pos[3] = {0, 0, 0};
+	if (!S.be.actor || !is_actor_id(target_id(c)))
+		return 0;
+	pos[0] = (float)immune_kinds(c);
+	pos[1] = on ? 1.0f : 0.0f;
+	if (pos[0] > 0.0f)
+		S.be.actor(target_id(c), DOD_MOHAA_IMMUNE, pos);
+	return 0;
+}
+static int c_immune(ms_call *c) { return immune_cmd(c, 1); }
+static int c_removeimmune(ms_call *c) { return immune_cmd(c, 0); }
+
+/* "$guy turnspeed 90" (degrees a second) and "$guy noticescale 200" (100 is retail's default; half notices twice
+   as fast): only actors have them */
+static int actor_number(ms_call *c, int order)
+{
+	float pos[3] = {0, 0, 0};
+	if (!S.be.actor || !is_actor_id(target_id(c)))
+		return 0;
+	pos[0] = ms_arg_float(c, 0);
+	S.be.actor(target_id(c), order, pos);
+	return 0;
+}
+static int c_turnspeed(ms_call *c) { return actor_number(c, DOD_MOHAA_TURNSPEED); }
+static int c_noticescale(ms_call *c) { return actor_number(c, DOD_MOHAA_NOTICESCALE); }
+
 static int c_ignored(ms_call *c)
 {
 	(void)c;
@@ -3518,7 +3591,7 @@ void Dod_MohaaEntityKey(uint32_t id, const char *key, const char *value)
 static const char *const MAP_ACTOR_KEYS[] = {
 	"type_idle", "patrolpath", "alarmnode", "alarmthread", "type_attack", "type_disguise", "disguise_range",
 	"disguise_period", "disguise_level", "sight", "hearing", "fov", "leash", "mindist", "maxdist", "gun",
-	"accuracy", "ammo_grenade", "enemysharerange",
+	"accuracy", "ammo_grenade", "enemysharerange", "turnspeed", "noticescale",
 };
 
 static void apply_map_actor_keys(uint32_t id)
@@ -3753,12 +3826,12 @@ static void register_commands(ms_vm *vm)
 		{"targetname", MS_ON_ENTITY, c_targetname_cmd},
 		{"stopsound", MS_ON_ENTITY | MS_ON_THREAD, c_stoploopsound},
 		/* accepted, no effect in the port (each a reason): grenade style, preferred weapon, notice and spread
-		   tuning, the PC menus and mouse, model caching, the HUD stopwatch, the BSP transition
+		   tuning (noticescale is bound), the PC menus and mouse, model caching, the HUD stopwatch, the BSP transition
 		   flag, vehicle animation/size/drive chain, a vehicle's turret slot */
 		{"type_grenade", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"perferredweapon", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"preferredweapon", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
-		{"noticescale", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
+		{"noticescale", MS_ON_ENTITY | MS_ON_THREAD, c_noticescale},
 		{"bulletspread", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"showmenu", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"hidemenu", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
@@ -3771,9 +3844,9 @@ static void register_commands(ms_vm *vm)
 		{"setsize", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"nextdrive", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"turret", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
-		/* damage types a soldier ignores ("immune bullet"): grunts take every hit */
-		{"immune", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
-		{"removeimmune", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
+		/* damage kinds a soldier ignores ("immune bullet grenade") */
+		{"immune", MS_ON_ENTITY | MS_ON_THREAD, c_immune},
+		{"removeimmune", MS_ON_ENTITY | MS_ON_THREAD, c_removeimmune},
 		/* the bounding entity for a vehicle's collision: brush collision is the map's here */
 		{"setcollisionentity", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"triggerable", MS_ON_ENTITY, c_triggerable},
@@ -3797,7 +3870,7 @@ static void register_commands(ms_vm *vm)
 		{"setplayerusable", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"threatbias", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"unbind", MS_ON_ENTITY | MS_ON_THREAD, c_unglue},
-		{"turnspeed", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
+		{"turnspeed", MS_ON_ENTITY | MS_ON_THREAD, c_turnspeed},
 		{"vehiclespeed", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
 		{"burstfiresettings", MS_ON_ENTITY | MS_ON_THREAD, c_turret_cmd},
 		{"removeondeath", MS_ON_ENTITY | MS_ON_THREAD, c_ignored},
