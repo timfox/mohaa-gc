@@ -26,8 +26,8 @@ It also writes the retail menu's working parts, which mainui turns into MOHAA's 
                                             loaded only while lit), its sign, the Quit / Back to game art
     sound/mohaa/menu/*.wav                  sound/menu/apply.wav and back.wav as 22 kHz mono PCM
 
-and the retail pages after it (PAGES): the options desk, the game type cards and the Free-For-All
-Create Server form, each as resource/gc_menu/mohaa_<page>.txt, its picture in four quadrants
+and the retail pages after it (PAGES): the options desk, the game type cards, the Free-For-All
+Create Server form, the Multiplayer page and the war records desk, each as resource/gc_menu/mohaa_<page>.txt, its picture in four quadrants
 (bg_<page>_<r>_<c>.cmp) and its parts under resource/gc_menu/mohaa/<page>/. The form also lists its
 fields ("field <name> x y w h r g b"): where the GameCube form writes the server name, map and players.
 
@@ -374,6 +374,20 @@ PAGES = {
         (re.compile(r"pushmenu\s+multiplayerstart_team", re.I), "team"),
         (re.compile(r"pushmenu\s+multiplayerstart_round", re.I), "round"),
         (re.compile(r"pushmenu\s+multiplayerstart_obj", re.I), "obj"),
+        (re.compile(r"popmenu", re.I), "back"),
+    )),
+    # the war room's Multiplayer door ("disconnect; pushmenu multiplayer" is Disconnect, so it goes first)
+    "multiplayer": ("ui/multiplayer.urc", (
+        (re.compile(r"^\s*disconnect\b", re.I), "disconnect"),
+        (re.compile(r"pushmenu\s+mpoptions", re.I), "mpoptions"),
+        (re.compile(r"pushmenu\s+multiplayerstart", re.I), "start"),
+        (re.compile(r"pushmenu\s+joingame", re.I), "join"),
+        (re.compile(r"popmenu", re.I), "back"),
+    )),
+    # the war records desk: Load/Save ("pushmenu_sp loadsave; pushmenu_dm loadsave_mp") and the medals
+    "records": ("ui/war_records.urc", (
+        (re.compile(r"pushmenu(_sp)?\s+loadsave\b", re.I), "loadsave"),
+        (re.compile(r"pushmenu\s+medals", re.I), "medals"),
         (re.compile(r"popmenu", re.I), "back"),
     )),
     # Create Server: the Free-For-All form (mainui CreateGame.cpp puts its fields on the picture)
