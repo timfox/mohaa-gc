@@ -1319,6 +1319,55 @@ static void test_cutscene(void)
 	Dod_MohaaShutdown();
 }
 
+/* A scripted dialogue scene (m2l3's guards in the vents, m6l3d's gas): each line is "say" then "waittill saydone",
+   turns are "turnto" then "waittill turndone". Before, neither event came and the scene stopped at its first line. */
+static void test_dialogue_scene(void)
+{
+	static unsigned char wav[44 + 22050 * 2 * 3 / 2];	/* 1.5 s of 22 kHz 16-bit mono */
+	DodMohaaBackend b = backend();
+	const uint32_t n = sizeof(wav) - 44;
+	reset();
+	memset(wav, 0, sizeof(wav));
+	memcpy(wav, "RIFF", 4); put_u32(wav + 4, 36 + n); memcpy(wav + 8, "WAVEfmt ", 8);
+	put_u32(wav + 16, 16); wav[20] = 1; wav[22] = 1; put_u32(wav + 24, 22050); put_u32(wav + 28, 44100);
+	wav[32] = 2; wav[34] = 16; memcpy(wav + 36, "data", 4); put_u32(wav + 40, n);
+	add("officer", "actor", 0, 0, 0);
+	add("soldier", "actor", 100, 0, 0);
+	files[0][0] = "maps/d.scr";
+	files[0][1] =
+		"main:\n"
+		"\tlevel waittill spawn\n"
+		"\t$officer say den_check\n"
+		"\t$officer waittill saydone\n"
+		"\tprintln (\"line1 \" + level.time)\n"
+		"\t$soldier say den_not_converted\n"
+		"\t$soldier waittill saydone\n"
+		"\tprintln (\"line2 \" + level.time)\n"
+		"\t$soldier turnto $officer\n"
+		"\t$soldier waittill turndone\n"
+		"\tprintln (\"turned \" + level.time)\n"
+		"\t$officer turnto NULL\n"
+		"\t$officer waittill turndone\n"
+		"\tprintln \"scene over\"\n"
+		"end\n";
+	files[1][0] = "maps/d.snd";
+	files[1][1] = "den_check mohaa/dialog/check.wav 1.0 160 voice\n";
+	files[2][0] = "sound/mohaa/dialog/check.wav";
+	files[2][1] = (const char *)wav;
+	file_len[2] = sizeof(wav);
+	assert(Dod_MohaaLevelInit(&b, "d", 0, 0));
+	run(0.0f, 1.4f);
+	assert(strstr(log_buf, "<sound officer mohaa/dialog/check.wav"));
+	assert(!strstr(log_buf, "line1"));	/* still speaking */
+	run(1.45f, 4.0f);
+	assert(strstr(log_buf, "line1 1.5") || strstr(log_buf, "line1 1.6"));
+	/* a line with no sound here ends at once; the soldier faces 180 degrees round (0.5 s at 360/s) */
+	assert(strstr(log_buf, "line2 1.5") || strstr(log_buf, "line2 1.6"));
+	assert(strstr(log_buf, "turned 2.0") || strstr(log_buf, "turned 2.1"));
+	assert(strstr(log_buf, "scene over"));
+	Dod_MohaaShutdown();
+}
+
 /* one line per test, so a run reads as a list (tools/capture_run.py records it) */
 #define RUN(t) do { t(); printf("  %-40s ok\n", #t); fflush(stdout); } while (0)
 
@@ -1717,6 +1766,7 @@ int main(void)
 	RUN(test_pool_backend);
 	RUN(test_vehicle_drive);
 	RUN(test_cutscene);
+	RUN(test_dialogue_scene);
 	Dod_MohaaShutdown();
 	assert(Dod_MohaaPathNodes(NULL) == 0);
 	printf("dod_mohaa_test: ok\n");
