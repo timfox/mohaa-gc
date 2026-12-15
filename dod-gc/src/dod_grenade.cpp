@@ -66,7 +66,10 @@ static void DodGrenade_Arm( CGrenade *pGrenade, const DodGrenadeDef &def )
 		SET_MODEL( ENT( pGrenade->pev ), def.world_model );
 	pGrenade->pev->movetype = MOVETYPE_BOUNCE;
 	pGrenade->pev->solid = SOLID_BBOX;
-	UTIL_SetSize( pGrenade->pev, Vector( 0, 0, 0 ), Vector( 0, 0, 0 ) );
+	/* Not a point (CGrenade::Spawn's 0 size): the engine sweeps only boxes against a converted map's .mcol collision
+	 * (MOHAA terrain, curved patches, angled detail), so a point grenade missed the ground it landed on and rolled on
+	 * the coarse BSP proxy below (1200 units uphill on m1l1). 2 units across still traces the BSP's point hull. */
+	UTIL_SetSize( pGrenade->pev, Vector( -1, -1, -1 ), Vector( 1, 1, 1 ) );
 	UTIL_SetOrigin( pGrenade->pev, pGrenade->pev->origin );
 	pGrenade->pev->dmg = def.damage;
 	pGrenade->pev->sequence = 0;

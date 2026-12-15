@@ -172,7 +172,7 @@ static void m_fade(float t, float r, float g, float b, float a, int out)
 static int m_actor(uint32_t id, int order, const float pos[3])
 {
 	static const char *names[] = {"ai_on", "ai_off", "attack", "walkto", "runto", "turnto", "stop",
-		"sight", "hearing", "fov", "leash", "tether", "mindist", "maxdist", "gun", "style", "patrolto", "disguise", "turret", "accuracy"};
+		"sight", "hearing", "fov", "leash", "tether", "mindist", "maxdist", "gun", "style", "patrolto", "disguise", "turret", "accuracy", "grenades", "share"};
 	char line[96];
 	Ent *e = ent(id);
 	if (!e || strcmp(e->classname, "actor"))
@@ -326,6 +326,7 @@ static void test_actor_settings(void)
 		"\t$guy tether $post\n"
 		"\t$guy mindist 128\n"
 		"\t$guy maxdist 1024\n"
+		"\t$guy enemysharerange 1000\n"
 		"end\n";
 	assert(Dod_MohaaLevelInit(&b, "ai", 0, 0));
 	run(0.05f, 0.2f);
@@ -335,6 +336,7 @@ static void test_actor_settings(void)
 	assert(strstr(log_buf, "<guy leash 360.0"));
 	assert(strstr(log_buf, "<guy tether 940.0"));
 	assert(strstr(log_buf, "<guy maxdist 784.3"));
+	assert(strstr(log_buf, "<guy share 766.0"));
 	assert(!strstr(log_buf, "not bound yet"));
 }
 

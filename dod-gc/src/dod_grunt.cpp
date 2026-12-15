@@ -72,6 +72,7 @@ static DodGruntPool g_pool;
 static CDodGrunt *g_ents[DOD_GRUNT_MAX];
 static int g_registered;
 static float g_next_log;
+static int g_alert_logs;	/* alert lines logged this map (GruntTold, GruntHearShot) */
 static unsigned long long g_us_total, g_us_max, g_us_frames;
 static DodGruntStats g_last_stats;
 static float g_last_log_time;
@@ -110,6 +111,7 @@ void DodGrunts_Init( void )
 	DodGrunt_Init( &g_pool, (unsigned)( (int)( gpGlobals->time * 1000.0f ) ^ 0x5bd1e995 ) );
 	memset( &g_last_stats, 0, sizeof( g_last_stats ) );
 	g_next_log = 0.0f;
+	g_alert_logs = 0;
 	g_us_total = g_us_max = g_us_frames = 0;
 	g_last_log_time = 0.0f;
 	if( CVAR_GET_FLOAT( "dod_grunts" ) > 0.0f )
@@ -376,6 +378,7 @@ int DodGrunts_ScriptOrder( edict_t *ed, int order, const float pos[3] )
 	case DOD_MOHAA_TURNTO: DodGrunt_Face( &g_pool, i, pos[0], pos[1] ); break;
 	case DOD_MOHAA_SIGHT: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_SIGHT_RANGE, pos[0], 0, 0 ); break;
 	case DOD_MOHAA_HEARING: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_HEARING, pos[0], 0, 0 ); break;
+	case DOD_MOHAA_SHARE: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_SHARE_RANGE, pos[0], 0, 0 ); break;
 	case DOD_MOHAA_FOV: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_FOV, pos[0], 0, 0 ); break;
 	case DOD_MOHAA_LEASH: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_LEASH, pos[0], 0, 0 ); break;
 	case DOD_MOHAA_TETHER: DodGrunt_SetParam( &g_pool, i, DOD_GRUNT_TETHER, 0, pos[0], pos[1] ); break;
@@ -626,6 +629,60 @@ static void GruntLook( int i, int rush )
 	DodGrunt_Looked( &g_pool, i, gpGlobals->time, visible, best, best_pos.x, best_pos.y, sqrtf( best_d2 ), rush );
 }
 
+/* Alerting each other (MOHAA enemysharerange and gunfire, dod_grunts.c): the soldiers told get their alarm as a
+ * first sight would (a patrol stops, alarmthread runs). Logged for probe runs, a few lines a map. */
+
+static void GruntTold( int j, const char *how, int from )
+{
+	if( g_pool.script[j] && g_ents[j] )
+		DodGC_MohaaActorAlerted( g_ents[j]->edict() );
+	if( g_alert_logs < 24 || CVAR_GET_FLOAT( "dod_grunt_log" ) > 0.0f ) {
+		g_alert_logs++;
+		const char *name = g_ents[j] && g_ents[j]->pev->targetname ? STRING( g_ents[j]->pev->targetname ) : NULL;
+		ALERT( at_console, "GRUNT %d%s%s (%s) %s %d, turns to %.0f %.0f\n", j, name && *name ? " $" : "", name ? name : "",
+			g_pool.team[j] == DOD_TEAM_AXIS ? "axis" : "allies", how, from, g_pool.target_x[j], g_pool.target_y[j] );
+	}
+}
+
+static void GruntShareEnemy( int i )
+{
+	int out[DOD_GRUNT_MAX];
+	const int n = DodGrunt_ShareEnemy( &g_pool, i, gpGlobals->time, out, DOD_GRUNT_MAX );
+	for( int k = 0; k < n; k++ )
+		GruntTold( out[k], "hears of the enemy from GRUNT", i );
+}
+
+/* A shot at `from` by someone of `team` (0 none): the free soldiers of the other sides in earshot turn to it. */
+static void GruntHearShot( int team, const Vector &from, int shooter )
+{
+	int out[DOD_GRUNT_MAX];
+	if( !g_pool.cap )
+		return;
+	const int n = DodGrunt_HearShot( &g_pool, team, from.x, from.y, gpGlobals->time, out, DOD_GRUNT_MAX );
+	for( int k = 0; k < n; k++ ) {
+		/* turned, not told: the soldier's own look decides whether it fights; only the log names it */
+		const int j = out[k];
+		if( g_alert_logs < 24 || CVAR_GET_FLOAT( "dod_grunt_log" ) > 0.0f ) {
+			g_alert_logs++;
+			const char *name = g_ents[j] && g_ents[j]->pev->targetname ? STRING( g_ents[j]->pev->targetname ) : NULL;
+			ALERT( at_console, "GRUNT %d%s%s (%s) hears a shot from %s %d at %.0f %.0f, turns to it\n", j,
+				name && *name ? " $" : "", name ? name : "", g_pool.team[j] == DOD_TEAM_AXIS ? "axis" : "allies",
+				shooter > 0 ? "player" : "GRUNT", shooter > 0 ? shooter : -shooter - 1, from.x, from.y );
+		}
+	}
+}
+
+void DodGrunts_HeardShot( edict_t *shooter )
+{
+	CBaseEntity *pe = shooter ? CBaseEntity::Instance( shooter ) : NULL;
+	if( !pe || !pe->IsPlayer() || !g_pool.cap )
+		return;
+	int t = DodGC_PlayerTeam( (CBasePlayer *)pe );
+	if( t != DOD_TEAM_ALLIES && t != DOD_TEAM_AXIS && GruntMohaaCampaign() )
+		t = DOD_TEAM_ALLIES;	/* the campaign player is the Allies (GruntLook) */
+	GruntHearShot( t == DOD_TEAM_ALLIES || t == DOD_TEAM_AXIS ? t : 0, pe->pev->origin, ENTINDEX( shooter ));
+}
+
 /* A MOHAA soldier in a fight takes cover: every few seconds, one with AI on, an enemy seen in the last few seconds
  * and no order of its own runs to the nearest free cover path node (Dod_MohaaCoverSpot) and fights from there.
  * attackplayer soldiers charge instead, as in retail. */
@@ -732,6 +789,8 @@ static void GruntShoot( int i )
 		&& Dod_MohaaEntitySound( DodGC_MohaaEntityId( e->edict() ), "mg42_gun_snd_fire" );
 	if( !retail_sound && gun && gun->fire_sound && gun->fire_sound[0] )
 		EMIT_SOUND_DYN( e->edict(), CHAN_WEAPON, gun->fire_sound, 1.0f, ATTN_NORM, 0, 100 );
+	if( GruntMohaaCampaign() )
+		GruntHearShot( g_pool.team[i], from, -( i + 1 ));
 	/* now and then a grenade instead of a shot, lobbed to land where the enemy stands */
 	if( GruntMohaaCampaign() && DodGrunt_TakeGrenadeThrow( &g_pool, i, dist, gpGlobals->time, DodGrunt_Rand( &g_pool ))) {
 		const float src[3] = { from.x, from.y, from.z + 24.0f };
@@ -897,6 +956,9 @@ void DodGrunts_Think( void )
 			/* a mission soldier's first sight of an enemy: its patrol ends, its alarm goes (MOHAA alarmthread) */
 			if( !had && g_pool.target[due[k]] && g_pool.script[due[k]] )
 				DodGC_MohaaActorAlerted( g_ents[due[k]]->edict() );
+			/* and its allies nearby hear of the enemy (MOHAA enemysharerange) */
+			if( !had && g_pool.target[due[k]] && GruntMohaaCampaign() )
+				GruntShareEnemy( due[k] );
 		}
 	GruntFleeGrenades( now );
 	for( int i = 0; i < DOD_GRUNT_MAX; i++ ) {

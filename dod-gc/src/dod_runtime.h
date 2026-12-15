@@ -69,6 +69,8 @@ void DodFilm_Think( void );
 /* Grunts (dod_grunt.cpp): opt-in cheap fodder for co-op matches (dod_grunts > 0). Init at map start, Think each server frame. */
 void DodGrunts_Init( void );
 void DodGrunts_Think( void );
+/* a player fired: soldiers of the other side in earshot turn toward the shot (MOHAA campaign) */
+void DodGrunts_HeardShot( edict_t *shooter );
 /* MOHAA campaign levels under the single-player rules (see dod_runtime.cpp) */
 void DodGC_SinglePlayerLevelInit( void );
 void DodGC_SinglePlayerThink( void );

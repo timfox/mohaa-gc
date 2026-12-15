@@ -388,6 +388,62 @@ static void test_grenades(void)
 	assert(fabsf(out[0] - 460.0f) < 0.01f && fabsf(out[1]) < 0.01f);
 }
 
+/* enemysharerange: a soldier's first sight tells allies in range (not the far one, not the other side, not one with
+   AI off or on a script walk); a patrol walk ends; "enemysharerange 0" shares with no one; gunfire turns the other
+   side's soldiers in earshot toward the shot */
+static void test_share_and_hear(void)
+{
+	DodGruntPool p;
+	int out[8], n, k;
+	memset(&p, 0, sizeof(p));
+	DodGrunt_Init(&p, 11);
+	for (k = 0; k < 6; k++)
+		DodGrunt_SpawnScripted(&p, k, DOD_TEAM_AXIS, (float)(k * 200), 0, 0, 90.0f, 0.0f);
+	DodGrunt_SpawnScripted(&p, 6, DOD_TEAM_ALLIES, 100, 0, 0, 90.0f, 0.0f);
+	p.script[2] |= DOD_GRUNT_AI_OFF;			/* 400 away, in a cutscene */
+	DodGrunt_OrderMove(&p, 3, 600, 500, 0);		/* 600 away, on a script walk */
+	DodGrunt_OrderMove(&p, 1, 200, 500, 0);		/* 200 away, on a patrol walk */
+	p.script[1] |= DOD_GRUNT_SOFT_ORDER;
+	/* 5 is 1000 away: out of the default range */
+	assert(DodGrunt_ShareRange(&p, 0) == DOD_GRUNT_SHARE);
+	assert(DodGrunt_ShareEnemy(&p, 0, 5.0f, out, 8) == 0);	/* no enemy yet */
+	DodGrunt_Looked(&p, 0, 5.0f, 1, 1, -500, 300, 600, 0);
+	assert(p.target[0] == 1);
+	n = DodGrunt_ShareEnemy(&p, 0, 5.0f, out, 8);
+	assert(n == 1 && out[0] == 1);
+	assert(p.order[1] == DOD_GRUNT_ORDER_NONE && !(p.script[1] & DOD_GRUNT_SOFT_ORDER));
+	assert(p.target_x[1] == -500 && p.target_y[1] == 300 && p.target_seen[1] == 5.0f && p.next_look[1] == 5.0f);
+	assert(p.state[1] == DOD_GRUNT_HOLD);
+	assert(fabsf(p.heading[1] - DodGrunt_YawTo(200, 0, -500, 300)) < 0.01f);
+	assert(p.target_seen[2] < 0 && p.target_seen[3] < 0 && p.target_seen[5] < 0 && p.target_seen[6] < 0);
+	assert(p.order[3] == DOD_GRUNT_ORDER_WALK);
+	/* told once: a second share finds nobody new */
+	assert(DodGrunt_ShareEnemy(&p, 0, 5.5f, out, 8) == 0);
+	/* a wider range reaches 5; an attacker runs at the spot */
+	DodGrunt_SetParam(&p, 0, DOD_GRUNT_SHARE_RANGE, 1100.0f, 0, 0);
+	DodGrunt_SetAttack(&p, 5, 1);
+	n = DodGrunt_ShareEnemy(&p, 0, 6.0f, out, 8);
+	assert(n == 2 && out[0] == 4 && out[1] == 5 && p.state[5] == DOD_GRUNT_ADVANCE);
+	DodGrunt_SetParam(&p, 0, DOD_GRUNT_SHARE_RANGE, 0.0f, 0, 0);
+	assert(DodGrunt_ShareRange(&p, 0) == 0.0f);
+	assert(DodGrunt_ShareEnemy(&p, 0, 20.0f, out, 8) == 0);
+	assert(p.stats.shared == 3);
+
+	/* gunfire, once the shared news has faded: the Allied shot at (900, -400) turns the free Germans in earshot, not
+	   their own side, a cutscene actor, one still fighting (0), one on a script walk (3), or one far off (7) */
+	DodGrunt_SpawnScripted(&p, 7, DOD_TEAM_AXIS, 5000, 0, 0, 0, 0.0f);
+	assert(DodGrunt_HearShot(&p, DOD_TEAM_ALLIES, 900, -400, 7.0f, out, 8) == 0);	/* 1, 4, 5 still remember */
+	n = DodGrunt_HearShot(&p, DOD_TEAM_ALLIES, 900, -400, 20.0f, out, 8);
+	assert(n == 3 && out[0] == 1 && out[1] == 4 && out[2] == 5);
+	assert(fabsf(p.heading[4] - DodGrunt_YawTo(800, 0, 900, -400)) < 0.01f);
+	assert(p.next_look[4] <= 20.1f && p.target_seen[4] < 20.0f - DOD_GRUNT_MEMORY);	/* turned, nothing remembered */
+	assert(p.order[3] == DOD_GRUNT_ORDER_WALK);
+	/* no side (0): everyone free in earshot hears it, the Allied soldier too */
+	n = DodGrunt_HearShot(&p, 0, 100, 0, 20.0f, out, 8);
+	assert(n == 4 && out[0] == 1 && out[1] == 4 && out[2] == 5 && out[3] == 6);
+	assert(p.stats.heard == 7);
+}
+
 int main(void)
 {
 	test_count();
@@ -407,6 +463,7 @@ int main(void)
 	test_turret_gunner();
 	test_accuracy_scale();
 	test_reset_leash();
+	test_share_and_hear();
 	printf("dod_grunts_test: ok (row %d bytes, pool %d bytes)\n", DodGrunt_RowBytes(), (int)sizeof(DodGruntPool));
 	return 0;
 }

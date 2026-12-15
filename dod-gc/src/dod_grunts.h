@@ -76,6 +76,8 @@ typedef struct DodGruntStats {
 	unsigned deferred;	/* looks that were due but pushed to a later frame by the budget */
 	unsigned grenades;	/* grenades thrown */
 	unsigned flees;		/* runs from a live grenade */
+	unsigned shared;	/* soldiers told of an enemy by an ally (enemysharerange) */
+	unsigned heard;		/* soldiers turned toward a shot they heard */
 } DodGruntStats;
 
 typedef struct DodGruntPool {
@@ -107,6 +109,7 @@ typedef struct DodGruntPool {
 	short leash_x[DOD_GRUNT_MAX], leash_y[DOD_GRUNT_MAX];
 	short mindist[DOD_GRUNT_MAX];		/* backs away from a nearer enemy */
 	short maxdist[DOD_GRUNT_MAX];		/* stops closing in at this range and fights */
+	short share[DOD_GRUNT_MAX];		/* MOHAA enemysharerange: allies this near hear of its enemy (0 default, <0 never) */
 	unsigned char fov[DOD_GRUNT_MAX];	/* field of view in degrees / 2 (0: default 140) */
 	unsigned char cover[DOD_GRUNT_MAX];	/* DOD_GRUNT_COVER_*: a script actor taking or holding cover */
 	unsigned char gun[DOD_GRUNT_MAX];	/* MOHAA "gun": 0 its side's rifle, DOD_GRUNT_GUN_NONE unarmed, else weapon id + 1 */
@@ -201,12 +204,29 @@ void DodGrunt_SetAttack(DodGruntPool *p, int i, int on);
  * leash centre (x, y). LEASH centres on the actor's spot now when x and y are both 0; a negative LEASH value keeps
  * the radius and only re-centres it there (MOHAA resetleash). */
 enum { DOD_GRUNT_SIGHT_RANGE = 0, DOD_GRUNT_HEARING, DOD_GRUNT_FOV, DOD_GRUNT_LEASH, DOD_GRUNT_TETHER,
-	DOD_GRUNT_MINDIST, DOD_GRUNT_MAXDIST };
+	DOD_GRUNT_MINDIST, DOD_GRUNT_MAXDIST, DOD_GRUNT_SHARE_RANGE };
 void DodGrunt_SetParam(DodGruntPool *p, int i, int param, float value, float x, float y);
 /* the sight range, hearing range and cosine of the half field of view this grunt looks with */
 float DodGrunt_SightRange(const DodGruntPool *p, int i);
 float DodGrunt_HearingRange(const DodGruntPool *p, int i);
 float DodGrunt_FovCos(const DodGruntPool *p, int i);
+/* Alerting each other (retail MOHAA: an actor shares its enemy with allies inside its enemysharerange, and gunfire
+ * turns heads). Both only touch soldiers that are free to react: alive, AI on, no enemy now or in memory, and not on a
+ * script's walk (a patrol walk counts as free and ends).
+ *
+ * DodGrunt_ShareEnemy: grunt i has just seen an enemy. Allies of its side within its share range (enemysharerange,
+ * default DOD_GRUNT_SHARE; "enemysharerange 0" shares with no one) learn where the enemy is: they remember the spot as if
+ * they had seen it (so a mission soldier goes for cover toward it and an attacker runs at it), turn to it and look at
+ * once. Fills out[] with up to max of them and returns the count.
+ *
+ * DodGrunt_HearShot: a shot was fired at (x, y) by someone of shooter_team (0: no side). Soldiers of the other sides
+ * within earshot (DOD_GRUNT_GUNFIRE, or their hearing if further) turn toward it and look at once; nothing is
+ * remembered, so they fight only if the look then finds the shooter. Fills out[] and returns the count. */
+#define DOD_GRUNT_SHARE 600.0f		/* GoldSrc units, about 780 MOHAA units */
+#define DOD_GRUNT_GUNFIRE 1200.0f	/* a shot is heard this far */
+float DodGrunt_ShareRange(const DodGruntPool *p, int i);
+int DodGrunt_ShareEnemy(DodGruntPool *p, int i, float now, int *out, int max);
+int DodGrunt_HearShot(DodGruntPool *p, int shooter_team, float x, float y, float now, int *out, int max);
 /* walkto / runto: head for (x, y) ignoring what it sees; on arrival it holds and order_done is set. */
 void DodGrunt_OrderMove(DodGruntPool *p, int i, float x, float y, int run);
 /* Drop a move order without the done event; the grunt holds where it is. */

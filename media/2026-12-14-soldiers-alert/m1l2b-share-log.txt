@@ -1,0 +1,49 @@
+# m1l2b share: Dolphin log excerpt (headless, muted), 2026-12-14
+engine xash3d-gc 240e5f38803f2682ecda26c48dda9ed53cb68607 (master), game mohaa-gc 84215af5c65d3a6473647e14e5c276dffb16d009
+probe aid: maps/m1l2b.goto "soldierset3 mid" (a first run with "patroller02 mid" logged "mohaa_probe_goto: no patroller02": the script spawns patroller02 only after the opening truck drive)
+script errors reported: 16 (then the VM printed "too many errors, no more will be reported")
+host errors: 0
+lowest heap_free during map load: 29.78 KB
+lowest heap_free after MAP_READY: 284.14 KB (only one heap line is logged after MAP_READY)
+log lines: 3425; the emulated clock covers 11:36:33 (MAP_READY) to 11:37:12 (machine load ~120 on 32 cores slowed the guest)
+
+## goto, MAP_READY, alert, fight and heap lines
+[11:36:30] Xash3D GameCube: mem stage=pre-Con_Init total=2.51 Kb delta=2.51 Kb hwm=2.51 Kb map=(none) heap_used=357.72 Kb heap_free=38.84 Kb unclaimed=1.20 Mb
+[11:36:30] Xash3D GameCube: mem stage=post-Con_Init total=83.75 Kb delta=81.24 Kb hwm=83.75 Kb map=(none) heap_used=439.45 Kb heap_free=9.12 Kb unclaimed=1.15 Mb
+[11:36:30] Xash3D GameCube: mem stage=post-XRcon_Init total=84.02 Kb delta=277 bytes hwm=84.02 Kb map=(none) heap_used=439.77 Kb heap_free=8.79 Kb unclaimed=1.15 Mb
+[11:36:30] Xash3D GameCube: mem stage=post-Platform_Init total=84.42 Kb delta=412 bytes hwm=84.42 Kb map=(none) heap_used=440.25 Kb heap_free=44.31 Kb unclaimed=1.11 Mb
+[11:36:30] Xash3D GameCube: mem stage=searchpaths total=114.46 Kb delta=30.04 Kb hwm=114.46 Kb map=(none) heap_used=639.38 Kb heap_free=41.18 Kb unclaimed=944 Kb
+[11:36:30] Xash3D GameCube: mem stage=pre-SV_Init boot reserve release total=127.45 Kb delta=12.99 Kb hwm=127.45 Kb map=(none) heap_used=783.25 Kb heap_free=289.31 Kb unclaimed=552 Kb
+[11:36:30] Xash3D GameCube: mem stage=server progs total=170.03 Kb delta=42.58 Kb hwm=170.03 Kb map=(none) heap_used=833.15 Kb heap_free=239.41 Kb unclaimed=552 Kb
+[11:36:32] Xash3D GameCube: mem stage=bsp-buffer-release total=228.01 Kb delta=57.98 Kb hwm=228.01 Kb map=m1l2b heap_used=1.48 Mb heap_free=74.09 Kb unclaimed=40 Kb
+[11:36:33] FS_LoadFileFromArchive: can't alloc 21073 bytes, no free memory
+[11:36:33] Xash3D GameCube: mem stage=map active total=232.00 Kb delta=6.28 Kb hwm=232.00 Kb map=m1l2b heap_used=1.55 Mb heap_free=29.78 Kb unclaimed=4 Kb
+[11:36:33] Xash3D GameCube: MAP_READY m1l2b
+Xash3D GameCube: MAP_READY m1l2b
+[11:36:33] Xash3D GameCube: mem stage=newgame world present total=247.58 Kb delta=15.57 Kb hwm=247.58 Kb map=m1l2b heap_used=1.31 Mb heap_free=284.14 Kb unclaimed=4 Kb
+[11:36:41] mohaa_probe_goto: player at 1837 -2809 -215 facing soldierset3
+[11:36:41] GRUNT 44 $crateguy1 (axis) hears of the enemy from GRUNT 43, turns to 1837 -2809
+[11:36:41] GRUNT 55 $grillo (allies) hears a shot from GRUNT 49 at 2685 -2342, turns to it
+[11:36:48] GRUNT 43 throws a grenade 461 units, at 1830 -2801 -239
+[11:36:52] GRUNT 44 throws a grenade 648 units, at 1827 -2796 -239
+[11:36:52] script: too many errors, no more will be reported
+[11:36:54] GRUNT 49 hits GRUNT 55 (18 damage, 1175 units)
+[11:36:54] GRUNT 49 hits GRUNT 55 (18 damage, 1175 units)
+
+## script errors
+[11:36:33] script error: global/error.scr:8: error: Error, ExploderSmashed at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:36:33] script error: global/error.scr:8: error: Error, Exploder at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+[11:36:40] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:36:40] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:36:40] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:36:40] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:36:42] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:36:42] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:36:42] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:36:42] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:36:50] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:36:50] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:36:50] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:36:50] script error: global/spotlight.scr:192: flypath: followpath: no such path
+[11:36:52] script error: global/spotlight.scr:191: field 'origin' applied to NULL
+[11:36:52] script error: global/spotlight.scr:192: flypath: followpath: no such path

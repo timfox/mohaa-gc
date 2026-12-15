@@ -1449,6 +1449,8 @@ static int c_fov(ms_call *c) { return actor_setting(c, DOD_MOHAA_FOV, 0); }
 static int c_leash(ms_call *c) { return actor_setting(c, DOD_MOHAA_LEASH, 1); }
 static int c_mindist(ms_call *c) { return actor_setting(c, DOD_MOHAA_MINDIST, 1); }
 static int c_maxdist(ms_call *c) { return actor_setting(c, DOD_MOHAA_MAXDIST, 1); }
+/* "$guy enemysharerange 512": allies this near learn of the enemy it sees (0: it tells no one) */
+static int c_enemysharerange(ms_call *c) { return actor_setting(c, DOD_MOHAA_SHARE, 1); }
 /* a MOHAA weapon name ("gun", ".weapon") to the DoD weapon a grunt fires: DodWeaponId, 0 its side's rifle (a name
    the port has no gun for), -1 none */
 static int mohaa_gun_id(const char *name)
@@ -1748,6 +1750,8 @@ static void spawn_actor_keys(uint32_t id, const char *const *keys, const char *c
 			order = DOD_MOHAA_MINDIST;
 		else if (!strcmp(keys[i], "maxdist"))
 			order = DOD_MOHAA_MAXDIST;
+		else if (!strcmp(keys[i], "enemysharerange"))
+			order = DOD_MOHAA_SHARE;
 		if (order >= 0 && S.be.actor) {
 			pos[0] = f * DOD_MOHAA_SCALE;
 			S.be.actor(id, order, pos);
@@ -3475,7 +3479,7 @@ void Dod_MohaaEntityKey(uint32_t id, const char *key, const char *value)
 static const char *const MAP_ACTOR_KEYS[] = {
 	"type_idle", "patrolpath", "alarmnode", "alarmthread", "type_attack", "type_disguise", "disguise_range",
 	"disguise_period", "disguise_level", "sight", "hearing", "fov", "leash", "mindist", "maxdist", "gun",
-	"accuracy", "ammo_grenade",
+	"accuracy", "ammo_grenade", "enemysharerange",
 };
 
 static void apply_map_actor_keys(uint32_t id)
@@ -3628,6 +3632,7 @@ static void register_commands(ms_vm *vm)
 		{"attackplayer", MS_ON_ENTITY, c_attackplayer},
 		{"sight", MS_ON_ENTITY, c_sight},
 		{"hearing", MS_ON_ENTITY, c_hearing},
+		{"enemysharerange", MS_ON_ENTITY, c_enemysharerange},
 		{"fov", MS_ON_ENTITY, c_fov},
 		{"leash", MS_ON_ENTITY, c_leash},
 		{"fixedleash", MS_ON_ENTITY, c_fixedleash},
