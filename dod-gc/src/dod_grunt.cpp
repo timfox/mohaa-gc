@@ -999,6 +999,14 @@ void DodGrunts_Think( void )
 		live++;
 		GruntCover( i, now );
 		DodGrunt_Move( &g_pool, i, now, dt );
+		if( DodGrunt_TakeCuriousWalk( &g_pool, i ) && ( g_alert_logs < 24 || CVAR_GET_FLOAT( "dod_grunt_log" ) > 0.0f )) {
+			/* the curious state: it heard a shot, its look found no one, and it goes to see */
+			g_alert_logs++;
+			const char *name = e->pev->targetname ? STRING( e->pev->targetname ) : NULL;
+			ALERT( at_console, "GRUNT %d%s%s (%s) goes to look where the shot came from, %.0f %.0f\n", i,
+				name && *name ? " $" : "", name ? name : "", g_pool.team[i] == DOD_TEAM_AXIS ? "axis" : "allies",
+				g_pool.target_x[i], g_pool.target_y[i] );
+		}
 		if( DodGrunt_TakeOrderDone( &g_pool, i ) ) {
 			if( g_pool.cover[i] == DOD_GRUNT_COVER_MOVING )
 				g_pool.cover[i] = DOD_GRUNT_COVER_HELD;	/* its own move: the script did not ask */

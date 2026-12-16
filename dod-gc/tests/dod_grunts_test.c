@@ -20,7 +20,7 @@ static void test_count(void)
 static void test_row_is_small(void)
 {
 	/* the whole point: a row is tens of bytes, not a client slot */
-	assert(DodGrunt_RowBytes() < 116);
+	assert(DodGrunt_RowBytes() < 116);	/* 114 with the curious state */
 	assert(sizeof(DodGruntPool) < 6500);
 }
 
@@ -532,6 +532,98 @@ static void test_noticescale(void)
 	assert(DodGrunt_NoticeTime(&p, 1, 1800) == 0.0f);	/* 0: at once */
 }
 
+/* The curious state: a mission soldier hears a shot it cannot see, waits a moment, walks toward the spot, stops
+   DOD_GRUNT_CURIOUS_NEAR short of it, looks about and holds. A sighting, a script order, a leash or a near shot end
+   or skip it; co-op grunts and turret crews only turn. */
+static void run_frames(DodGruntPool *p, int i, float *now, float secs)
+{
+	int k, n = (int)(secs / 0.05f + 0.5f);
+	for (k = 0; k < n; k++) {
+		*now += 0.05f;
+		DodGrunt_Move(p, i, *now, 0.05f);
+	}
+}
+
+static void test_curious(void)
+{
+	DodGruntPool p;
+	int out[8], n;
+	float now = 10.0f, d;
+	DodGrunt_Init(&p, 11);
+	DodGrunt_SpawnScripted(&p, 0, DOD_TEAM_AXIS, 0, 0, 0, 90.0f, 0.0f);	/* free mission soldier */
+	DodGrunt_SpawnScripted(&p, 1, DOD_TEAM_AXIS, 0, 300, 0, 90.0f, 0.0f);	/* leashed at 100 */
+	DodGrunt_SetParam(&p, 1, DOD_GRUNT_LEASH, 100.0f, 0, 300);
+	DodGrunt_Spawn(&p, 2, DOD_TEAM_AXIS, 0, -300, 0, 0, 0.0f, 0);	/* co-op grunt */
+	DodGrunt_SpawnScripted(&p, 3, DOD_TEAM_AXIS, 900, 0, 0, 0, 0.0f);	/* the shot lands 100 from it */
+	n = DodGrunt_HearShot(&p, DOD_TEAM_ALLIES, 1000, 0, now, out, 8);
+	assert(n == 4);
+	assert(DodGrunt_Curious(&p, 0) == DOD_GRUNT_CURIOUS_WAITING);
+	assert(DodGrunt_Curious(&p, 1) == DOD_GRUNT_CURIOUS_WAITING);
+	assert(DodGrunt_Curious(&p, 2) == DOD_GRUNT_CURIOUS_NONE);	/* not a script's soldier */
+	assert(DodGrunt_Curious(&p, 3) == DOD_GRUNT_CURIOUS_NONE);	/* too near to need a walk */
+	/* the first second it stands, turned to the noise */
+	run_frames(&p, 0, &now, 0.5f);
+	assert(p.x[0] == 0.0f && p.state[0] == DOD_GRUNT_HOLD && !DodGrunt_TakeCuriousWalk(&p, 0));
+	run_frames(&p, 0, &now, 1.0f);
+	assert(DodGrunt_Curious(&p, 0) == DOD_GRUNT_CURIOUS_WALKING && p.state[0] == DOD_GRUNT_WANDER);
+	assert(DodGrunt_TakeCuriousWalk(&p, 0) && !DodGrunt_TakeCuriousWalk(&p, 0));
+	assert(p.x[0] > 0.0f && fabsf(p.y[0]) < 1.0f);
+	assert(DodGrunt_CheckDue(&p, 0, now + 1.0f));	/* walking: its way is probed */
+	/* walks at walking pace (90/s): 750 units is past its 8 s, so it stops on time at about 720 */
+	run_frames(&p, 0, &now, 8.0f);
+	assert(DodGrunt_Curious(&p, 0) == DOD_GRUNT_CURIOUS_LOOKING && p.state[0] == DOD_GRUNT_HOLD);
+	assert(p.x[0] > 650.0f && p.x[0] <= 750.0f + 1.0f);
+	d = p.x[0];
+	run_frames(&p, 0, &now, 2.0f);
+	assert(p.x[0] == d);	/* it stands while it looks about */
+	assert(fabsf(fabsf(p.heading[0]) - 35.0f) < 0.5f);	/* left or right of the spot */
+	run_frames(&p, 0, &now, 2.5f);
+	assert(DodGrunt_Curious(&p, 0) == DOD_GRUNT_CURIOUS_NONE && p.state[0] == DOD_GRUNT_HOLD);
+	assert(fabsf(p.heading[0]) < 0.5f && p.x[0] == d);	/* holds there, facing the spot */
+	assert(p.stats.curious == 1);
+
+	/* a nearer shot: it walks until 250 short of it */
+	n = DodGrunt_HearShot(&p, DOD_TEAM_ALLIES, d + 500.0f, 0, now, out, 8);
+	run_frames(&p, 0, &now, 7.0f);
+	assert(DodGrunt_Curious(&p, 0) == DOD_GRUNT_CURIOUS_LOOKING);
+	assert(fabsf(p.x[0] - (d + 500.0f - DOD_GRUNT_CURIOUS_NEAR)) < 6.0f);
+
+	/* the leashed one stops at its leash edge and looks from there */
+	run_frames(&p, 1, &now, 3.0f);
+	assert(DodGrunt_Curious(&p, 1) == DOD_GRUNT_CURIOUS_LOOKING);
+	{
+		const float dx = p.x[1] - 0.0f, dy = p.y[1] - 300.0f;
+		assert(dx > 50.0f && dx * dx + dy * dy <= 100.0f * 100.0f + 1.0f);
+	}
+
+	/* a sighting while it waits ends it: the look found the shooter */
+	DodGrunt_SpawnScripted(&p, 4, DOD_TEAM_AXIS, 0, 2000, 0, 0, 0.0f);
+	DodGrunt_HearShot(&p, DOD_TEAM_ALLIES, 800, 2000, now, out, 8);
+	assert(DodGrunt_Curious(&p, 4) == DOD_GRUNT_CURIOUS_WAITING);
+	DodGrunt_Looked(&p, 4, now, 1, 1, 800, 2000, 800, 0);
+	assert(DodGrunt_Curious(&p, 4) == DOD_GRUNT_CURIOUS_NONE && p.target[4] == 1);
+	/* a script order, or ai_off, ends it too */
+	DodGrunt_SpawnScripted(&p, 5, DOD_TEAM_AXIS, 0, 4000, 0, 0, 0.0f);
+	DodGrunt_HearShot(&p, DOD_TEAM_ALLIES, 800, 4000, now, out, 8);
+	assert(DodGrunt_Curious(&p, 5) == DOD_GRUNT_CURIOUS_WAITING);
+	DodGrunt_OrderMove(&p, 5, 0, 4100, 0);
+	assert(DodGrunt_Curious(&p, 5) == DOD_GRUNT_CURIOUS_NONE);
+	DodGrunt_OrderStop(&p, 5);
+	DodGrunt_HearShot(&p, DOD_TEAM_ALLIES, 800, 4000, now, out, 8);
+	assert(DodGrunt_Curious(&p, 5) == DOD_GRUNT_CURIOUS_WAITING);
+	DodGrunt_SetAI(&p, 5, 0);
+	assert(DodGrunt_Curious(&p, 5) == DOD_GRUNT_CURIOUS_NONE);
+	/* told of the enemy by an ally while it walks: it goes after the enemy, not the noise */
+	DodGrunt_SpawnScripted(&p, 6, DOD_TEAM_AXIS, 0, 6000, 0, 0, 0.0f);
+	DodGrunt_SpawnScripted(&p, 7, DOD_TEAM_AXIS, 100, 6000, 0, 0, 0.0f);
+	DodGrunt_HearShot(&p, DOD_TEAM_ALLIES, 900, 6000, now, out, 8);
+	run_frames(&p, 6, &now, 1.5f);
+	assert(DodGrunt_Curious(&p, 6) == DOD_GRUNT_CURIOUS_WALKING);
+	DodGrunt_Looked(&p, 7, now, 1, 1, -500, 6000, 600, 0);
+	assert(DodGrunt_ShareEnemy(&p, 7, now, out, 8) >= 1);
+	assert(DodGrunt_Curious(&p, 6) == DOD_GRUNT_CURIOUS_NONE && p.target_x[6] == -500.0f);
+}
+
 int main(void)
 {
 	test_count();
@@ -555,6 +647,7 @@ int main(void)
 	test_immune();
 	test_turnspeed();
 	test_noticescale();
+	test_curious();
 	printf("dod_grunts_test: ok (row %d bytes, pool %d bytes)\n", DodGrunt_RowBytes(), (int)sizeof(DodGruntPool));
 	return 0;
 }
