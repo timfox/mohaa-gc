@@ -619,6 +619,12 @@ class MenuTest(unittest.TestCase):
             self.assertEqual(menu["buttons"], [])          # the map room's back is an invisible hit box
             self.assertIsNone(mohaa_menu.page_menu([tmp], "records"))   # no war_records.urc in this pak
 
+    def test_big_spots_are_saved_small(self):
+        self.assertEqual(mohaa_menu.fit_lit(Image.new("RGB", (112, 16))).size, (112, 16))
+        w, h = mohaa_menu.fit_lit(Image.new("RGB", (224, 256))).size
+        self.assertLessEqual(w * h, mohaa_menu.LIT_MAX_PIXELS)
+        self.assertAlmostEqual(w / float(h), 224 / 256.0, places=1)
+
     def test_no_page(self):
         with tempfile.TemporaryDirectory() as tmp:
             make_pak(os.path.join(tmp, "pak0.pk3"))
