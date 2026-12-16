@@ -247,6 +247,23 @@ ROOM = OUT + "/mohaa"
 LAYOUT = OUT + "/mohaa_main.txt"
 
 
+# A lit spot loads while the cursor is on it, next to the war room and a page picture, and the
+# GameCube decodes it to 32-bit in an ImageLib pool of about 131 KiB: a 224x256 spot (224 KiB) never
+# loaded. Bigger spots are saved smaller (mainui stretches them back over their rect).
+LIT_MAX_PIXELS = 12288   # 48 KiB decoded
+
+
+def fit_lit(img):
+    """img, scaled down keeping its aspect so it has at most LIT_MAX_PIXELS pixels."""
+    from PIL import Image
+
+    w, h = img.size
+    if w * h <= LIT_MAX_PIXELS:
+        return img
+    k = (LIT_MAX_PIXELS / float(w * h)) ** 0.5
+    return img.resize((max(1, int(w * k)), max(1, int(h * k))), Image.LANCZOS)
+
+
 def action_of(cmd):
     for pat, name in ACTIONS:
         if pat.search(cmd):
@@ -339,7 +356,7 @@ def write_room_menu(menu, game_root):
     if menu["sign"]:
         lines.append("sign %d %d %d %d" % menu["sign"])
     for i, (action, rect, lit, sign) in enumerate(menu["spots"]):
-        hover = save(lit, "spot%d_%s.tga" % (i, action))
+        hover = save(fit_lit(lit), "spot%d_%s.tga" % (i, action))
         signp = save(sign, "sign%d_%s.tga" % (i, action)) if sign is not None else "-"
         lines.append("spot %s %d %d %d %d %s %s" % ((action,) + rect + (hover, signp)))
     for action, rect, normal, focus in menu["buttons"]:
@@ -593,7 +610,7 @@ def write_page(menu, game_root, page):
     if menu["sign"]:
         lines.append("sign %d %d %d %d" % menu["sign"])
     for i, (action, rect, lit, sign) in enumerate(menu["spots"]):
-        hover = save(lit, "spot%d_%s.tga" % (i, action))
+        hover = save(fit_lit(lit), "spot%d_%s.tga" % (i, action))
         signp = save(sign, "sign%d_%s.tga" % (i, action)) if sign is not None else "-"
         lines.append("spot %s %d %d %d %d %s %s" % ((action,) + rect + (hover, signp)))
     for action, rect, normal, focus in menu["buttons"]:
