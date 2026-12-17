@@ -1,0 +1,57 @@
+154a155
+> 	thread verify_tether
+3484c3485,3535
+< */
+\ No newline at end of file
+---
+> */
+> 
+> // ---- test-disc probe (not retail): does a soldier tethered to a moving entity follow it? ----
+> verify_tether:
+> 	wait 8
+> 	local.f = $friendly[1]
+> 	spawn script_origin "targetname" "tetherpost"
+> 	wait 0.1
+> 	$tetherpost.origin = local.f.origin
+> 	local.f.friendtype = -1
+> 	local.f leash 128
+> 	local.f tether $tetherpost
+> 	println "VERIFY tether start friendly " local.f.origin " post " $tetherpost.origin " player " $player.origin
+> 	thread verify_tether_log local.f
+> 	wait 6
+> 	$tetherpost.origin = ( -3308.9 2304 24.5 )
+> 	println "VERIFY tether post moved to " $tetherpost.origin
+> 	wait 12
+> 	$tetherpost.origin = ( -3063.8 2304 24.5 )
+> 	println "VERIFY tether post moved to " $tetherpost.origin
+> 	wait 12
+> 	$tetherpost.origin = ( -3608 2304 24.5 )
+> 	println "VERIFY tether post moved to " $tetherpost.origin
+> 	wait 14
+> 	println "VERIFY tether done"
+> end
+> 
+> verify_tether_log local.f:
+> 	for (local.t = 0; local.t < 50; local.t++)
+> 	{
+> 		println "VERIFY tether t" local.t " friendly " local.f.origin " post " $tetherpost.origin
+> 		local.d = local.f.origin - $player.origin
+> 		local.d[2] = 0
+> 		local.a = vector_toangles local.d
+> 		local.y = local.a[1]
+> 		$player.viewangles = ( -10 local.y 0 )
+> 		wait 0.25
+> 		local.d = local.f.origin - $player.origin
+> 		local.d[2] = 0
+> 		local.a = vector_toangles local.d
+> 		local.y = local.a[1]
+> 		$player.viewangles = ( -10 local.y 0 )
+> 		wait 0.25
+> 		local.d = local.f.origin - $player.origin
+> 		local.d[2] = 0
+> 		local.a = vector_toangles local.d
+> 		local.y = local.a[1]
+> 		$player.viewangles = ( -10 local.y 0 )
+> 		wait 0.5
+> 	}
+> end
