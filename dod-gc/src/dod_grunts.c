@@ -87,6 +87,7 @@ void DodGrunt_Spawn(DodGruntPool *p, int i, int team, float x, float y, float z,
 	p->turnspeed[i] = 0;
 	p->notice[i] = 0;
 	p->notice_since[i] = 0.0f;
+	p->curious[i] = DOD_GRUNT_CURIOUS_NONE;
 	p->next_grenade[i] = now + DOD_GRUNT_GRENADE_GAP * 0.5f;
 	p->state[i] = rush ? DOD_GRUNT_ADVANCE : DOD_GRUNT_WANDER;
 	if (i >= p->cap)
@@ -146,6 +147,7 @@ void DodGrunt_Looked(DodGruntPool *p, int i, float now, int visible, int target,
 		}
 		if (visible) {
 			p->notice_since[i] = 0.0f;
+			p->curious[i] = DOD_GRUNT_CURIOUS_NONE;	/* found someone: the noise is explained */
 			p->target[i] = (signed char)target;
 			p->target_x[i] = tx;
 			p->target_y[i] = ty;
@@ -185,6 +187,63 @@ void DodGrunt_Looked(DodGruntPool *p, int i, float now, int visible, int target,
 		p->state[i] = rush ? DOD_GRUNT_ADVANCE : DOD_GRUNT_WANDER;
 }
 
+/* One frame of the curious state. Returns 1 when it set the heading (and *speed) itself. */
+static int curious_step(DodGruntPool *p, int i, float now, float *speed)
+{
+	const int phase = p->curious[i] & ~DOD_GRUNT_CURIOUS_NEWS;
+	const float sx = p->target_x[i], sy = p->target_y[i];
+	const float dx = sx - p->x[i], dy = sy - p->y[i];
+	if (phase == DOD_GRUNT_CURIOUS_WAITING) {
+		if (now < p->order_stall_at[i])
+			return 0;	/* still turned to it, listening */
+		p->curious[i] = DOD_GRUNT_CURIOUS_WALKING | DOD_GRUNT_CURIOUS_NEWS;
+		p->order_stall_at[i] = now + DOD_GRUNT_CURIOUS_WALK;
+		p->blocked[i] = 0;
+		p->stats.curious++;
+	}
+	if ((p->curious[i] & ~DOD_GRUNT_CURIOUS_NEWS) == DOD_GRUNT_CURIOUS_WALKING) {
+		const float r = p->heading[i] * 0.017453293f;
+		const int leashed = !in_leash(p, i, p->x[i] + cosf(r) * 16.0f, p->y[i] + sinf(r) * 16.0f)
+			&& in_leash(p, i, p->x[i], p->y[i]);
+		if (dx * dx + dy * dy > DOD_GRUNT_CURIOUS_NEAR * DOD_GRUNT_CURIOUS_NEAR && now < p->order_stall_at[i] && !leashed) {
+			if (!p->blocked[i])
+				p->heading[i] = DodGrunt_YawTo(p->x[i], p->y[i], sx, sy);
+			p->state[i] = DOD_GRUNT_WANDER;	/* walking: the collision checks probe its way */
+			*speed = DOD_GRUNT_WALK;
+			return 1;
+		}
+		/* near enough, out of time, or at the end of its leash: stand and look */
+		p->curious[i] = (unsigned char)(DOD_GRUNT_CURIOUS_LOOKING | (p->curious[i] & DOD_GRUNT_CURIOUS_NEWS));
+		p->order_stall_at[i] = now + DOD_GRUNT_CURIOUS_LOOK;
+		p->state[i] = DOD_GRUNT_HOLD;
+	}
+	if (now >= p->order_stall_at[i]) {
+		p->curious[i] &= DOD_GRUNT_CURIOUS_NEWS;	/* done: it holds where it stands, facing the spot */
+		p->heading[i] = DodGrunt_YawTo(p->x[i], p->y[i], sx, sy);
+		return 1;
+	}
+	/* looking: left of the spot, then right, a second and a third each */
+	{
+		const int side = ((int)((p->order_stall_at[i] - now) / 1.3f)) & 1;
+		p->heading[i] = wrap180(DodGrunt_YawTo(p->x[i], p->y[i], sx, sy) + (side ? 35.0f : -35.0f));
+	}
+	p->state[i] = DOD_GRUNT_HOLD;
+	return 1;
+}
+
+int DodGrunt_Curious(const DodGruntPool *p, int i)
+{
+	return p->curious[i] & ~DOD_GRUNT_CURIOUS_NEWS;
+}
+
+int DodGrunt_TakeCuriousWalk(DodGruntPool *p, int i)
+{
+	if (!(p->curious[i] & DOD_GRUNT_CURIOUS_NEWS))
+		return 0;
+	p->curious[i] &= (unsigned char)~DOD_GRUNT_CURIOUS_NEWS;
+	return 1;
+}
+
 void DodGrunt_Move(DodGruntPool *p, int i, float now, float dt)
 {
 	float speed = 0.0f, want_yaw = p->yaw[i], d;
@@ -221,6 +280,16 @@ void DodGrunt_Move(DodGruntPool *p, int i, float now, float dt)
 		}
 		want_yaw = p->heading[i];
 		goto turn_and_step;
+	}
+	if (DodGrunt_Curious(p, i) && p->script[i]) {
+		if (remembers || (p->script[i] & (DOD_GRUNT_AI_OFF | DOD_GRUNT_TURRET))) {
+			p->curious[i] = DOD_GRUNT_CURIOUS_NONE;	/* a real enemy (or a cutscene) wins */
+			if (p->state[i] == DOD_GRUNT_WANDER)
+				p->state[i] = DOD_GRUNT_HOLD;
+		} else if (curious_step(p, i, now, &speed)) {
+			want_yaw = p->heading[i];
+			goto turn_and_step;
+		}
 	}
 	switch (p->state[i]) {
 	case DOD_GRUNT_HOLD:
@@ -411,6 +480,7 @@ void DodGrunt_SetAI(DodGruntPool *p, int i, int on)
 	p->script[i] |= DOD_GRUNT_AI_OFF;
 	p->script[i] &= (unsigned char)~DOD_GRUNT_ATTACK;
 	p->target[i] = 0;
+	p->curious[i] = DOD_GRUNT_CURIOUS_NONE;
 	if (alive(p, i) && p->order[i] == DOD_GRUNT_ORDER_NONE)
 		p->state[i] = DOD_GRUNT_HOLD;
 }
@@ -514,6 +584,7 @@ void DodGrunt_OrderMove(DodGruntPool *p, int i, float x, float y, int run)
 	p->order_y[i] = y;
 	p->order_done[i] = 0;
 	p->order_stall_at[i] = -1.0f;	/* the first Move after the order starts the clock */
+	p->curious[i] = DOD_GRUNT_CURIOUS_NONE;	/* the script's walk wins */
 	p->target[i] = 0;
 	p->blocked[i] = 0;
 	p->state[i] = run ? DOD_GRUNT_ADVANCE : DOD_GRUNT_WANDER;
@@ -673,6 +744,7 @@ int DodGrunt_ShareEnemy(DodGruntPool *p, int i, float now, int *out, int max)
 		p->target_y[j] = p->target_y[i];
 		p->target_seen[j] = now;
 		p->next_look[j] = now;
+		p->curious[j] = DOD_GRUNT_CURIOUS_NONE;	/* told where the enemy is: no need to go and see */
 		turn_to(p, j, p->target_x[i], p->target_y[i]);
 		if (!(p->script[j] & DOD_GRUNT_TURRET) && p->order[j] == DOD_GRUNT_ORDER_NONE)
 			p->state[j] = (!p->script[j] || (p->script[j] & DOD_GRUNT_ATTACK)) ? DOD_GRUNT_ADVANCE : DOD_GRUNT_HOLD;
@@ -702,6 +774,18 @@ int DodGrunt_HearShot(DodGruntPool *p, int shooter_team, float x, float y, float
 			p->state[j] = DOD_GRUNT_HOLD;
 		if (p->next_look[j] > now + 0.1f)
 			p->next_look[j] = now + 0.1f;
+		/* a mission soldier free to move goes to see what it was, unless the look finds the shooter first (curious
+		   state, above); a fresh shot while it is on its way redirects it */
+		if (p->script[j] && !(p->script[j] & DOD_GRUNT_TURRET) && p->order[j] == DOD_GRUNT_ORDER_NONE
+			&& p->cover[j] == DOD_GRUNT_COVER_NONE && dx * dx + dy * dy > DOD_GRUNT_CURIOUS_NEAR * DOD_GRUNT_CURIOUS_NEAR) {
+			const int phase = p->curious[j] & ~DOD_GRUNT_CURIOUS_NEWS;
+			p->target_x[j] = x;
+			p->target_y[j] = y;
+			if (phase == DOD_GRUNT_CURIOUS_NONE || phase == DOD_GRUNT_CURIOUS_LOOKING) {
+				p->curious[j] = DOD_GRUNT_CURIOUS_WAITING;
+				p->order_stall_at[j] = now + DOD_GRUNT_CURIOUS_WAIT;
+			}
+		}
 		p->stats.heard++;
 		out[n++] = j;
 	}

@@ -79,6 +79,7 @@ typedef struct DodGruntStats {
 	unsigned flees;		/* runs from a live grenade */
 	unsigned shared;	/* soldiers told of an enemy by an ally (enemysharerange) */
 	unsigned heard;		/* soldiers turned toward a shot they heard */
+	unsigned curious;	/* soldiers that went to look where a shot came from */
 } DodGruntStats;
 
 typedef struct DodGruntPool {
@@ -120,9 +121,11 @@ typedef struct DodGruntPool {
 	unsigned char turnspeed[DOD_GRUNT_MAX];	/* MOHAA "turnspeed" / 4, degrees a second (0: DOD_GRUNT_TURN) */
 	unsigned char notice[DOD_GRUNT_MAX];	/* MOHAA "noticescale" / 10 + 1, to 2540 (0: notices at once) */
 	float notice_since[DOD_GRUNT_MAX];	/* when the enemy it is noticing came into sight; 0 none */
+	unsigned char curious[DOD_GRUNT_MAX];	/* DOD_GRUNT_CURIOUS_*: a script soldier looking into a noise */
 	float next_grenade[DOD_GRUNT_MAX];	/* no throw before this */
 	float order_best[DOD_GRUNT_MAX];	/* nearest it has come to the order point */
-	float order_stall_at[DOD_GRUNT_MAX];	/* when a stalled order gives up and arrives; < 0 not started */
+	float order_stall_at[DOD_GRUNT_MAX];	/* when a stalled order gives up and arrives; < 0 not started. With no
+						   order it times the curious state instead (no row of its own) */
 	unsigned rng;
 	int look_cursor;	/* where the look scheduler resumes, so no slot is starved */
 	DodGruntStats stats;
@@ -261,6 +264,24 @@ float DodGrunt_FovCos(const DodGruntPool *p, int i);
 float DodGrunt_ShareRange(const DodGruntPool *p, int i);
 int DodGrunt_ShareEnemy(DodGruntPool *p, int i, float now, int *out, int max);
 int DodGrunt_HearShot(DodGruntPool *p, int shooter_team, float x, float y, float now, int *out, int max);
+/* The curious state (retail MOHAA's actors sit in it between idle and attack): a mission soldier that hears a shot
+ * and whose look then finds no one goes to see. It turns to the noise at once (DodGrunt_HearShot), waits
+ * DOD_GRUNT_CURIOUS_WAIT seconds, walks toward the spot until it is DOD_GRUNT_CURIOUS_NEAR away (or for at most
+ * DOD_GRUNT_CURIOUS_WALK seconds, and never past its leash), then stands looking left and right of it for
+ * DOD_GRUNT_CURIOUS_LOOK seconds and holds there. Seeing an enemy, being told of one, a script order or ai_off ends it.
+ * The noise spot is kept in target_x/target_y, which only count as an enemy's place while target_seen is fresh.
+ * Only soldiers a script owns go (co-op grunts and turret crews just turn), and only when the noise is further than
+ * DOD_GRUNT_CURIOUS_NEAR. The timings are the port's choice; retail's own were not measured. */
+enum { DOD_GRUNT_CURIOUS_NONE = 0, DOD_GRUNT_CURIOUS_WAITING, DOD_GRUNT_CURIOUS_WALKING, DOD_GRUNT_CURIOUS_LOOKING };
+#define DOD_GRUNT_CURIOUS_NEWS 0x80	/* set with WALKING when the walk starts; DodGrunt_TakeCuriousWalk clears it */
+#define DOD_GRUNT_CURIOUS_WAIT 1.0f
+#define DOD_GRUNT_CURIOUS_WALK 8.0f
+#define DOD_GRUNT_CURIOUS_LOOK 4.0f
+#define DOD_GRUNT_CURIOUS_NEAR 250.0f
+/* the curious phase of grunt i (DOD_GRUNT_CURIOUS_*) */
+int DodGrunt_Curious(const DodGruntPool *p, int i);
+/* 1 once when grunt i sets off to look into a noise (the host logs it) */
+int DodGrunt_TakeCuriousWalk(DodGruntPool *p, int i);
 /* walkto / runto: head for (x, y) ignoring what it sees; on arrival it holds and order_done is set. */
 void DodGrunt_OrderMove(DodGruntPool *p, int i, float x, float y, int run);
 /* Drop a move order without the done event; the grunt holds where it is. */
