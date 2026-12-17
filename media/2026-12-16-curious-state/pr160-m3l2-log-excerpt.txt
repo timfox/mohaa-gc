@@ -1,0 +1,376 @@
+[20:12:12] Xash3D GameCube: MAP_READY m3l2
+Xash3D GameCube: MAP_READY m3l2
+[20:12:15] mohaa_probe_goto: player at -2445 3041 84 facing scene1_german_defender1
+[20:12:16] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 34 $t634 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 35 $t632 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:16] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 1 at -2764 1765, turns to it
+[20:12:18] GRUNT 46 takes cover at -3082 2010
+[20:12:19] GRUNT 26 $scene1_german_defender11 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 27 $scene1_german_defender10 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 33 $scene1_german_defender9 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 34 $t634 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 35 $t632 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 36 $scene1_german_defender8 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 37 $scene1_german_defender6 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 38 $scene1_german_defender5 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 39 $scene1_german_defender4 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 40 $scene1_german_defender3 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 47 $scene1_german_defender1 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 48 $scene1_german_defender2 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 49 $scene1_german_defender7 (axis) goes to look where the shot came from, -2764 1765
+[20:12:19] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:19] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:19] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:19] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:19] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:19] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:19] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:19] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:20] GRUNT 43 $friendly (allies) goes to look where the shot came from, -2764 1765
+[20:12:20] GRUNT 44 $friendly (allies) goes to look where the shot came from, -2764 1765
+[20:12:20] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:20] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:20] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:20] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:21] GRUNT 43 $friendly (allies) hears a shot from player 3 at -2764 1765, turns to it
+[20:12:21] GRUNT 44 $friendly (allies) hears a shot from player 3 at -2764 1765, turns to it
+[20:12:22] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:22] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:22] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:22] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:22] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:22] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:22] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:22] GRUNT 43 $friendly (allies) hears a shot from player 3 at -2764 1765, turns to it
+[20:12:22] GRUNT 44 $friendly (allies) hears a shot from player 3 at -2764 1765, turns to it
+[20:12:22] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:22] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:23] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:23] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:23] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:23] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:23] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 34 $t634 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 35 $t632 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 34 $t634 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 35 $t632 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 34 $t634 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 35 $t632 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 34 $t634 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 35 $t632 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:28] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:28] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:28] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:29] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 46 $friendly (allies) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 26 $scene1_german_defender11 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 27 $scene1_german_defender10 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 33 $scene1_german_defender9 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 34 $t634 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 35 $t632 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 36 $scene1_german_defender8 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 37 $scene1_german_defender6 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 38 $scene1_german_defender5 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 39 $scene1_german_defender4 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 40 $scene1_german_defender3 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 47 $scene1_german_defender1 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 48 $scene1_german_defender2 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 49 $scene1_german_defender7 (axis) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 43 $friendly (allies) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 44 $friendly (allies) goes to look where the shot came from, -2764 1765
+[20:12:29] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:29] GRUNT 46 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 34 $t634 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 35 $t632 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 43 $friendly (allies) hears a shot from player 3 at -2764 1765, turns to it
+[20:12:36] GRUNT 44 $friendly (allies) hears a shot from player 3 at -2764 1765, turns to it
+[20:12:36] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 34 $t634 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 35 $t632 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 34 $t634 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 35 $t632 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 34 $t634 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 35 $t632 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 34 $t634 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 35 $t632 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 2 at -2764 1765, turns to it
+[20:12:36] GRUNT 26 $scene1_german_defender11 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 27 $scene1_german_defender10 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 33 $scene1_german_defender9 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 34 $t634 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 35 $t632 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 36 $scene1_german_defender8 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 37 $scene1_german_defender6 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 38 $scene1_german_defender5 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 39 $scene1_german_defender4 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 40 $scene1_german_defender3 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 47 $scene1_german_defender1 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 48 $scene1_german_defender2 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 49 $scene1_german_defender7 (axis) hears a shot from player 4 at -2764 1765, turns to it
+[20:12:36] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:36] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:37] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:37] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:38] GRUNT 43 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:38] GRUNT 44 $friendly (allies) hears a shot from player 5 at -2764 1765, turns to it
+[20:12:38] GRUNT 43 $friendly (allies) goes to look where the shot came from, -2764 1765
+[20:12:38] GRUNT 44 $friendly (allies) goes to look where the shot came from, -2764 1765

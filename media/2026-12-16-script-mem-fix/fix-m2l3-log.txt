@@ -1,0 +1,224 @@
+linked gamedir=mohaa detected=valve,dod,mohaa
+ GameCube: linked gamedir=mohaa detected=valve,dod,mohaa
+oadGameInfo( mohaa, 0x4000000, english )
+GameHierarchy( mohaa )
+ GameCube: zip index gcdisc:/xash3d/mohaa/gamecube-bootstrap.pk3 files=326 names=9073 bytes table=15605 bytes
+ ZIP: gcdisc:/xash3d/mohaa/gamecube-bootstrap.pk3 (326 files)
+ directory: gcdisc:/xash3d/mohaa/
+ GameCube: skipping missing searchpath mohaa_downloads/
+ GameCube: skipping missing searchpath mohaa/
+ GameCube: skipping missing searchpath mohaa_addon/
+ GameCube: skipping missing searchpath mohaa/custom/
+m args: xash xash -dev 2 -log -game mohaa -gcworldrender -gclistenserver m2l3 -gcmap m2l3 -gcvideo prog -gcfullphysics -gcplayerinput -width 320 -height 240 
+build-info: dod-gc a85f1e063addc94d77d9abffec850260f8b479b1 claude/fix-script-mem-counter dirty=0
+build-info: tools /mnt/datasets/mohaa-verify/mohaa-gc-fix/dod-gc/tools split_studio_mdl.py sha256=5fbf1c52c987e9a6
+ GameCube: conchars try type=0 file=gcdisc:/xash3d/mohaa/ flags=0x32
+ GameCube: conchars try type=3 file=gcdisc:/xash3d/mohaa/gamecube-bootstrap.pk3 flags=0x12
+ GameCube: SV_InitGame reset error begin
+ GameCube: SV_InitGame reset error done
+ GameCube: server progs game description begin
+ GameCube: server progs game description ready
+lity change description from GameCube quality profile: 0=smoke, 1=release, 2=high telemetry-only to GameCube quality profile: 0=playable/low-mem, 1=standard (default), 2=high telemetry-only
+ GameCube: watchdog thread started
+ GameCube: find found 'maps/m2l3.mcol' as '' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m2l3.mcol' as 'maps/m2l3.mcol' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: m2l3 census always: trigger_multiple=59 mohaa_actor=52 func_door_rotating=3 info_player_start=1 info_player_allies=1
+ GameCube: find found 'models/player/mesh_db85a7ed515b.gcm' as 'models/player/mesh_db85a7ed515b.gcm' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/player/mesh_00cc06dc5470.gcm' as 'models/player/mesh_00cc06dc5470.gcm' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: entity spawn call begin=159 class=mohaa_actor heap_free=68.15 Kb
+ GameCube: entity spawn call end=159 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=160 class=mohaa_actor heap_free=68.08 Kb
+ GameCube: entity spawn call end=160 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=161 class=mohaa_actor heap_free=68.01 Kb
+ GameCube: entity spawn call end=161 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=162 class=mohaa_actor heap_free=67.94 Kb
+ GameCube: entity spawn call end=162 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=163 class=mohaa_actor heap_free=67.90 Kb
+ GameCube: entity spawn call end=163 class=mohaa_actor result=-1
+ GameCube: find found 'maps/m2l3.scr' as 'maps/m2l3.scr' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m2l3.scr' as 'maps/m2l3.scr' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m2l3.scr' as 'maps/m2l3.scr' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: maps/m2l3.scr read into reusable map-arena script scratch (25.73 Kb)
+ GameCube: find found 'maps/m2l3.snd' as 'maps/m2l3.snd' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m2l3.nodes' as 'maps/m2l3.nodes' in gcdisc:/xash3d/mohaa/ index=0
+ 598 path nodes from maps/m2l3.nodes, 1492 links (5409 walk tests)
+ GameCube: find found 'maps/m2l3.tags' as 'maps/m2l3.tags' in gcdisc:/xash3d/mohaa/ index=0
+ maps/m2l3.tags: 0 models with tags, 5 animation lengths, 0 KB
+ running maps/m2l3.scr (budget 384 KiB, 384 KiB in the map arena in 1 piece, the rest from the heap)
+ GameCube: find found 'maps/m2l3.points' as 'maps/m2l3.points' in gcdisc:/xash3d/mohaa/ index=0
+ 38 script points from maps/m2l3.points, 1902 bytes
+ GameCube: global/loadout.scr read into reusable map-arena script scratch (13.42 Kb)
+ signal prespawn
+ GameCube: global/ambient.scr read into reusable map-arena script scratch (6.10 Kb)
+ GameCube: global/savenames.scr read into reusable map-arena script scratch (7.64 Kb)
+ GameCube: global/alarmlight.scr read into reusable map-arena script scratch (1.47 Kb)
+ error: global/alarmlight.scr:4: [] applied to entity
+ error: global/alarmlight.scr:4: field 'origin' applied to NIL
+ error: global/alarmlight.scr:11: [] applied to entity
+ error: global/alarmlight.scr:11: field 'origin' applied to NIL
+ error: global/alarmlight.scr:13: [] applied to entity
+ error: global/alarmlight.scr:13: command 'hide' applied to NIL
+ error: global/alarmlight.scr:4: [] applied to entity
+ error: global/alarmlight.scr:4: field 'origin' applied to NIL
+ error: global/alarmlight.scr:11: [] applied to entity
+ error: global/alarmlight.scr:11: field 'origin' applied to NIL
+ error: global/alarmlight.scr:13: [] applied to entity
+ error: global/alarmlight.scr:13: command 'hide' applied to NIL
+ 0 turretweapons, 16 crews waiting
+ signal spawn
+ GameCube: global/chainspawner.scr read into reusable map-arena script scratch (3.57 Kb)
+ GameCube: global/spawner.scr read into reusable map-arena script scratch (7.01 Kb)
+ GameCube: global/objectives.scr read into reusable map-arena script scratch (1.19 Kb)
+ GameCube: global/string_format.scr read into reusable map-arena script scratch (3.09 Kb)
+ GameCube: global/autosave.scr read into reusable map-arena script scratch (464 bytes)
+ GameCube: global/makearray.scr read into reusable map-arena script scratch (448 bytes)
+ GameCube: global/ambience.scr read into reusable map-arena script scratch (3.79 Kb)
+ sound 'm2l2a_radio2' is not in this map's sound table
+ GameCube: script farplane 7660 colour 153 153 179
+ the crew of t350 is gone before it reached the gun
+ the crew of t318 is gone before it reached the gun
+ the crew of t320 is gone before it reached the gun
+ the crew of t322 is gone before it reached the gun
+ the crew of t326 is gone before it reached the gun
+ the crew of t358 is gone before it reached the gun
+ the crew of t352 is gone before it reached the gun
+ the crew of t355 is gone before it reached the gun
+ the crew of t356 is gone before it reached the gun
+ the crew of t357 is gone before it reached the gun
+ the crew of t344 is gone before it reached the gun
+ the crew of t343 is gone before it reached the gun
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/healthback.spr size=4.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/healthback(frame:00).spr 16x64 RGBA kept in ARAM (sheet 1)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/healthback(frame:00).spr 16x64 stored=ARAM upload=2x8 (heap 166.54 Kb)
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/healthmeter.spr size=4.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/healthmeter(frame:00).spr 16x64 RGBA kept in ARAM (sheet 2)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/healthmeter(frame:00).spr 16x64 stored=ARAM upload=2x8 (heap 166.41 Kb)
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/healthneedle.spr size=2.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/healthneedle(frame:00).spr 8x64 RGBA kept in ARAM (sheet 3)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/healthneedle(frame:00).spr 8x64 stored=ARAM upload=1x8 (heap 166.27 Kb)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/ammotoparm.spr size=8.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/ammotoparm(frame:00).spr 64x32 RGBA kept in ARAM (sheet 4)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/ammotoparm(frame:00).spr 64x32 stored=ARAM upload=8x4 (heap 166.14 Kb)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/ammobotmarm.spr size=8.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/ammobotmarm(frame:00).spr 64x32 RGBA kept in ARAM (sheet 5)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/ammobotmarm(frame:00).spr 64x32 stored=ARAM upload=8x4 (heap 166.01 Kb)
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/ammotoparmbar.spr size=2.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/ammotoparmbar(frame:00).spr 8x64 RGBA kept in ARAM (sheet 6)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/ammotoparmbar(frame:00).spr 8x64 stored=ARAM upload=1x8 (heap 165.88 Kb)
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/crosshair.spr size=1.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/crosshair(frame:00).spr 16x16 RGBA kept in ARAM (sheet 7)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/crosshair(frame:00).spr 16x16 stored=ARAM upload=8x8 (heap 165.74 Kb)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/compassback.spr size=16.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassback(frame:00).spr 64x64 RGBA kept in ARAM (sheet 8)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/compassback(frame:00).spr 64x64 stored=ARAM upload=8x8 (heap 165.61 Kb)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/compassface.spr size=64.35 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:00).spr 32x32 RGBA kept in ARAM (sheet 9)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:01).spr 32x32 RGBA kept in ARAM (sheet 10)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:02).spr 32x32 RGBA kept in ARAM (sheet 11)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:03).spr 32x32 RGBA kept in ARAM (sheet 12)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:04).spr 32x32 RGBA kept in ARAM (sheet 13)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:05).spr 32x32 RGBA kept in ARAM (sheet 14)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:06).spr 32x32 RGBA kept in ARAM (sheet 15)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:07).spr 32x32 RGBA kept in ARAM (sheet 16)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:08).spr 32x32 RGBA kept in ARAM (sheet 17)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:09).spr 32x32 RGBA kept in ARAM (sheet 18)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:10).spr 32x32 RGBA kept in ARAM (sheet 19)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:11).spr 32x32 RGBA kept in ARAM (sheet 20)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:12).spr 32x32 RGBA kept in ARAM (sheet 21)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:13).spr 32x32 RGBA kept in ARAM (sheet 22)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:14).spr 32x32 RGBA kept in ARAM (sheet 23)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:15).spr 32x32 RGBA kept in ARAM (sheet 24)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/compassneedle.spr size=16.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassneedle(frame:00).spr 64x64 RGBA kept in ARAM (sheet 25)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/compassobjarrow.spr size=64.35 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:00).spr 32x32 RGBA kept in ARAM (sheet 26)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:01).spr 32x32 RGBA kept in ARAM (sheet 27)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:02).spr 32x32 RGBA kept in ARAM (sheet 28)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:03).spr 32x32 RGBA kept in ARAM (sheet 29)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:04).spr 32x32 RGBA kept in ARAM (sheet 30)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:05).spr 32x32 RGBA kept in ARAM (sheet 31)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:06).spr 32x32 RGBA refused (sheet -1)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:07).spr 32x32 RGBA refused (sheet -1)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:08).spr 32x32 RGBA refused (sheet -1)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:09).spr 32x32 RGBA refused (sheet -1)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:10).spr 32x32 RGBA refused (sheet -1)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:11).spr 32x32 RGBA refused (sheet -1)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:12).spr 32x32 RGBA refused (sheet -1)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:13).spr 32x32 RGBA refused (sheet -1)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:14).spr 32x32 RGBA refused (sheet -1)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:15).spr 32x32 RGBA refused (sheet -1)
+ GameCube: global/disable_ai.scr read into reusable map-arena script scratch (101 bytes)
+ sound 'den_M2L3_263r' is not in this map's sound table
+ m2l3:366 after germansoldier4 say den_M2L3_263r 
+ GameCube: global/prone.scr read into reusable map-arena script scratch (127 bytes)
+ GameCube: global/fullanim.scr read into reusable map-arena script scratch (110 bytes)
+ error: maps/m2l3.scr:599: moveto: needs a vector or an entity
+ GameCube: G278 sound chan=6 sample=mohaa/mechanics/mec_radioloop_04.wav
+ GameCube: game sound mohaa/mechanics/mec_radioloop_04.wav: no pack (state 4)
+ GameCube: G278 sound chan=6 sample=mohaa/mechanics/mec_radioloop_03.wav
+ GameCube: game sound mohaa/mechanics/mec_radioloop_03.wav: no pack (state 4)
+ GameCube: G278 sound chan=6 sample=mohaa/mechanics/mec_alarm_03.wav
+ GameCube: game sound mohaa/mechanics/mec_alarm_03.wav: no pack (state 4)
+ GameCube: G278 sound chan=6 sample=mohaa/mechanics/mec_alarm_03.wav
+ GameCube: G278 sound chan=6 sample=mohaa/mechanics/mec_alarm_03.wav
+ GameCube: G278 sound chan=6 sample=mohaa/mechanics/mec_alarm_03.wav
+ GameCube: G278 sound chan=6 sample=mohaa/amb/amb_machineloop_04.wav
+ GameCube: G278 sound chan=6 sample=mohaa/amb/amb_machineloop_04.wav
+ GameCube: G278 sound chan=6 sample=mohaa/amb/amb_machineloop_04.wav
+ GameCube: G278 sound chan=6 sample=mohaa/amb/amb_machineloop_04.wav
+ GameCube: G278 sound chan=6 sample=mohaa/amb/amb_machineloop_04.wav
+ GameCube: G278 sound chan=6 sample=mohaa/amb/amb_machineloop_04.wav
+ GameCube: G278 sound chan=6 sample=mohaa/amb/amb_machineloop_04.wav
+ GameCube: sound mohaa/mechanics/mec_radioloop_04.wav streamed to ARAM (65.76 Kb)
+ GameCube: sound 173 registered late mohaa/mechanics/mec_radioloop_04.wav handle=1
+ GameCube: sound mohaa/mechanics/mec_radioloop_03.wav streamed to ARAM (77.98 Kb)
+ GameCube: sound 174 registered late mohaa/mechanics/mec_radioloop_03.wav handle=2
+ GameCube: sound mohaa/mechanics/mec_alarm_03.wav streamed to ARAM (68.06 Kb)
+ GameCube: sound 171 registered late mohaa/mechanics/mec_alarm_03.wav handle=3
+ GameCube: sound mohaa/amb/amb_machineloop_04.wav streamed to ARAM (76.54 Kb)
+ GameCube: sound 172 registered late mohaa/amb/amb_machineloop_04.wav handle=4
+ m2l3:367 after germansoldier4 waittill saydone
+ sound 'den_m2l3_264p' is not in this map's sound table
+ m2l3:368 after germanofficer1 say den_m2l3_264p 
+ the crew of t401 is gone before it reached the gun
+ the crew of t398 is gone before it reached the gun
+ the crew of t399 is gone before it reached the gun
+ the crew of t400 is gone before it reached the gun
+ m2l3:369 after germanofficer1 waittill saydone
+ sound 'den_m2l3_266b' is not in this map's sound table
+ m2l3:370 after germansoldier2 say den_m2l3_266b 
+ m2l3:371 after germansoldier2 waittill saydone
+ sound 'den_m2l3_265a' is not in this map's sound table
+ m2l3:372 after germansoldier1 say den_m2l3_265a 
+ m2l3:373 after germansoldier1 waittill saydone
+ sound 'den_m2l3_267q' is not in this map's sound table
+ m2l3:374 after germansoldier3 say den_m2l3_267q 
+ m2l3:375 after germansoldier3 waittill saydone
+ sound 'den_m2l3_272a' is not in this map's sound table
+ m2l3:376 after germansoldier2 say den_m2l3_272a 
+ m2l3:377 after germansoldier2 waittill saydone
+ sound 'den_m2l3_268h' is not in this map's sound table
+ m2l3:378 after germansoldier1 say den_m2l3_268h 
+ m2l3:379 after germansoldier1 waittill saydone
+ sound 'den_m2l3_259b' is not in this map's sound table
+ m2l3:380 after germansoldier1 say den_m2l3_259b 
+ m2l3:381 after germansoldier1 waittill saydone
+ sound 'den_m2l3_260q' is not in this map's sound table
+ m2l3:382 after germansoldier2 say den_m2l3_260q 
+ GameCube: global/enable_ai.scr read into reusable map-arena script scratch (99 bytes)
+ m2l3:386 after germansoldier2 turnto player
+ GameCube: find found 'models/player/anim_d47c788d71e4.gca' as 'models/player/anim_d47c788d71e4.gca' in gcdisc:/xash3d/mohaa/ index=0
+ USE trigger_multiple interior at 11 units
+ GameCube: find found 'models/player/anim_cb5bc431a18a.gca' as 'models/player/anim_cb5bc431a18a.gca' in gcdisc:/xash3d/mohaa/ index=0
+icts: 204 in use of 460 at game time 11: info_target=73 trigger_multiple=59 dod_grunt=22 func_wall=13 mohaa_script_model=10 player=5 weapon_handgrenade=5 weapon_dod_garand=3
+ict class mohaa_script_model x10
+icts: 204 in use of 460 at game time 21: info_target=73 trigger_multiple=59 dod_grunt=22 func_wall=13 mohaa_script_model=10 player=5 weapon_handgrenade=5 weapon_dod_garand=3
+ict class mohaa_script_model x10
+icts: 202 in use of 460 at game time 31: info_target=73 trigger_multiple=59 dod_grunt=22 func_wall=13 mohaa_script_model=10 player=5 weapon_handgrenade=5 func_door_rotating=3
+ict class mohaa_script_model x10
+icts: 202 in use of 460 at game time 41: info_target=73 trigger_multiple=59 dod_grunt=22 func_wall=13 mohaa_script_model=10 player=5 weapon_handgrenade=5 func_door_rotating=3
+ict class mohaa_script_model x10
+ GameCube: sound mohaa/dialogue/m2l2/g/den_m2l2_258p.wav streamed to ARAM (305.98 Kb)
+ GameCube: sound 168 registered late mohaa/dialogue/m2l2/g/den_m2l2_258p.wav handle=15
+icts: 202 in use of 460 at game time 51: info_target=73 trigger_multiple=59 dod_grunt=22 func_wall=13 mohaa_script_model=10 player=5 weapon_handgrenade=5 func_door_rotating=3
+ict class mohaa_script_model x10
