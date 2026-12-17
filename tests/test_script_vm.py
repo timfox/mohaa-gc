@@ -51,6 +51,11 @@ class ScriptVMTest(unittest.TestCase):
         # switch-scoped "name:" case labels, "stmt;" before else, stray quote (m3l1b.scr)
         self.check("retail_quirks")
 
+    def test_string_listener_keeps_its_string(self):
+        # a string used as a command's listener is borrowed: the command let go of it, freeing the strings
+        # of m2l3's chainspawner relay list and m6l3d's pipe targets (the GameCube pool broke, ~2 GB "in use")
+        self.check("string_listener")
+
     def test_compile_error(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "bad.scr")
