@@ -673,7 +673,7 @@ static ms_value targetname(ms_vm *vm, ms_thread *t, const ms_value *name);
 
 /* Retail turns a string used as a listener into the entity of that targetname (ScriptVariable::listenerValue):
    cabinet.scr hands spawner_create a soldier's .target, a string. obj is replaced by the first such entity, or left
-   alone when there is none. Returns 1 when it was replaced (the caller releases *obj). */
+   alone when there is none. Returns 1 when it was replaced. The string stays the caller's to release; an entity holds no reference. */
 static int string_listener(ms_vm *vm, ms_thread *t, ms_value *obj)
 {
     ms_value v;
@@ -907,12 +907,13 @@ oom:
 static int dispatch(ms_vm *vm, ms_call *c)
 {
     unsigned on;
+    /* c->target is borrowed (the caller's stack slot or a list item): an entity in its place needs no
+       reference, and releasing the string here freed it under its owner (m2l3's chainspawner ran
+       "local.spawnrelay[local.i] thread ...", freeing the array's strings; the pool then broke) */
     if (c->target.type == MS_STRING) {
         ms_value as_entity = c->target;
-        if (string_listener(vm, c->thread, &as_entity)) {
-            ms_release(vm, c->target);
+        if (string_listener(vm, c->thread, &as_entity))
             c->target = as_entity;
-        }
     }
     switch (c->target.type) {
     case MS_ENTITY: on = MS_ON_ENTITY; break;

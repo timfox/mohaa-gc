@@ -1,0 +1,27 @@
+//@ent pipe1 script_model 0 0 0
+//@ent pipe2 script_model 10 0 0
+//@ent pipe3 script_model 20 0 0
+//@run 2
+// A string used as a command's listener (m2l3 chainspawner, m6l3d pipeleaks) is the entity of that name.
+// The string belongs to its array or the caller's stack: the command must not let go of it.
+main:
+	local.names[1] = "pipe" + 1
+	local.names[2] = "pipe" + 2
+	local.names[3] = "pipe" + 3
+	for (local.r = 1; local.r <= 3; local.r++)
+	{
+		for (local.i = 1; local.i <= 3; local.i++)
+		{
+			local.names[local.i] thread leak
+			local.names[local.i] hide
+		}
+		local.n = "pipe" + local.r
+		local.n show
+	}
+	wait 1
+	println "names " local.names[1] " " local.names[2] " " local.names[3]
+end
+
+leak:
+	println "leak " self.targetname
+end
