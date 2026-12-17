@@ -624,6 +624,50 @@ static void test_curious(void)
 	assert(DodGrunt_Curious(&p, 6) == DOD_GRUNT_CURIOUS_NONE && p.target_x[6] == -500.0f);
 }
 
+/* MOHAA tether: the leash centre moves with the entity; a soldier left outside goes back in (running when far),
+   stops at 0.6 of the radius, and holds; a script walk, ai_off or a gun keep it where it is */
+static void test_tether_back(void)
+{
+	DodGruntPool p;
+	float now = 1.0f;
+	DodGrunt_Init(&p, 5);
+	DodGrunt_SpawnScripted(&p, 0, DOD_TEAM_ALLIES, 0, 0, 0, 0, 0.0f);
+	DodGrunt_SetParam(&p, 0, DOD_GRUNT_LEASH, 200.0f, 0, 0);
+	assert(!(p.script[0] & DOD_GRUNT_TETHERED));	/* a plain leash does not pull it back */
+	DodGrunt_SetParam(&p, 0, DOD_GRUNT_TETHER, 0, 100, 0);
+	assert((p.script[0] & DOD_GRUNT_TETHERED) && p.leash_r[0] == 200);
+	run_frames(&p, 0, &now, 1.0f);
+	assert(p.x[0] == 0.0f);	/* inside: stays put */
+	/* the player walks off 1000 units: it runs (more than twice the radius), then walks, then stops inside */
+	DodGrunt_SetParam(&p, 0, DOD_GRUNT_TETHER, 0, 1000, 0);
+	run_frames(&p, 0, &now, 0.5f);
+	assert(p.state[0] == DOD_GRUNT_ADVANCE && p.x[0] > 80.0f && (p.script[0] & DOD_GRUNT_TETHER_BACK));
+	run_frames(&p, 0, &now, 6.0f);
+	assert(!(p.script[0] & DOD_GRUNT_TETHER_BACK) && p.state[0] == DOD_GRUNT_HOLD);
+	assert(p.x[0] >= 1000.0f - 200.0f * DOD_GRUNT_TETHER_IN - 10.0f && p.x[0] < 1000.0f - 100.0f);
+	/* within slack of the edge it does not bother */
+	DodGrunt_SetParam(&p, 0, DOD_GRUNT_TETHER, 0, p.x[0] + 220.0f, 0);
+	now += 0.05f;
+	DodGrunt_Move(&p, 0, now, 0.05f);
+	assert(!(p.script[0] & DOD_GRUNT_TETHER_BACK));
+	/* a script walk wins, and ai_off keeps it still */
+	DodGrunt_SetParam(&p, 0, DOD_GRUNT_TETHER, 0, 3000, 0);
+	DodGrunt_OrderMove(&p, 0, 0, 0, 0);
+	now += 0.05f;
+	DodGrunt_Move(&p, 0, now, 0.05f);
+	assert(p.heading[0] > 90.0f || p.heading[0] < -90.0f);	/* heads for the walk's point, not the tether */
+	DodGrunt_OrderStop(&p, 0);
+	DodGrunt_SetAI(&p, 0, 0);
+	{
+		const float x = p.x[0];
+		run_frames(&p, 0, &now, 1.0f);
+		assert(p.x[0] == x);
+	}
+	/* a respawn clears it */
+	DodGrunt_SpawnScripted(&p, 0, DOD_TEAM_ALLIES, 0, 0, 0, 0, now);
+	assert(!(p.script[0] & (DOD_GRUNT_TETHERED | DOD_GRUNT_TETHER_BACK)));
+}
+
 int main(void)
 {
 	test_count();
@@ -648,6 +692,7 @@ int main(void)
 	test_turnspeed();
 	test_noticescale();
 	test_curious();
+	test_tether_back();
 	printf("dod_grunts_test: ok (row %d bytes, pool %d bytes)\n", DodGrunt_RowBytes(), (int)sizeof(DodGruntPool));
 	return 0;
 }

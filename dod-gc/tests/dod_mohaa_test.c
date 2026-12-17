@@ -341,6 +341,37 @@ static void test_actor_settings(void)
 	assert(!strstr(log_buf, "not bound yet"));
 }
 
+/* "tether $ent" follows the entity: the leash centre is sent again as it moves, until "tether NIL" or it goes */
+static void test_tether_follows(void)
+{
+	DodMohaaBackend b = backend();
+	int guy, lead;
+	reset();
+	guy = add("guy", "actor", 0, 0, 0);
+	lead = add("lead", "info_target", 100, 0, 0);
+	(void)guy;
+	files[0][0] = "maps/teth.scr";
+	files[0][1] =
+		"main:\n"
+		"\t$guy tether $lead\n"
+		"\twait 1\n"
+		"\t$guy tether NIL\n"
+		"end\n";
+	assert(Dod_MohaaLevelInit(&b, "teth", 0, 0));
+	run(0.0f, 0.3f);
+	assert(strstr(log_buf, "<guy tether 100.0 0.0 0.0>"));
+	ents[lead].origin[0] = 700;
+	ents[lead].origin[1] = -50;
+	run(0.35f, 0.7f);
+	assert(strstr(log_buf, "<guy tether 700.0 -50.0 0.0>"));	/* the leash centre followed */
+	run(0.75f, 1.3f);	/* tether NIL at 1 s */
+	log_buf[0] = 0;
+	ents[lead].origin[0] = 1500;
+	run(1.35f, 2.0f);
+	assert(!strstr(log_buf, "tether"));	/* let go: no more re-centres */
+	assert(!strstr(log_buf, "not bound yet"));
+}
+
 /* cover: the nearest free node flagged cover/duck/crate/concealment that keeps a fighting distance from the enemy,
    one soldier per node */
 static void test_cover_spot(void)
@@ -1780,6 +1811,7 @@ int main(void)
 	RUN(test_no_script_no_vm);
 	RUN(test_bound_keys_and_loc_strings);
 	RUN(test_actor_settings);
+	RUN(test_tether_follows);
 	RUN(test_cover_spot);
 	RUN(test_actor_weapons);
 	RUN(test_patrol_and_alarm);

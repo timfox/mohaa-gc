@@ -54,8 +54,16 @@ enum {
 	DOD_GRUNT_ATTACK = 1 << 2,	/* runs at what it sees (MOHAA attackplayer) instead of holding */
 	DOD_GRUNT_SOFT_ORDER = 1 << 3,	/* its move order is a patrol walk: an enemy in sight ends it */
 	DOD_GRUNT_HEED_DISGUISE = 1 << 4,	/* lets a disguised player pass (MOHAA type_disguise other than "none") */
-	DOD_GRUNT_TURRET = 1 << 5	/* mans a fixed MG42: stays at the gun, watches its arc, fires in bursts */
+	DOD_GRUNT_TURRET = 1 << 5,	/* mans a fixed MG42: stays at the gun, watches its arc, fires in bursts */
+	DOD_GRUNT_TETHERED = 1 << 6,	/* MOHAA tether: its leash centre follows an entity; outside the leash it goes back */
+	DOD_GRUNT_TETHER_BACK = 1 << 7	/* a tethered soldier on its way back inside its leash */
 };
+/* A tethered soldier (MOHAA "tether $ent": the host re-centres its leash on the entity a few times a second) that
+ * finds itself more than DOD_GRUNT_TETHER_SLACK outside its leash goes back toward the centre, walking, or running
+ * when it is more than twice the radius off, until it is DOD_GRUNT_TETHER_IN of the radius from the centre. It goes
+ * back even from a fight (retail's leash holds in combat), but not on a script's walk, with AI off, or on a gun. */
+#define DOD_GRUNT_TETHER_SLACK 32.0f
+#define DOD_GRUNT_TETHER_IN 0.6f
 enum { DOD_GRUNT_ORDER_NONE = 0, DOD_GRUNT_ORDER_WALK, DOD_GRUNT_ORDER_RUN };
 /* A fighting script actor runs to a cover path node (its own move, not the script's: no movedone), then fights
  * from there. */
