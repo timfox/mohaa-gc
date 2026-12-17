@@ -1,0 +1,7 @@
+[19:52:34] Xash3D GameCube: intro AVI play media/mohaa_ealogo.avi
+[19:52:37] Xash3D GameCube: intro AVI reached end frame=46/46 elapsed=3.07
+[19:52:37] Xash3D GameCube: intro AVI play media/mohaa_2015.avi
+[19:52:42] Xash3D GameCube: intro AVI reached end frame=61/61 elapsed=4.08
+[19:52:42] Xash3D GameCube: intro AVI play media/mohaa_intro.avi
+[19:55:29] Xash3D GameCube: intro AVI reached end frame=2503/2503 elapsed=166.87
+[19:55:29] Xash3D GameCube: gameui deferred vidinit ready
