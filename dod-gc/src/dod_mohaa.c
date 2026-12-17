@@ -169,6 +169,8 @@ typedef struct DodMover {
 #define MAX_SOUND_MISSES 64
 #define MAX_MOODS 8
 #define DOD_MOHAA_MAX_ROUTES 48	/* one per grunt slot */
+#define DOD_MOHAA_MAX_TETHERS 16	/* soldiers tethered to a moving entity ("tether $player") at once */
+#define DOD_MOHAA_TETHER_EVERY 0.25f	/* seconds between leash re-centres */
 #define MUSIC_PATH 80
 #define DOD_MOHAA_MAX_CINE 128	/* m3l1a binds six Higgins boats of ~13 parts each */
 #define DOD_MOHAA_ANIM_DEFAULT 1.0f	/* seconds an animation with no baked length plays before "animdone" */
@@ -249,6 +251,9 @@ static struct {
 	MohaaPaths paths;
 	int path_links;
 	struct { uint32_t id; int order; float goal[3]; unsigned short node, goal_node; } routes[DOD_MOHAA_MAX_ROUTES];
+	/* "tether $ent": the actor's leash centre follows that entity (re-sent every DOD_MOHAA_TETHER_EVERY s) */
+	struct { uint32_t id, to; } tethers[DOD_MOHAA_MAX_TETHERS];
+	float tether_next;
 	/* cutscenes: maps/<map>.tags, the entities they drive, the player's state */
 	MohaaTags tags;
 	DodCine cine[DOD_MOHAA_MAX_CINE];
@@ -382,6 +387,9 @@ static void forget(uint32_t id)
 	for (i = 0; i < DOD_MOHAA_MAX_CINE; i++)
 		if (S.cine[i].id == id)
 			memset(&S.cine[i], 0, sizeof(S.cine[i]));
+	for (i = 0; i < DOD_MOHAA_MAX_TETHERS; i++)
+		if (S.tethers[i].id == id || S.tethers[i].to == id)
+			S.tethers[i].id = S.tethers[i].to = 0;
 	if (S.ride == id)
 		S.ride = 0;
 }
@@ -1948,14 +1956,62 @@ int Dod_MohaaShowPapers(uint32_t player)
 
 /* "fixedleash 1": the leash stays where it was set (as it already does here) */
 static int c_fixedleash(ms_call *c) { (void)c; return 0; }
+/* "$guy tether $ent": the guy stays within its leash of $ent wherever $ent goes (retail's friendlies are tethered to
+   the player or to a squad leader). The leash centre follows the entity (tethers_think); a soldier left outside it
+   walks back in (dod_grunts.c). */
+static void tether_set(uint32_t id, uint32_t to)
+{
+	int i, free_i = -1;
+	for (i = 0; i < DOD_MOHAA_MAX_TETHERS; i++) {
+		if (S.tethers[i].id == id) {
+			free_i = i;
+			break;
+		}
+		if (!S.tethers[i].id && free_i < 0)
+			free_i = i;
+	}
+	if (free_i < 0) {
+		if (to)
+			S.be.print(DOD_MOHAA_PRINT_CONSOLE, "mohaa: tether table full\n");
+		return;
+	}
+	S.tethers[free_i].id = to ? id : 0;
+	S.tethers[free_i].to = to;
+}
+
 static int c_tether(ms_call *c)
 {
 	const ms_value *t = ms_arg(c, 0);
 	float pos[3] = {0, 0, 0};
-	if (t->type != MS_ENTITY || !valid(t->u.id))
-		return 0;	/* "tether NIL" lets it go: retail keeps the last leash, so does this */
+	if (t->type != MS_ENTITY || !valid(t->u.id)) {
+		tether_set(target_id(c), 0);	/* "tether NIL": the leash stops following (retail keeps the last one) */
+		return 0;
+	}
 	get_vec(t->u.id, DOD_MOHAA_ORIGIN, pos);
-	return actor_order(c, DOD_MOHAA_TETHER, pos);
+	if (actor_order(c, DOD_MOHAA_TETHER, pos))
+		return 1;
+	tether_set(target_id(c), t->u.id);
+	return 0;
+}
+
+static void tethers_think(float now)
+{
+	int i;
+	if (now < S.tether_next || !S.be.actor)
+		return;
+	S.tether_next = now + DOD_MOHAA_TETHER_EVERY;
+	for (i = 0; i < DOD_MOHAA_MAX_TETHERS; i++) {
+		float pos[3];
+		if (!S.tethers[i].id)
+			continue;
+		if (!valid(S.tethers[i].id) || !valid(S.tethers[i].to)) {
+			S.tethers[i].id = S.tethers[i].to = 0;
+			continue;
+		}
+		get_vec(S.tethers[i].to, DOD_MOHAA_ORIGIN, pos);
+		if (!S.be.actor(S.tethers[i].id, DOD_MOHAA_TETHER, pos))
+			S.tethers[i].id = S.tethers[i].to = 0;	/* no longer a soldier (died, or back on the waiting list) */
+	}
 }
 
 /* Retail forceactivate is used after a mission actor is spawned to wake its AI. */
@@ -3955,6 +4011,8 @@ void Dod_MohaaShutdown(void)
 	S.compile_pending = S.compile_tries = 0;
 	S.nodes_pending = 0;
 	S.points_pending = 0;
+	memset(S.tethers, 0, sizeof(S.tethers));
+	S.tether_next = 0.0f;
 	points_free();
 	memset(g_cover_claims, 0, sizeof(g_cover_claims));
 	memset(g_patrols, 0, sizeof(g_patrols));
@@ -4377,6 +4435,7 @@ void Dod_MohaaThink(float now)
 		papers_card(0);
 	patrols_think();
 	disguisers_think();
+	tethers_think(now);
 	/* MOHAA level scripts wait for these before touching the world */
 	if (S.ticks == 0) {
 		S.be.print(DOD_MOHAA_PRINT_CONSOLE, "mohaa: signal prespawn\n");

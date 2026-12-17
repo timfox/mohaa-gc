@@ -187,6 +187,40 @@ void DodGrunt_Looked(DodGruntPool *p, int i, float now, int visible, int target,
 		p->state[i] = rush ? DOD_GRUNT_ADVANCE : DOD_GRUNT_WANDER;
 }
 
+/* A tethered soldier outside its leash goes back in. Returns 1 when it set the heading (and *speed) itself. */
+static int tether_back(DodGruntPool *p, int i, float *speed)
+{
+	const float r = p->leash_r[i];
+	const float dx = p->leash_x[i] - p->x[i], dy = p->leash_y[i] - p->y[i];
+	const float d2 = dx * dx + dy * dy;
+	if (r <= 0.0f || (p->script[i] & (DOD_GRUNT_AI_OFF | DOD_GRUNT_TURRET))) {
+		p->script[i] &= (unsigned char)~DOD_GRUNT_TETHER_BACK;
+		return 0;
+	}
+	if (!(p->script[i] & DOD_GRUNT_TETHER_BACK)) {
+		if (d2 <= (r + DOD_GRUNT_TETHER_SLACK) * (r + DOD_GRUNT_TETHER_SLACK))
+			return 0;
+		p->script[i] |= DOD_GRUNT_TETHER_BACK;
+		p->curious[i] = DOD_GRUNT_CURIOUS_NONE;	/* keeping up comes first */
+		p->blocked[i] = 0;
+	} else if (d2 <= (r * DOD_GRUNT_TETHER_IN) * (r * DOD_GRUNT_TETHER_IN)) {
+		p->script[i] &= (unsigned char)~DOD_GRUNT_TETHER_BACK;
+		if (p->state[i] == DOD_GRUNT_WANDER || p->state[i] == DOD_GRUNT_ADVANCE)
+			p->state[i] = DOD_GRUNT_HOLD;	/* its next look picks the fight up again */
+		return 0;
+	}
+	if (!p->blocked[i])
+		p->heading[i] = DodGrunt_YawTo(p->x[i], p->y[i], p->leash_x[i], p->leash_y[i]);
+	if (d2 > 4.0f * r * r) {
+		*speed = DOD_GRUNT_RUN;
+		p->state[i] = DOD_GRUNT_ADVANCE;
+	} else {
+		*speed = DOD_GRUNT_WALK;
+		p->state[i] = DOD_GRUNT_WANDER;
+	}
+	return 1;
+}
+
 /* One frame of the curious state. Returns 1 when it set the heading (and *speed) itself. */
 static int curious_step(DodGruntPool *p, int i, float now, float *speed)
 {
@@ -278,6 +312,10 @@ void DodGrunt_Move(DodGruntPool *p, int i, float now, float dt)
 			if (speed * dt > sqrtf(dx * dx + dy * dy))
 				speed = sqrtf(dx * dx + dy * dy) / (dt > 0.0f ? dt : 1.0f);
 		}
+		want_yaw = p->heading[i];
+		goto turn_and_step;
+	}
+	if ((p->script[i] & DOD_GRUNT_TETHERED) && tether_back(p, i, &speed)) {
 		want_yaw = p->heading[i];
 		goto turn_and_step;
 	}
@@ -515,8 +553,11 @@ void DodGrunt_SetParam(DodGruntPool *p, int i, int param, float value, float x, 
 	case DOD_GRUNT_TETHER:
 		if (param == DOD_GRUNT_LEASH)
 			p->leash_r[i] = clamp_short(value);
-		else if (!p->leash_r[i])
-			p->leash_r[i] = 256;	/* MOHAA's default leash */
+		else {
+			if (!p->leash_r[i])
+				p->leash_r[i] = 256;	/* MOHAA's default leash */
+			p->script[i] |= DOD_GRUNT_TETHERED;
+		}
 		if (param == DOD_GRUNT_LEASH && x == 0.0f && y == 0.0f) {
 			x = p->x[i];
 			y = p->y[i];
