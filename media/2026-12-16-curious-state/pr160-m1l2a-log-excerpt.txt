@@ -1,0 +1,119 @@
+[20:15:19] Xash3D GameCube: MAP_READY m1l2a
+Xash3D GameCube: MAP_READY m1l2a
+[20:15:28] mohaa_probe_goto: player at 3671 -168 -93 facing walk_guy
+[20:15:32] GRUNT 15 $earlyenemies2 (axis) hears a shot from player 4 at 5376 -3924, turns to it
+[20:15:32] GRUNT 16 $enemyspawner (axis) hears a shot from player 4 at 5376 -3924, turns to it
+[20:15:32] GRUNT 17 $enemyspawner (axis) hears a shot from player 4 at 5376 -3924, turns to it
+[20:15:32] GRUNT 48 $earlyenemies1 (axis) hears a shot from player 4 at 5376 -3924, turns to it
+[20:15:32] GRUNT 55 $patrol_g1 (axis) hears a shot from player 4 at 5376 -3924, turns to it
+[20:15:32] GRUNT 15 $earlyenemies2 (axis) hears a shot from player 4 at 5382 -3983, turns to it
+[20:15:32] GRUNT 16 $enemyspawner (axis) hears a shot from player 4 at 5382 -3983, turns to it
+[20:15:32] GRUNT 17 $enemyspawner (axis) hears a shot from player 4 at 5382 -3983, turns to it
+[20:15:32] GRUNT 48 $earlyenemies1 (axis) hears a shot from player 4 at 5382 -3983, turns to it
+[20:15:32] GRUNT 6 $pow_guard (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 19 $fortfriend (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 20 $fortfriend (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 21 $fortfoe (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 22 $enemyspawner (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 23 $enemyspawner (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 24 $enemyspawner (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 40 $fortfoe (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 42 $fortfriend (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 43 (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:32] GRUNT 53 (axis) hears a shot from player 1 at 1147 2992, turns to it
+[20:15:33] GRUNT 15 $earlyenemies2 (axis) goes to look where the shot came from, 5382 -3983
+[20:15:33] GRUNT 16 $enemyspawner (axis) goes to look where the shot came from, 5382 -3983
+[20:15:33] GRUNT 17 $enemyspawner (axis) goes to look where the shot came from, 5382 -3983
+[20:15:33] GRUNT 48 $earlyenemies1 (axis) goes to look where the shot came from, 5382 -3983
+[20:15:33] GRUNT 55 $patrol_g1 (axis) goes to look where the shot came from, 5376 -3924
+[20:15:33] GRUNT 15 $earlyenemies2 (axis) hears a shot from player 4 at 5366 -4019, turns to it
+[20:15:33] GRUNT 16 $enemyspawner (axis) hears a shot from player 4 at 5366 -4019, turns to it
+[20:15:33] GRUNT 17 $enemyspawner (axis) hears a shot from player 4 at 5366 -4019, turns to it
+[20:15:33] GRUNT 48 $earlyenemies1 (axis) hears a shot from player 4 at 5366 -4019, turns to it
+[20:15:33] GRUNT 9 $patrol_g1 (allies) hears a shot from player 3 at 5363 -3853, turns to it
+[20:15:33] GRUNT 34 (allies) hears a shot from player 3 at 5363 -3853, turns to it
+[20:15:33] GRUNT 36 $patrol_g1 (allies) hears a shot from player 3 at 5363 -3853, turns to it
+[20:15:33] GRUNT 37 $friendly (allies) hears a shot from player 3 at 5363 -3853, turns to it
+[20:15:33] GRUNT 6 $pow_guard (axis) goes to look where the shot came from, 1147 2992
+[20:15:33] GRUNT 19 $fortfriend (axis) goes to look where the shot came from, 1147 2992
+[20:15:33] GRUNT 20 $fortfriend (axis) goes to look where the shot came from, 1147 2992
+[20:15:33] GRUNT 22 $enemyspawner (axis) goes to look where the shot came from, 1147 2992
+[20:15:33] GRUNT 23 $enemyspawner (axis) goes to look where the shot came from, 1147 2992
+[20:15:33] GRUNT 24 $enemyspawner (axis) goes to look where the shot came from, 1147 2992
+[20:15:33] GRUNT 40 $fortfoe (axis) goes to look where the shot came from, 1147 2992
+[20:15:33] GRUNT 42 $fortfriend (axis) goes to look where the shot came from, 1147 2992
+[20:15:33] GRUNT 43 (axis) goes to look where the shot came from, 1147 2992
+[20:15:33] GRUNT 53 (axis) goes to look where the shot came from, 1147 2992
+[20:15:34] GRUNT 6 $pow_guard (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 19 $fortfriend (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 20 $fortfriend (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 22 $enemyspawner (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 23 $enemyspawner (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 24 $enemyspawner (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 40 $fortfoe (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 42 $fortfriend (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 43 (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 53 (axis) hears a shot from player 1 at 1176 3023, turns to it
+[20:15:34] GRUNT 9 $patrol_g1 (allies) goes to look where the shot came from, 5363 -3853
+[20:15:34] GRUNT 34 (allies) goes to look where the shot came from, 5363 -3853
+[20:15:34] GRUNT 36 $patrol_g1 (allies) goes to look where the shot came from, 5363 -3853
+[20:15:34] GRUNT 37 $friendly (allies) goes to look where the shot came from, 5363 -3853
+[20:15:35] GRUNT 9 $patrol_g1 (allies) hears a shot from player 3 at 5358 -3840, turns to it
+[20:15:35] GRUNT 34 (allies) hears a shot from player 3 at 5358 -3840, turns to it
+[20:15:35] GRUNT 36 $patrol_g1 (allies) hears a shot from player 3 at 5358 -3840, turns to it
+[20:15:35] GRUNT 37 $friendly (allies) hears a shot from player 3 at 5358 -3840, turns to it
+[20:16:00] GRUNT 15 $earlyenemies2 (axis) hears a shot from player 2 at 5368 -3857, turns to it
+[20:16:00] GRUNT 16 $enemyspawner (axis) hears a shot from player 2 at 5368 -3857, turns to it
+[20:16:00] GRUNT 17 $enemyspawner (axis) hears a shot from player 2 at 5368 -3857, turns to it
+[20:16:00] GRUNT 48 $earlyenemies1 (axis) hears a shot from player 2 at 5368 -3857, turns to it
+[20:16:00] GRUNT 55 $patrol_g1 (axis) hears a shot from player 2 at 5368 -3857, turns to it
+[20:16:01] GRUNT 15 $earlyenemies2 (axis) goes to look where the shot came from, 5368 -3857
+[20:16:01] GRUNT 16 $enemyspawner (axis) goes to look where the shot came from, 5368 -3857
+[20:16:01] GRUNT 17 $enemyspawner (axis) goes to look where the shot came from, 5368 -3857
+[20:16:01] GRUNT 48 $earlyenemies1 (axis) goes to look where the shot came from, 5368 -3857
+[20:16:01] GRUNT 55 $patrol_g1 (axis) goes to look where the shot came from, 5368 -3857
+[20:16:03] GRUNT 9 $patrol_g1 (allies) hears a shot from player 3 at 4940 -3678, turns to it
+[20:16:03] GRUNT 34 (allies) hears a shot from player 3 at 4940 -3678, turns to it
+[20:16:03] GRUNT 35 (allies) hears a shot from player 3 at 4940 -3678, turns to it
+[20:16:03] GRUNT 36 $patrol_g1 (allies) hears a shot from player 3 at 4940 -3678, turns to it
+[20:16:03] GRUNT 37 $friendly (allies) hears a shot from player 3 at 4940 -3678, turns to it
+[20:16:03] GRUNT 9 $patrol_g1 (allies) hears a shot from player 5 at 5070 -4028, turns to it
+[20:16:03] GRUNT 34 (allies) hears a shot from player 5 at 5070 -4028, turns to it
+[20:16:03] GRUNT 35 (allies) hears a shot from player 5 at 5070 -4028, turns to it
+[20:16:03] GRUNT 36 $patrol_g1 (allies) hears a shot from player 5 at 5070 -4028, turns to it
+[20:16:03] GRUNT 37 $friendly (allies) hears a shot from player 5 at 5070 -4028, turns to it
+[20:16:03] GRUNT 9 $patrol_g1 (allies) hears a shot from player 5 at 5052 -4025, turns to it
+[20:16:03] GRUNT 34 (allies) hears a shot from player 5 at 5052 -4025, turns to it
+[20:16:03] GRUNT 35 (allies) hears a shot from player 5 at 5052 -4025, turns to it
+[20:16:03] GRUNT 36 $patrol_g1 (allies) hears a shot from player 5 at 5052 -4025, turns to it
+[20:16:03] GRUNT 37 $friendly (allies) hears a shot from player 5 at 5052 -4025, turns to it
+[20:16:04] GRUNT 9 $patrol_g1 (allies) hears a shot from player 5 at 5029 -4016, turns to it
+[20:16:04] GRUNT 34 (allies) hears a shot from player 5 at 5029 -4016, turns to it
+[20:16:04] GRUNT 35 (allies) hears a shot from player 5 at 5029 -4016, turns to it
+[20:16:04] GRUNT 36 $patrol_g1 (allies) hears a shot from player 5 at 5029 -4016, turns to it
+[20:16:04] GRUNT 37 $friendly (allies) hears a shot from player 5 at 5029 -4016, turns to it
+[20:16:04] GRUNT 9 $patrol_g1 (allies) hears a shot from player 5 at 4987 -3968, turns to it
+[20:16:04] GRUNT 34 (allies) hears a shot from player 5 at 4987 -3968, turns to it
+[20:16:04] GRUNT 35 (allies) hears a shot from player 5 at 4987 -3968, turns to it
+[20:16:04] GRUNT 36 $patrol_g1 (allies) hears a shot from player 5 at 4987 -3968, turns to it
+[20:16:04] GRUNT 37 $friendly (allies) hears a shot from player 5 at 4987 -3968, turns to it
+[20:16:04] GRUNT 9 $patrol_g1 (allies) hears a shot from player 5 at 4981 -3947, turns to it
+[20:16:04] GRUNT 34 (allies) hears a shot from player 5 at 4981 -3947, turns to it
+[20:16:04] GRUNT 35 (allies) hears a shot from player 5 at 4981 -3947, turns to it
+[20:16:04] GRUNT 36 $patrol_g1 (allies) hears a shot from player 5 at 4981 -3947, turns to it
+[20:16:04] GRUNT 37 $friendly (allies) hears a shot from player 5 at 4981 -3947, turns to it
+[20:16:04] GRUNT 9 $patrol_g1 (allies) goes to look where the shot came from, 4981 -3947
+[20:16:04] GRUNT 34 (allies) goes to look where the shot came from, 4981 -3947
+[20:16:04] GRUNT 35 (allies) goes to look where the shot came from, 4981 -3947
+[20:16:04] GRUNT 36 $patrol_g1 (allies) goes to look where the shot came from, 4981 -3947
+[20:16:04] GRUNT 37 $friendly (allies) goes to look where the shot came from, 4981 -3947
+[20:16:04] GRUNT 9 $patrol_g1 (allies) hears a shot from player 5 at 4979 -3924, turns to it
+[20:16:04] GRUNT 34 (allies) hears a shot from player 5 at 4979 -3924, turns to it
+[20:16:04] GRUNT 35 (allies) hears a shot from player 5 at 4979 -3924, turns to it
+[20:16:04] GRUNT 36 $patrol_g1 (allies) hears a shot from player 5 at 4979 -3924, turns to it
+[20:16:04] GRUNT 37 $friendly (allies) hears a shot from player 5 at 4979 -3924, turns to it
+[20:16:04] GRUNT 9 $patrol_g1 (allies) hears a shot from player 3 at 5101 -3577, turns to it
+[20:16:04] GRUNT 34 (allies) hears a shot from player 3 at 5101 -3577, turns to it
+[20:16:04] GRUNT 35 (allies) hears a shot from player 3 at 5101 -3577, turns to it
+[20:16:04] GRUNT 36 $patrol_g1 (allies) hears a shot from player 3 at 5101 -3577, turns to it
+[20:16:04] GRUNT 37 $friendly (allies) hears a shot from player 3 at 5101 -3577, turns to it

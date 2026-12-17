@@ -1,0 +1,7 @@
+[20:10:15] Xash3D GameCube: MAP_READY m6l3d
+[20:10:19] mohaa: signal spawn
+[20:10:19] script error: maps/m6l3d.scr:282: out of memory
+[20:10:19] mohaa: script memory 2076332 KB in use, peak 108 KB, budget 384 KB
+Xash3D GameCube: watchdog stall 5s stage=pfnGetClientTime overhi=0 underlo=1 read_idle=1 cmd_idle=1 brkpt=0
+Xash3D GameCube: watchdog stall 15s stage=pfnGetClientTime overhi=0 underlo=1 read_idle=1 cmd_idle=1 brkpt=0
+Xash3D GameCube: watchdog stall 25s stage=pfnGetClientTime overhi=0 underlo=1 read_idle=1 cmd_idle=1 brkpt=0

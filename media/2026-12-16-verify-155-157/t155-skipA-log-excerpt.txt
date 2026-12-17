@@ -1,0 +1,8 @@
+[19:50:57] Xash3D GameCube: intro AVI play media/mohaa_ealogo.avi
+[19:50:58] Xash3D GameCube: intro AVI play media/mohaa_2015.avi
+[19:50:59] Xash3D GameCube: intro AVI play media/mohaa_intro.avi
+[19:51:02] Xash3D GameCube: gameui deferred vidinit ready
+[19:51:02] Xash3D GameCube: key_event menu key=A_BUTTON down=1 repeats=0 binding=+jump
+[19:51:04] Xash3D GameCube: key_event menu key=A_BUTTON down=1 repeats=0 binding=+jump
+[19:51:04] Xash3D GameCube: key_event menu key=A_BUTTON down=1 repeats=0 binding=+jump
+[19:51:07] Xash3D GameCube: key_event menu key=A_BUTTON down=1 repeats=0 binding=+jump
