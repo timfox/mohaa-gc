@@ -1,0 +1,300 @@
+linked gamedir=mohaa detected=valve,dod,mohaa
+ GameCube: linked gamedir=mohaa detected=valve,dod,mohaa
+oadGameInfo( mohaa, 0x4000000, english )
+GameHierarchy( mohaa )
+ GameCube: zip index gcdisc:/xash3d/mohaa/gamecube-bootstrap.pk3 files=326 names=9073 bytes table=15605 bytes
+ ZIP: gcdisc:/xash3d/mohaa/gamecube-bootstrap.pk3 (326 files)
+ directory: gcdisc:/xash3d/mohaa/
+ GameCube: skipping missing searchpath mohaa_downloads/
+ GameCube: skipping missing searchpath mohaa/
+ GameCube: skipping missing searchpath mohaa_addon/
+ GameCube: skipping missing searchpath mohaa/custom/
+m args: xash xash -dev 2 -log -game mohaa -gcworldrender -gclistenserver m1l2a -gcmap m1l2a -gcvideo prog -gcfullphysics -gcplayerinput -width 320 -height 240 
+build-info: dod-gc 5136c2a43978f8c4f8ec5bf4ec046bcd0b2fcdd2 claude/fix-script-mem-counter dirty=0
+build-info: xash3d-gc 43ff522887c34f7a005ea56fc233d8ae63420b62 claude/fix-m1l2a-script-heap dirty=0 user-supplied (not checked)
+build-info: tools /mnt/datasets/mohaa-verify/mohaa-gc-fix/dod-gc/tools split_studio_mdl.py sha256=5fbf1c52c987e9a6
+ GameCube: conchars try type=0 file=gcdisc:/xash3d/mohaa/ flags=0x32
+ GameCube: conchars try type=3 file=gcdisc:/xash3d/mohaa/gamecube-bootstrap.pk3 flags=0x12
+ GameCube: FS_LoadFile path=gfx/palette.lmp net=gfx/palette.lmp
+ GameCube: server progs game description begin
+ GameCube: server progs game description ready
+lity change description from GameCube quality profile: 0=smoke, 1=release, 2=high telemetry-only to GameCube quality profile: 0=playable/low-mem, 1=standard (default), 2=high telemetry-only
+ GameCube: watchdog thread started
+ GameCube: FS_LoadFile path=gfx/palette.lmp net=gfx/palette.lmp
+ GameCube: find found 'maps/m1l2a.mcol' as '' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m1l2a.mcol' as 'maps/m1l2a.mcol' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: m1l2a census always: trigger_multiple=76 mohaa_actor=52 trigger_once=11 info_player_start=2 info_player_allies=2
+ GameCube: find found 'maps/m1l2a.models' as 'maps/m1l2a.models' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/player/mesh_db85a7ed515b.gcm' as 'models/player/mesh_db85a7ed515b.gcm' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/player/mesh_00cc06dc5470.gcm' as 'models/player/mesh_00cc06dc5470.gcm' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: entity spawn call begin=159 class=mohaa_actor heap_free=108.20 Kb
+ GameCube: entity spawn call end=159 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=160 class=mohaa_actor heap_free=108.20 Kb
+ GameCube: entity spawn call end=160 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=161 class=mohaa_actor heap_free=108.20 Kb
+ GameCube: entity spawn call end=161 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=162 class=mohaa_actor heap_free=108.17 Kb
+ GameCube: entity spawn call end=162 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=163 class=mohaa_actor heap_free=108.17 Kb
+ GameCube: entity spawn call end=163 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=164 class=mohaa_actor heap_free=108.14 Kb
+ GameCube: entity spawn call end=164 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=165 class=mohaa_actor heap_free=108.14 Kb
+ GameCube: entity spawn call end=165 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=166 class=mohaa_actor heap_free=108.14 Kb
+ GameCube: entity spawn call end=166 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=167 class=mohaa_actor heap_free=108.14 Kb
+ GameCube: entity spawn call end=167 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=168 class=mohaa_actor heap_free=108.14 Kb
+ GameCube: entity spawn call end=168 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=169 class=mohaa_actor heap_free=108.14 Kb
+ GameCube: entity spawn call end=169 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=171 class=mohaa_actor heap_free=108.08 Kb
+ GameCube: entity spawn call end=171 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=172 class=mohaa_actor heap_free=108.08 Kb
+ GameCube: entity spawn call end=172 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=173 class=mohaa_actor heap_free=108.08 Kb
+ GameCube: entity spawn call end=173 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=174 class=mohaa_actor heap_free=108.08 Kb
+ GameCube: entity spawn call end=174 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=175 class=mohaa_actor heap_free=108.08 Kb
+ GameCube: entity spawn call end=175 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=176 class=mohaa_actor heap_free=108.08 Kb
+ GameCube: entity spawn call end=176 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=181 class=mohaa_actor heap_free=107.91 Kb
+ GameCube: entity spawn call end=181 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=203 class=mohaa_actor heap_free=107.23 Kb
+ GameCube: entity spawn call end=203 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=204 class=mohaa_actor heap_free=107.23 Kb
+ GameCube: entity spawn call end=204 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=205 class=mohaa_actor heap_free=107.19 Kb
+ GameCube: entity spawn call end=205 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=206 class=mohaa_actor heap_free=107.13 Kb
+ GameCube: entity spawn call end=206 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=207 class=mohaa_actor heap_free=107.13 Kb
+ GameCube: entity spawn call end=207 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=208 class=mohaa_actor heap_free=107.13 Kb
+ GameCube: entity spawn call end=208 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=209 class=mohaa_actor heap_free=107.13 Kb
+ GameCube: entity spawn call end=209 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=210 class=mohaa_actor heap_free=107.13 Kb
+ GameCube: entity spawn call end=210 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=215 class=mohaa_actor heap_free=107.01 Kb
+ GameCube: entity spawn call end=215 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=217 class=mohaa_actor heap_free=106.95 Kb
+ GameCube: entity spawn call end=217 class=mohaa_actor result=-1
+ GameCube: entity spawn call begin=218 class=mohaa_actor heap_free=106.95 Kb
+ GameCube: entity spawn call end=218 class=mohaa_actor result=-1
+ GameCube: find found 'maps/m1l2a.scr' as 'maps/m1l2a.scr' in gcdisc:/xash3d/mohaa/ index=0
+ no gap of 32 KiB or more in the map arena for script memory, using the heap
+ GameCube: find found 'maps/m1l2a.scr' as 'maps/m1l2a.scr' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m1l2a.scr' as 'maps/m1l2a.scr' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m1l2a.scr' as '' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m1l2a.scr' as 'maps/m1l2a.scr' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m1l2a.scr' as 'maps/m1l2a.scr' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m1l2a.snd' as 'maps/m1l2a.snd' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m1l2a.nodes' as 'maps/m1l2a.nodes' in gcdisc:/xash3d/mohaa/ index=0
+ 1104 path nodes load once the map has loaded
+ GameCube: find found 'maps/m1l2a.tags' as 'maps/m1l2a.tags' in gcdisc:/xash3d/mohaa/ index=0
+ maps/m1l2a.tags: 1 models with tags, 51 animation lengths, 1 KB
+ compile error: maps/m1l2a.scr:0: out of memory
+ script memory 18 KB in use, peak 58 KB, budget 384 KB
+ level script compiles once the map has loaded
+ running maps/m1l2a.scr (budget 384 KiB, 0 KiB in the map arena in 0 pieces, the rest from the heap)
+ GameCube: find found 'maps/m1l2a.models' as 'maps/m1l2a.models' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/statweapons/mg42_gun.mdl' as '' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/statweapons/mg42_gun.mdl' as 'models/statweapons/mg42_gun.mdl' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/miscobj/searchlightbase.mdl' as '' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/miscobj/searchlightbase.mdl' as 'models/miscobj/searchlightbase.mdl' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/miscobj/searchlight.mdl' as '' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/miscobj/searchlight.mdl' as 'models/miscobj/searchlight.mdl' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/miscobj/searchlightoff.mdl' as '' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/miscobj/searchlightoff.mdl' as 'models/miscobj/searchlightoff.mdl' in gcdisc:/xash3d/mohaa/ index=0
+ pre-cached 4 scripted models from maps/m1l2a.models
+ GameCube: find found 'maps/m1l2a.scr' as 'maps/m1l2a.scr' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'maps/m1l2a.scr' as 'maps/m1l2a.scr' in gcdisc:/xash3d/mohaa/ index=0
+ maps/m1l2a.scr compiled after the map loaded (try 1)
+ GameCube: find found 'maps/m1l2a.nodes' as 'maps/m1l2a.nodes' in gcdisc:/xash3d/mohaa/ index=0
+ 1104 path nodes from maps/m1l2a.nodes, 3053 links (9393 walk tests)
+ GameCube: find found 'maps/m1l2a.points' as 'maps/m1l2a.points' in gcdisc:/xash3d/mohaa/ index=0
+ 97 script points from maps/m1l2a.points, 4936 bytes
+ GameCube: global/loadout.scr read into reusable map-arena script scratch (13.42 Kb)
+ GameCube: global/makearray.scr read into reusable map-arena script scratch (448 bytes)
+ GameCube: global/error.scr read into reusable map-arena script scratch (266 bytes)
+ error: global/error.scr:8: error: Error, ExploderSmashed at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, ExploderFire at (742.990 -676.010 -33.870) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, Exploder at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, enemyspawnertrigger at (0.000 0.000 0.000) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ GameCube: global/disc.scr read into reusable map-arena script scratch (111 bytes)
+ signal prespawn
+ GameCube: global/ambient.scr read into reusable map-arena script scratch (6.10 Kb)
+ GameCube: global/savenames.scr read into reusable map-arena script scratch (7.64 Kb)
+ GameCube: global/door_locked.scr read into reusable map-arena script scratch (2.37 Kb)
+ compile error: global/friendly.scr:574: out of memory
+ script memory 211 KB in use, peak 254 KB, budget 384 KB
+ error: maps/m1l2a.scr:38: exec: cannot load 'global/friendly.scr'
+ error: maps/m1l2a.scr:47: cannot set field 'leashvalue' on NIL
+ error: maps/m1l2a.scr:48: field 'leashvalue' applied to NIL
+ error: maps/m1l2a.scr:48: command 'leash' applied to NIL
+ error: maps/m1l2a.scr:49: command 'tether' applied to NIL
+ error: maps/m1l2a.scr:50: cannot set field 'fixedleash' on NIL
+ error: maps/m1l2a.scr:52: command 'exec' applied to NIL
+ error: maps/m1l2a.scr:53: command 'exec' applied to NIL
+ error: maps/m1l2a.scr:54: command 'threatbias' applied to NIL
+ error: maps/m1l2a.scr:59: command 'gun' applied to NIL
+ error: global/error.scr:8: error: Error, fortfoe at (1264.000 2552.000 47.090) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, fortfoe at (2199.999 2368.000 -208.959) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, fortfoe at (1304.001 4100.000 -208.959) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, enemyspawner at (-558.000 -268.001 -0.959) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ GameCube: global/spawner.scr read into reusable map-arena script scratch (7.01 Kb)
+ error: global/error.scr:8: error: Error, enemyspawner at (5124.000 -3460.000 -78.960) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, enemyspawner at (843.000 2447.000 47.090) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, enemyspawner at (909.000 2393.000 47.090) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, enemyspawner at (841.000 2393.000 47.090) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/error.scr:8: error: Error, enemyspawner at (693.001 4183.000 47.090) has no #set    Use 'showerror 1' at the console to bypass this error message.
+ error: global/spawner.scr:48: cannot set field 'alarmthread'
+ error: global/spawner.scr:49: cannot set field 'spawn_target'
+ error: global/spawner.scr:50: cannot set field 'spawn_angle'
+ error: global/spawner.scr:51: cannot set field 'spawn_weapon'
+ error: global/spawner.scr:52: cannot set field 'set'
+ error: global/spawner.scr:53: cannot set field 'group'
+ error: global/spawner.scr:54: cannot set field 'healthchance'
+ error: global/spawner.scr:55: cannot set field 'area'
+ error: global/spawner.scr:56: cannot set field 'enemyname'
+ error: global/spawner.scr:57: cannot set field 'playerseek'
+ error: global/spawner.scr:58: cannot set field 'fnum'
+ error: global/spawner.scr:59: cannot set field 'turndoneerror'
+ error: global/spawner.scr:60: cannot set field 'threatbias'
+ error: global/spawner.scr:61: cannot set field 'radnum'
+ error: global/spawner.scr:62: cannot set field 'balconyheight'
+ error: global/spawner.scr:64: cannot set field 'spawn_model'
+ error: global/spawner.scr:65: cannot set field 'spawn_targetname'
+ error: global/ai.scr:355: cannot set field 'enemyname'
+ error: global/ai.scr:356: cannot set field 'playerseek'
+ error: global/ai.scr:362: cannot set field 'group'
+ 7 turretweapons, 4 crews waiting
+ t763 mans the MG42 t737
+ t739 mans the MG42 t738
+ t735 mans the MG42 t736
+ signal spawn
+ GameCube: global/objectives.scr read into reusable map-arena script scratch (1.19 Kb)
+ GameCube: global/string_format.scr read into reusable map-arena script scratch (3.09 Kb)
+ GameCube: global/disable_ai.scr read into reusable map-arena script scratch (101 bytes)
+ animation 'chair_alert_stand' could not be applied to human//german_afrika_officer.tik
+ GameCube: global/setdeathanim.scr read into reusable map-arena script scratch (201 bytes)
+ animation 'Chair_actor1_idleloop' could not be applied to human//german_afrika_officer.tik
+ GameCube: global/disable_ai.scr read into reusable map-arena script scratch (101 bytes)
+ animation 'chair_alert_stand' could not be applied to human//German_afrika_private.tik
+ GameCube: global/setdeathanim.scr read into reusable map-arena script scratch (201 bytes)
+ animation 'Chair_actor2_king' could not be applied to human//German_afrika_private.tik
+ GameCube: global/disable_ai.scr read into reusable map-arena script scratch (101 bytes)
+ animation 'chair_alert_stand' could not be applied to human//German_afrika_private.tik
+ GameCube: global/setdeathanim.scr read into reusable map-arena script scratch (201 bytes)
+ animation 'Chair_actor2_idleloop' could not be applied to human//German_afrika_private.tik
+ GameCube: global/autosave.scr read into reusable map-arena script scratch (464 bytes)
+ GameCube: global/autosave.scr read into reusable map-arena script scratch (464 bytes)
+ GameCube: lean studio candidate 152 models/statweapons/mg42_gun.mdl class=mohaa_script_model owner=0 aiment=0 movetype=0 org=(1710 1566 227)
+ GameCube: lean studio candidate 154 models/statweapons/mg42_gun.mdl class=mohaa_script_model owner=0 aiment=0 movetype=0 org=(627 1563 235)
+ GameCube: lean studio candidate 156 models/statweapons/mg42_gun.mdl class=mohaa_script_model owner=0 aiment=0 movetype=0 org=(80 1855 241)
+ GameCube: find found 'models/player/anim_d47c788d71e4.gca' as 'models/player/anim_d47c788d71e4.gca' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: find found 'models/player/anim_cb5bc431a18a.gca' as 'models/player/anim_cb5bc431a18a.gca' in gcdisc:/xash3d/mohaa/ index=0
+ GameCube: global/enable_ai.scr read into reusable map-arena script scratch (99 bytes)
+ GameCube: global/setdeathanim.scr read into reusable map-arena script scratch (201 bytes)
+ GameCube: global/setdeathanim.scr read into reusable map-arena script scratch (201 bytes)
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/healthback.spr size=4.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/healthback(frame:00).spr 16x64 RGBA kept in ARAM (sheet 1)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/healthback(frame:00).spr 16x64 stored=ARAM upload=2x8 (heap 20.27 Kb)
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/healthmeter.spr size=4.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/healthmeter(frame:00).spr 16x64 RGBA kept in ARAM (sheet 2)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/healthmeter(frame:00).spr 16x64 stored=ARAM upload=2x8 (heap 20.13 Kb)
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/healthneedle.spr size=2.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/healthneedle(frame:00).spr 8x64 RGBA kept in ARAM (sheet 3)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/healthneedle(frame:00).spr 8x64 stored=ARAM upload=1x8 (heap 20 Kb)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/ammotoparm.spr size=8.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/ammotoparm(frame:00).spr 64x32 RGBA kept in ARAM (sheet 4)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/ammotoparm(frame:00).spr 64x32 stored=ARAM upload=8x4 (heap 19.86 Kb)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/ammobotmarm.spr size=8.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/ammobotmarm(frame:00).spr 64x32 RGBA kept in ARAM (sheet 5)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/ammobotmarm(frame:00).spr 64x32 stored=ARAM upload=8x4 (heap 19.72 Kb)
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/ammotoparmbar.spr size=2.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/ammotoparmbar(frame:00).spr 8x64 RGBA kept in ARAM (sheet 6)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/ammotoparmbar(frame:00).spr 8x64 stored=ARAM upload=1x8 (heap 19.59 Kb)
+ GameCube: G290 HUD sprite BSS read sprites/mohaa/crosshair.spr size=1.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/crosshair(frame:00).spr 16x16 RGBA kept in ARAM (sheet 7)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/crosshair(frame:00).spr 16x16 stored=ARAM upload=8x8 (heap 19.45 Kb)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/compassback.spr size=16.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassback(frame:00).spr 64x64 RGBA kept in ARAM (sheet 8)
+ GameCube: MOHAA RGBA HUD #HUD/sprites/mohaa/compassback(frame:00).spr 64x64 stored=ARAM upload=8x8 (heap 19.32 Kb)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/compassface.spr size=64.35 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:00).spr 32x32 RGBA kept in ARAM (sheet 9)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:01).spr 32x32 RGBA kept in ARAM (sheet 10)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:02).spr 32x32 RGBA kept in ARAM (sheet 11)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:03).spr 32x32 RGBA kept in ARAM (sheet 12)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:04).spr 32x32 RGBA kept in ARAM (sheet 13)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:05).spr 32x32 RGBA kept in ARAM (sheet 14)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:06).spr 32x32 RGBA kept in ARAM (sheet 15)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:07).spr 32x32 RGBA kept in ARAM (sheet 16)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:08).spr 32x32 RGBA kept in ARAM (sheet 17)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:09).spr 32x32 RGBA kept in ARAM (sheet 18)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:10).spr 32x32 RGBA kept in ARAM (sheet 19)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:11).spr 32x32 RGBA kept in ARAM (sheet 20)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:12).spr 32x32 RGBA kept in ARAM (sheet 21)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:13).spr 32x32 RGBA kept in ARAM (sheet 22)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:14).spr 32x32 RGBA kept in ARAM (sheet 23)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassface(frame:15).spr 32x32 RGBA kept in ARAM (sheet 24)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/compassneedle.spr size=16.05 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassneedle(frame:00).spr 64x64 RGBA kept in ARAM (sheet 25)
+ GameCube: G290 HUD sprite decode-buffer read sprites/mohaa/compassobjarrow.spr size=64.35 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:00).spr 32x32 RGBA kept in ARAM (sheet 26)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:01).spr 32x32 RGBA kept in ARAM (sheet 27)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:02).spr 32x32 RGBA kept in ARAM (sheet 28)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:03).spr 32x32 RGBA kept in ARAM (sheet 29)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:04).spr 32x32 RGBA kept in ARAM (sheet 30)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:05).spr 32x32 RGBA kept in ARAM (sheet 31)
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:06).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:06).spr bytes=2 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:07).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:07).spr bytes=2 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:08).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:08).spr bytes=2 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:09).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:09).spr bytes=2 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:10).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:10).spr bytes=2 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:11).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:11).spr bytes=2 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:12).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:12).spr bytes=2 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:13).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:13).spr bytes=2 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:14).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:14).spr bytes=2 Kb
+ GameCube: HUD hi-res #HUD/sprites/mohaa/compassobjarrow(frame:15).spr 32x32 RGBA refused (sheet -1)
+ GameCube: packed emergency mip #HUD/sprites/mohaa/compassobjarrow(frame:15).spr bytes=2 Kb
+ animation 'Chair_actor2_idleloop' could not be applied to human//German_afrika_private.tik
+ animation 'Chair_actor1_fish' could not be applied to human//german_afrika_officer.tik
+ GameCube: global/disable_ai.scr read into reusable map-arena script scratch (101 bytes)
+ animation 'prisoner_1' could not be applied to human/1st-ranger_private_prisoner.tik
+ GameCube: global/disable_ai.scr read into reusable map-arena script scratch (101 bytes)
+ animation 'prisoner_2' could not be applied to human/1st-ranger_private_prisoner.tik
+ GameCube: G278 sound chan=2 sample=mohaa/dialogue/m1l2/g/prisoner.wav
+ GameCube: global/disable_ai.scr read into reusable map-arena script scratch (101 bytes)
+ animation 'guard_1' could not be applied to human/German_afrika_private.tik
+ GameCube: sound mohaa/dialogue/m1l2/g/prisoner.wav streamed to ARAM (187.50 Kb)
+ GameCube: sound 194 registered late mohaa/dialogue/m1l2/g/prisoner.wav handle=5
+ animation 'Chair_actor1_idleloop' could not be applied to human//german_afrika_officer.tik
+ animation 'idle' could not be applied to human/German_afrika_private.tik
+ animation 'Chair_actor2_idleloop' could not be applied to human//German_afrika_private.tik
+ 'dmg' on entity is not bound yet
+ no turretweapon t783 for its crew
+ GameCube: sound mohaa/mechanics/door_vault_open.wav streamed to ARAM (113.13 Kb)
+ GameCube: sound 169 registered late mohaa/mechanics/door_vault_open.wav handle=14
+icts: 324 in use of 460 at game time 11: func_wall=84 trigger_multiple=75 dod_grunt=52 info_target=48 mohaa_script_model=17 trigger_once=10 weapon_handgrenade=8 player=5
+ animation 'Chair_actor2_drawcard' could not be applied to human//German_afrika_private.tik
+ animation 'Chair_actor1_idleloop' could not be applied to human//german_afrika_officer.tik
+ict class mohaa_script_model x17
+ USE trigger_multiple door_locked at 44 units
+ GameCube: sound load allowed for gameplay sfx mohaa/mechanics/doorwoodlocked_02.wav
+ GameCube: sound mohaa/mechanics/doorwoodlocked_02.wav streamed to ARAM (16.41 Kb)
+ GameCube: sound 170 registered late mohaa/mechanics/doorwoodlocked_02.wav handle=16
+ animation 'Chair_actor2_idleloop' could not be applied to human//German_afrika_private.tik

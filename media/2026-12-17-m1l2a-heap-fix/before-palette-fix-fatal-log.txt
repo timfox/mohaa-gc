@@ -1,0 +1,12 @@
+ GameCube: watchdog thread started
+ GameCube: image palette libc fallback
+fatal breadcrumb begin
+fatal message=Mem_FreeBlockBig: trashed header sentinel 1 (alloc at <corrupted>:0, check at ../../engine/common/imagelib/img_main.c:734)
+fatal status=3 frame=12 errorframe=0 route=disc/other gcmap=m1l2a subsystem=allocation boot=map build=a35b02d13-dirty mem=243.72 Kb
+fatal breadcrumb end
+ GameCube: fatal breadcrumb held (power-cycle / reset to leave)
+watchdog stall 5s stage=soft present overhi=0 underlo=1 read_idle=1 cmd_idle=1 brkpt=0
+watchdog host frames stuck 10s frames=13 marks=474 stage=soft present read_idle=1 cmd_idle=1
+watchdog stall 15s stage=soft present overhi=0 underlo=1 read_idle=1 cmd_idle=1 brkpt=0
+watchdog host frames stuck 20s frames=13 marks=474 stage=soft present read_idle=1 cmd_idle=1
+watchdog stall 25s stage=soft present overhi=0 underlo=1 read_idle=1 cmd_idle=1 brkpt=0
