@@ -1341,6 +1341,7 @@ void DodGC_MohaaDisguiseBlown( edict_t *player )
 
 void DodGC_MohaaResetActors( void )
 {
+	Dod_MohaaKeysReset();	/* the map's # keys follow, before ServerActivate makes the script VM */
 	g_nwaiting = 0;
 	memset( g_actors, 0, sizeof( g_actors ) );
 	memset( g_dead, 0, sizeof( g_dead ) );
