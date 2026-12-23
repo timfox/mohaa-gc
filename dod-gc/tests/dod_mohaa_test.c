@@ -941,6 +941,61 @@ static void test_late_entities_and_moved_keys(void)
 	assert(strstr(log_buf, "late late set 2 type 4\n"));
 }
 
+/* The engine's real order: the map's entities (and their # keys) spawn before ServerActivate makes the VM. A soldier's
+   keys follow its placeholder through the waiting list, a removed entity's are left out, and more keys than one
+   block holds all arrive. */
+static void test_keys_before_vm(void)
+{
+	DodMohaaBackend b = backend();
+	int holder, holder2, grunt, gone, box, i;
+	reset();
+	Dod_MohaaKeysReset();
+	files[0][0] = "maps/p.scr";
+	files[0][1] =
+		"main:\n"
+		"\tprintln (\"fnum \" + $ramsey.fnum + \" set \" + $box.set + \" last \" + $box.k399 + \" late \" + $late.fnum)\n"
+		"end\n";
+	holder = add("", "mohaa_actor", 0, 0, 0);
+	Dod_MohaaEntityKey(make_id(holder), "#fnum", "1");
+	Dod_MohaaEntityKey(make_id(holder), "#accuracy", "20");
+	grunt = add("ramsey", "actor", 0, 0, 0);
+	Dod_MohaaEntityMoved(make_id(holder), make_id(grunt));
+	holder2 = add("", "mohaa_actor", 0, 0, 0);
+	Dod_MohaaEntityKey(make_id(holder2), "#fnum", "2");
+	Dod_MohaaEntityMoved(make_id(holder2), 9u << 12);   /* the pool is full: parked */
+	gone = add("gone", "info_target", 0, 0, 0);
+	Dod_MohaaEntityKey(make_id(gone), "#set", "9");
+	ents[gone].alive = 0;
+	box = add("box", "script_object", 0, 0, 0);
+	Dod_MohaaEntityKey(make_id(box), "#set", "3");
+	for (i = 0; i < 400; i++) {
+		char k[16], v[16];
+		snprintf(k, sizeof(k), "#k%d", i);
+		snprintf(v, sizeof(v), "%d", i * 2);
+		Dod_MohaaEntityKey(make_id(box), k, v);
+	}
+	assert(Dod_MohaaLevelInit(&b, "p", 0, 0));
+	i = add("late", "actor", 0, 0, 0);
+	Dod_MohaaEntityMoved(9u << 12, make_id(i));   /* a slot came free before the first frame */
+	Dod_MohaaThink(0.05f);
+	assert(strstr(log_buf, "mohaa: 404 of 405 map script keys"));
+	assert(strstr(log_buf, "fnum 1 set 3 last 798 late 2\n"));
+	assert(strstr(log_buf, "<ramsey accuracy 20.0"));
+
+	/* the next map starts clean, and one without a script keeps nothing */
+	Dod_MohaaKeysReset();
+	Dod_MohaaEntityKey(make_id(box), "#set", "4");
+	Dod_MohaaKeysReset();
+	log_buf[0] = 0;
+	assert(Dod_MohaaLevelInit(&b, "p", 1.0f, 0));
+	Dod_MohaaThink(1.05f);
+	assert(!strstr(log_buf, "map script keys"));
+	Dod_MohaaKeysReset();
+	Dod_MohaaEntityKey(make_id(box), "#set", "4");
+	assert(!Dod_MohaaLevelInit(&b, "noscript", 2.0f, 0));
+	Dod_MohaaShutdown();
+}
+
 /* Walk the region block by block and the free list: tags agree, no two free blocks touch, the list is in
    address order and holds exactly the free blocks, and the used count matches. */
 static void pool_check(const MohaaPool *p)
@@ -1835,6 +1890,7 @@ int main(void)
 	RUN(test_routes);
 	RUN(test_setthread_and_quiet_commands);
 	RUN(test_late_entities_and_moved_keys);
+	RUN(test_keys_before_vm);
 	RUN(test_pool_allocator);
 	RUN(test_pool_backend);
 	RUN(test_vehicle_drive);

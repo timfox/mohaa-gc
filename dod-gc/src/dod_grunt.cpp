@@ -327,8 +327,9 @@ static CDodGrunt *GruntDress( int i, int team )
 /* Ground under (x, y) between z_top and z_bottom (feet heights), for *feet. A converted MOHAA map keeps its terrain,
  * curved patches and angled detail in maps/<map>.mcol, which the engine sweeps only for boxes (a point trace falls
  * through it to the coarse BSP proxy, or to nothing): so the floor is found with the head hull (32 x 32 x 36, centre
- * 18 above its bottom), and with a line only where that box does not fit (a tight spot). Returns 0 when nothing is
- * there. */
+ * 18 above its bottom), and with a line only where that box does not fit (a tight spot). Returns 1 with a floor, 0 when
+ * the box fell clear to z_bottom (open air), and -1 when the box starts in something and the line cannot tell what is
+ * below: the line misses the mesh, so that is not a drop. */
 #define GRUNT_FLOOR_HALF 18.0f	/* head_hull's half height */
 static int GruntFindFloor( float x, float y, float z_top, float z_bottom, edict_t *skip, float *feet )
 {
@@ -343,7 +344,7 @@ static int GruntFindFloor( float x, float y, float z_top, float z_bottom, edict_
 	}
 	UTIL_TraceLine( Vector( x, y, z_top ), Vector( x, y, z_bottom ), ignore_monsters, skip, &tr );
 	if( tr.fStartSolid || tr.flFraction >= 1.0f )
-		return 0;
+		return -1;
 	*feet = tr.vecEndPos.z;
 	return 1;
 }
@@ -353,7 +354,7 @@ static int GruntFindFloor( float x, float y, float z_top, float z_bottom, edict_
 static float GruntFloor( const Vector &at )
 {
 	float feet;
-	return GruntFindFloor( at.x, at.y, at.z + 48.0f, at.z - 256.0f, NULL, &feet ) ? feet : at.z;
+	return GruntFindFloor( at.x, at.y, at.z + 48.0f, at.z - 256.0f, NULL, &feet ) > 0 ? feet : at.z;
 }
 
 edict_t *DodGrunts_ScriptSpawn( int team, const Vector &origin, float yaw )
@@ -918,13 +919,16 @@ static void GruntCheck( int i )
 	 * rose above the feet (walking up a hill) is still found instead of starting the trace inside it. */
 	float feet;
 	g_pool.stats.floor_traces++;
-	if( GruntFindFloor( from.x, from.y, from.z, from.z - 132.0f, e->edict(), &feet )) {
+	const int floor = GruntFindFloor( from.x, from.y, from.z, from.z - 132.0f, e->edict(), &feet );
+	if( floor < 0 )
+		return;	/* wedged: keep the height, as before */
+	if( floor > 0 ) {
 		const float want = feet + 36.0f;
 		const float dz = want - g_pool.z[i];
 		g_pool.z[i] += dz > 18.0f ? 18.0f : ( dz < -18.0f ? -18.0f : dz );	/* 120 units a second */
 	} else {
 		/* a drop: let it fall to the next floor, but never into the void under the map (a soldier that walked off
-		 * every floor, or stands on collision the traces cannot see, stops sinking 512 units below its last floor) */
+		 * every floor stops sinking 512 units below its last floor) */
 		if( g_pool.z[i] - 6.0f > g_last_floor[i] - 512.0f )
 			g_pool.z[i] -= 6.0f;
 		return;

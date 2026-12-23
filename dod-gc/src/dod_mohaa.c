@@ -226,7 +226,7 @@ static struct {
 	char cue[MUSIC_PATH];
 	int cue_loop;
 	char level_script[128];
-	int started;              /* main has run (it waits for the first frame: entities spawn after the VM) */
+	int started;              /* main has run (it waits for the first frame) */
 	int compile_pending;      /* the level script did not fit while the map loaded: compile it again from Think */
 	int nodes_pending;        /* the path nodes did not fit while the map loaded: load them again from Think */
 	int points_pending;       /* maps/<map>.points loads on the first Think, once the map's load buffers are gone */
@@ -3631,10 +3631,136 @@ static ms_value key_value(const char *value)
 	return ms_string(S.vm, value);
 }
 
+/* The map's entities spawn before the VM exists (ServerActivate makes it), so their "#" keys wait here, in the order
+   they came, until the first Think hands them to the script just before main. Heap blocks of packed records: id,
+   key NUL, value NUL. S lives on between maps and this must outlast Dod_MohaaLevelInit's shutdown, so it is apart. */
+#define KEY_BLOCK 2032u
+#define KEY_BLOCKS_MAX 48	/* 96 KB: far above any retail map, a guard against a broken one */
+typedef struct KeyBlock {
+	struct KeyBlock *next;
+	uint32_t used;
+	char data[KEY_BLOCK];
+} KeyBlock;
+static struct { KeyBlock *first, *last; int blocks, count, dropped, open; } g_keys;
+
+/* The records of entity from become to's. */
+static void keys_rename(uint32_t from, uint32_t to)
+{
+	KeyBlock *b;
+	uint32_t at, id;
+	for (b = g_keys.first; b; b = b->next)
+		for (at = 0; at < b->used;) {
+			char *rec = b->data + at;
+			memcpy(&id, rec, sizeof(id));
+			if (id == from)
+				memcpy(rec, &to, sizeof(to));
+			at += sizeof(id);
+			at += (uint32_t)strlen(b->data + at) + 1;
+			at += (uint32_t)strlen(b->data + at) + 1;
+		}
+}
+
+static void keys_queue(uint32_t id, const char *key, const char *value)
+{
+	const size_t kl = strlen(key) + 1, vl = strlen(value) + 1, need = sizeof(id) + kl + vl;
+	KeyBlock *b = g_keys.last;
+	if (need > KEY_BLOCK) {
+		g_keys.dropped++;
+		return;
+	}
+	if (!b || b->used + need > KEY_BLOCK) {
+		b = g_keys.blocks < KEY_BLOCKS_MAX ? (KeyBlock *)malloc(sizeof(*b)) : NULL;
+		if (!b) {
+			g_keys.dropped++;
+			return;
+		}
+		b->next = NULL;
+		b->used = 0;
+		if (g_keys.last)
+			g_keys.last->next = b;
+		else
+			g_keys.first = b;
+		g_keys.last = b;
+		g_keys.blocks++;
+	}
+	memcpy(b->data + b->used, &id, sizeof(id));
+	memcpy(b->data + b->used + sizeof(id), key, kl);
+	memcpy(b->data + b->used + sizeof(id) + kl, value, vl);
+	b->used += (uint32_t)need;
+	g_keys.count++;
+}
+
+void Dod_MohaaKeysReset(void)
+{
+	while (g_keys.first) {
+		KeyBlock *b = g_keys.first;
+		g_keys.first = b->next;
+		free(b);
+	}
+	memset(&g_keys, 0, sizeof(g_keys));
+}
+
+static void apply_map_actor_keys(uint32_t id);
+
+/* Hand the waiting keys to the VM; from now on keys go straight in. A soldier still waiting for a slot keeps its
+   keys under its parked id (index 0, which no entity has); keys of an entity that is gone are left out. */
+static void keys_flush(void)
+{
+	KeyBlock *b, *n;
+	uint32_t at, id;
+	const int count = g_keys.count, dropped = g_keys.dropped;
+	int pass, given = 0;
+	if (g_keys.open)
+		return;
+	b = g_keys.first;
+	memset(&g_keys, 0, sizeof(g_keys));
+	g_keys.open = 1;
+	for (pass = 0; pass < 2; pass++) {
+		KeyBlock *k;
+		uint32_t last = 0;
+		for (k = b; k; k = k->next)
+			for (at = 0; at < k->used;) {
+				const char *key, *value;
+				memcpy(&id, k->data + at, sizeof(id));
+				key = k->data + at + sizeof(id);
+				value = key + strlen(key) + 1;
+				at = (uint32_t)(value + strlen(value) + 1 - k->data);
+				if ((id & 0xFFFu) && !valid(id))
+					continue;
+				if (pass == 0) {
+					Dod_MohaaEntityKey(id, key, value);
+					given++;
+				} else if (id != last) {
+					/* all of a soldier's keys are in: its settings (sight, patrolpath ...) apply. Its records
+					   are next to each other, so once each. */
+					apply_map_actor_keys(id);
+					last = id;
+				}
+			}
+	}
+	for (; b; b = n) {
+		n = b->next;
+		free(b);
+	}
+	if (count || dropped) {
+		char msg[160];
+		snprintf(msg, sizeof(msg), "mohaa: %d of %d map script keys (#set, #fnum ...) given to the script\n", given,
+			 count + dropped);
+		S.be.print(dropped ? DOD_MOHAA_PRINT_ERROR : DOD_MOHAA_PRINT_CONSOLE, msg);
+	}
+}
+
 void Dod_MohaaEntityKey(uint32_t id, const char *key, const char *value)
 {
 	ms_value v;
-	if (!S.vm || !id || !key || !value)
+	if (!id || !key || !value)
+		return;
+	/* path nodes and script points load with the VM up */
+	if (!g_keys.open && !(id & DOD_MOHAA_NODE_ID)) {
+		keys_queue(id, key, value);
+		return;
+	}
+	if (!S.vm)
 		return;
 	v = key_value(value);
 	/* MOHAA's '#' marks a key as a script variable; the variable's name has none (#set -> $ent.set) */
@@ -3673,6 +3799,10 @@ static void apply_map_actor_keys(uint32_t id)
 
 void Dod_MohaaEntityMoved(uint32_t from, uint32_t to)
 {
+	if (from && to && !g_keys.open) {
+		keys_rename(from, to);
+		return;
+	}
 	if (S.vm && from && to) {
 		ms_move_entity_vars(S.vm, from, to);
 		apply_map_actor_keys(to);
@@ -4298,8 +4428,11 @@ int Dod_MohaaLevelInit(const DodMohaaBackend *backend, const char *mapname, floa
 	snprintf(path, sizeof(path), "maps/%s.scr", mapname);
 	snprintf(S.level_script, sizeof(S.level_script), "%s", path);
 	text = S.be.load_file(path, &len);
-	if (!text)
+	if (!text) {
+		Dod_MohaaKeysReset();
 		return 0;   /* not a MOHAA map: no VM, no cost */
+	}
+	g_keys.open = 0;   /* keys that come before the first Think wait with the map's */
 
 	memset(&host, 0, sizeof(host));
 	host.alloc = h_alloc;
@@ -4320,6 +4453,7 @@ int Dod_MohaaLevelInit(const DodMohaaBackend *backend, const char *mapname, floa
 	if (!S.vm) {
 		if (S.be.free_file)
 			S.be.free_file(text);
+		Dod_MohaaKeysReset();
 		S.be.print(DOD_MOHAA_PRINT_ERROR, "mohaa: cannot create the script VM\n");
 		return 0;
 	}
@@ -4344,6 +4478,7 @@ int Dod_MohaaLevelInit(const DodMohaaBackend *backend, const char *mapname, floa
 			/* the script needs more than its budget: refuse it now, as before */
 			S.be.print(DOD_MOHAA_PRINT_ERROR, "mohaa: level script did not start\n");
 			Dod_MohaaShutdown();
+			Dod_MohaaKeysReset();
 			return 0;
 		}
 		if (!ok) {
@@ -4385,6 +4520,7 @@ static int compile_deferred(float now)
 	if (++S.compile_tries >= 10) {
 		S.be.print(DOD_MOHAA_PRINT_ERROR, "mohaa: level script did not start\n");
 		Dod_MohaaShutdown();
+		Dod_MohaaKeysReset();
 		return 0;
 	}
 	S.compile_retry_at = now + 0.5f;
@@ -4430,6 +4566,7 @@ void Dod_MohaaThink(float now)
 		S.points_pending = 0;
 		points_load(name);
 	}
+	keys_flush();   /* after the points and nodes: a soldier's patrolpath names one */
 	start_main();
 	if (g_papers_card_until > 0.0f && now >= g_papers_card_until)
 		papers_card(0);

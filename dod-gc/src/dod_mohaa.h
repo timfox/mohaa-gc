@@ -196,8 +196,11 @@ void Dod_MohaaPrecacheModels(void);
 void Dod_MohaaThink(float now);
 void Dod_MohaaShutdown(void);
 /* A map entity's key that only scripts read (MOHAA "#set", "#group", ...): the script sees it as $ent.set (MOHAA drops the '#').
- * Numbers become numbers. Ignored when no script runs. */
+ * Numbers become numbers. Keys that come before the level script's first frame (the map's entities spawn before the VM
+ * exists) wait for it. */
 void Dod_MohaaEntityKey(uint32_t id, const char *key, const char *value);
+/* A new map starts to load: forget keys still waiting for the last one, and queue this one's until its script runs. */
+void Dod_MohaaKeysReset(void);
 /* The player pressed USE: a soldier asking a disguised player for papers (type_disguise "papers") within reach checks
    them. 1 when one did, so the press does nothing else. */
 int Dod_MohaaShowPapers(uint32_t player);

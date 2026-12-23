@@ -667,7 +667,7 @@ ms_value *ms_table_get(const ms_table *t, uint32_t key)
 
 static int table_grow(ms_vm *vm, ms_table *t)
 {
-    uint32_t ncap = t->cap ? t->cap * 2 : 8;
+    uint32_t ncap = t->cap ? t->cap * 2 : 4;   /* most entities carry one to three keys */
     uint32_t *nk = (uint32_t *)ms_alloc(vm, sizeof(uint32_t) * ncap);
     ms_value *nv = (ms_value *)ms_alloc(vm, sizeof(ms_value) * ncap);
     if (!nk || !nv) {
